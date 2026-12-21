@@ -30,15 +30,28 @@ function setStudyPane(p) {
 }
 
 function setTab(t) {
-  ['study', 'lab', 'tools'].forEach(k => {
+  ['path', 'study', 'lab', 'tools'].forEach(k => {
     const tb = $('t' + k[0].toUpperCase() + k.slice(1));
     const panel = $('v' + k[0].toUpperCase() + k.slice(1));
     const active = k === t;
     if (tb) { tb.classList.toggle('on', active); tb.setAttribute('aria-selected', String(active)); }
     if (panel) { panel.classList.toggle('is-hidden', !active); panel.style.display = active ? 'flex' : 'none'; }
   });
+  if (t === 'path' && typeof renderPath === 'function') renderPath();
   if (t === 'lab') renderLab();
   if (t === 'tools') setScope('alpha');
+}
+
+function openPathLesson(mId, lIdx) {
+  mod = mId;
+  les = lIdx;
+  const m = MODS.find(x => x.id === mId) || MODS[0];
+  renderSide();
+  $('modTag').textContent = m.tag;
+  $('modHeading').textContent = m.title;
+  renderLessons();
+  setTab('study');
+  togNav(false);
 }
 
 function renderSide() {
@@ -145,5 +158,6 @@ function togTheme() {
     if (e.key === 'Escape' && $('sideNav')?.classList.contains('open')) togNav(false);
   });
   selMod(1);
-  setTab('study');
+  if (typeof updHud === 'function') updHud();
+  setTab('path');
 })();

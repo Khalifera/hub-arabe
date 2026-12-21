@@ -193,10 +193,13 @@ function normTr(s) {
 
 function markPracDone(key) {
   const d = getPracDone();
+  const isNew = !d[key];
   d[key] = true;
   try { localStorage.setItem('hub_ar_prac_v1', JSON.stringify(d)); } catch (e) {}
   const bd = $('pracBadge');
   if (bd) bd.textContent = '✓ Concluído';
+  if (isNew && typeof awardXp === 'function') awardXp(15);
+  return isNew;
 }
 
 function renderPractice(mId, lIdx) {
@@ -251,10 +254,12 @@ function checkPracMC(idx, btn) {
   const msg = $('pracMsg');
   if (idx === PRAC_CUR.ans) {
     btn.classList.add('ok');
-    markPracDone(PRAC_CUR.key);
-    if (msg) { msg.className = 'sim-msg ok'; msg.textContent = '✓ Excelente! Resposta correta.'; }
+    const isNew = markPracDone(PRAC_CUR.key);
+    if (typeof playChime === 'function') playChime(true);
+    if (msg) { msg.className = 'sim-msg ok'; msg.textContent = isNew ? '✓ مُمْتَاز! (Mumtāz!) Resposta correta • +15 XP!' : '✓ مُمْتَاز! (Mumtāz!) Resposta correta.'; }
   } else {
     btn.classList.add('er');
+    if (typeof playChime === 'function') playChime(false);
     if (msg) { msg.className = 'sim-msg er'; msg.textContent = '✗ Quase! Confira as dicas ou tente outra opção.'; }
   }
 }
@@ -268,11 +273,13 @@ function checkPracInput() {
   const ok = PRAC_CUR.accept.some(a => normTr(a) === val);
   if (ok) {
     inp.className = 'sim-ok';
-    markPracDone(PRAC_CUR.key);
+    const isNew = markPracDone(PRAC_CUR.key);
+    if (typeof playChime === 'function') playChime(true);
     msg.className = 'sim-msg ok';
-    msg.textContent = '✓ Perfeito! Leitura correta.';
+    msg.textContent = isNew ? '✓ أَحْسَنْتَ! (Aḥsanta!) Leitura correta • +15 XP!' : '✓ أَحْسَنْتَ! (Aḥsanta!) Leitura correta.';
   } else {
     inp.className = 'sim-er';
+    if (typeof playChime === 'function') playChime(false);
     msg.className = 'sim-msg er';
     msg.textContent = '✗ Não bateu. Revise a dica 1 ou clique em "Solução".';
   }

@@ -1,0 +1,89 @@
+// Cultura Árabe — Cognatos em Português, Provérbios, Etiqueta & Temas das Unidades
+const UNIT_THEMES = {
+  1: { cls: 'unit-1', ar: 'حُرُوف', emblem: 'أ', sub: 'A porta de entrada: o alfabeto, o ritmo RTL e a elegância das 4 formas', note: 'Na tradição árabe, a caligrafia (خَطّ) é considerada a mais nobre das artes visuais — cada traço carrega equilíbrio e proporção.' },
+  2: { cls: 'unit-2', ar: 'قِرَاءَة', emblem: 'ا', sub: 'Dando voz às consoantes: harakat, vogais longas e letras solares', note: 'As vogais curtas nasceram no século VII para preservar a pronúncia exata do Alcorão e facilitar o ensino.' },
+  3: { cls: 'unit-3', ar: 'مُحَادَثَة', emblem: '☕', sub: 'Do café com cardamomo às conversas de rua: cumprimentos e pedidos', note: 'Oferecer café ou chá a um visitante é regra sagrada de hospitalidade (ضِيَافَة) em todo o mundo árabe.' },
+  4: { cls: 'unit-4', ar: 'جُذُور', emblem: '✦', sub: 'O coração lógico do idioma: raízes de 3 letras, verbos e negação viva', note: 'Dominar o sistema de raízes é como ganhar um mapa geométrico: uma família de 3 letras desbloqueia dezenas de palavras.' }
+};
+
+const AR_COGNATES = [
+  { ar: 'السُّكَّر', tr: 'as-sukkar', pt: 'Açúcar', origin: 'Al-Andalus (Ibéria)', note: 'O artigo "al-" fundiu-se ao som solar "as-" e virou o "a-" inicial em português.' },
+  { ar: 'الزَّيْت', tr: 'az-zayt', pt: 'Azeite', origin: 'Al-Andalus (Ibéria)', note: 'Literalmente "o óleo" (de oliva). Em árabe moderno, زيت serve para qualquer óleo.' },
+  { ar: 'المِخَدَّة', tr: 'al-mikhadda', pt: 'Almofada', origin: 'Al-Andalus (Ibéria)', note: 'Da raiz خ-د (bochecha) — o lugar onde se apoia o rosto!' },
+  { ar: 'قَهْوَة', tr: 'qahwa', pt: 'Café', origin: 'Iêmen / Império Otomano', note: 'O termo viajou do Iêmen para a Turquia (kahve), Europa e voltou ao português.' },
+  { ar: 'صِفْر', tr: 'ṣifr', pt: 'Zero / Cifra', origin: 'Matemática Islâmica', note: 'Significa "vazio" — popularizado na Europa por matemáticos árabes.' },
+  { ar: 'الْجَبْر', tr: 'al-jabr', pt: 'Álgebra', origin: 'Al-Khwārizmī (Bagdá)', note: 'Título do livro clássico de Al-Khwārizmī ("reunião de partes quebradas").' },
+  { ar: 'إِنْ شَاءَ الله', tr: 'in shāʾa llāh', pt: 'Oxalá', origin: 'Al-Andalus (Ibéria)', note: 'Veio direto da expressão árabe "se Deus quiser" — usada até hoje o tempo todo!' },
+  { ar: 'أَمِيرُ الْبَحْر', tr: 'amīr al-baḥr', pt: 'Almirante', origin: 'Mediterrâneo', note: 'Literalmente "comandante do mar" — de amīr (emir/chefe) + baḥr (mar).' },
+  { ar: 'الْقُطْن', tr: 'al-quṭn', pt: 'Algodão', origin: 'Comércio Mediterrâneo', note: 'Mais um exemplo clássico em que o artigo definido "al-" veio junto com o substantivo.' },
+  { ar: 'اللَّيْمُون', tr: 'al-laymūn', pt: 'Limão', origin: 'Rota das Especiarias', note: 'Uma das palavras árabes que se espalhou quase sem mudar de som por todo o mundo.' }
+];
+
+const AR_PROVERBS = [
+  { ar: 'مَنْ جَدَّ وَجَدَ', tr: 'man jadda wajada', literal: 'Quem se esforçou, encontrou.', meaning: 'Esforço constante sempre traz resultado — ótimo lema para aprender o alfabeto!' },
+  { ar: 'الصَّبْرُ مِفْتَاحُ الْفَرَجِ', tr: 'aṣ-ṣabru miftāḥu l-faraj', literal: 'A paciência é a chave do alívio.', meaning: 'Com calma e consistência, os sons e formas difíceis ficam naturais.' },
+  { ar: 'خَيْرُ الْكَلَامِ مَا قَلَّ وَدَلَّ', tr: 'khayru l-kalāmi mā qalla wa dalla', literal: 'A melhor fala é a que é pouca e indica.', meaning: 'Clareza e concisão valem mais que falar muito.' },
+  { ar: 'الْجَارُ قَبْلَ الدَّارِ', tr: 'al-jāru qabla d-dār', literal: 'O vizinho antes da casa.', meaning: 'Valorize primeiro as pessoas e a comunidade ao seu redor.' },
+  { ar: 'اطْلُبُوا الْعِلْمَ مِنَ الْمَهْدِ إِلَى اللَّحْدِ', tr: 'uṭlubū l-ʿilma mina l-mahdi ilā l-laḥd', literal: 'Buscai o conhecimento do berço ao túmulo.', meaning: 'Aprender é uma jornada para a vida inteira.' }
+];
+
+const AR_CULTURE_CARDS = [
+  { icon: '☕', title: 'Hospitalidade & Café com Cardamomo', ar: 'ضِيَافَة', body: 'Receber bem (ضِيَافَة) é um valor central. Em visitas, costuma-se servir café árabe aromatizado com cardamomo ou chá com hortelã (شَاي بِالنَّعْنَاع). Recusar imediatamente pode soar seco — aceitar ao menos um gole é sinal de carinho.' },
+  { icon: '✦', title: 'Caligrafia & Geometria', ar: 'خَطّ وَزَخْرَفَة', body: 'Como a arte clássica islâmica privilegia padrões geométricos infinitos (estrelas de 8 pontas, zellij) e escrita artística, as próprias letras árabes viraram arquitetura em palácios, pátios e azulejos.' },
+  { icon: '🤝', title: 'A Arte de Cumprimentar', ar: 'تَحِيَّة', body: 'Na cultura árabe, ir direto ao assunto antes de perguntar pela saúde e pela família soa apressado. Reserve sempre alguns segundos para dizer السَّلَامُ عَلَيْكُمْ ou صَبَاحُ الْخَيْرِ e esperar a resposta poética.' },
+  { icon: '🤲', title: 'Mão Direita & Mesa Compartilhada', ar: 'مَائِدَة', body: 'Tradicionalmente, cumpre-se entregar objetos, cumprimentar e comer com a mão direita. Refeições são momentos coletivos: dizer صِحَّة وَعَافِيَة (ṣiḥḥa wa ʿāfiya — "saúde e bem-estar") equivale ao nosso "bom apetite".' },
+  { icon: '🏛️', title: 'Azulejos Zellij & Pátios Frescos', ar: 'فِنَاء', body: 'De Córdoba e Granada a Fez e Damasco, pátios internos com fonte central e azulejos geométricos criavam frescor no calor e convidavam à conversa — inspiração direta da paleta esmeralda, turquesa e dourado deste Hub.' },
+  { icon: '🗣️', title: 'MSA × Dialetos na Vida Real', ar: 'فُصْحَى وَعَامِّيَّة', body: 'O árabe funciona em diglossia: o MSA (فُصْحَى) é lido em livros, notícias e discursos em todos os 22 países árabes; já os dialetos (عَامِّيَّة) como Levantino e Egípcio são a voz calorosa das ruas, músicas e famílias.' }
+];
+
+function getDailyProverb() {
+  const day = Math.floor(Date.now() / 86400000);
+  return AR_PROVERBS[day % AR_PROVERBS.length];
+}
+
+function renderCultureTab() {
+  const box = $('cultContent');
+  if (!box) return;
+  box.innerHTML = `
+    <div class="doc-block">
+      <div class="card-hd">
+        <h3>Palavras do Português que nasceram no Árabe</h3>
+        <span class="pill">${AR_COGNATES.length} cognatos</span>
+      </div>
+      <div class="cult-grid">
+        ${AR_COGNATES.map(c => `
+          <div class="cognate-card">
+            <div class="card-hd"><span class="ar ar-md">${c.ar}</span>${audioBtn(c.ar, '')}</div>
+            <div class="cog-pt"><b>${c.pt}</b> <span class="tr">${c.tr}</span></div>
+            <p class="muted-txt" style="font-size:12.5px">${c.note}</p>
+            <span class="q-src">${c.origin}</span>
+          </div>`).join('')}
+      </div>
+    </div>
+    <div class="doc-block">
+      <div class="card-hd">
+        <h3>Provérbios Árabes Clássicos (أَمْثَال)</h3>
+        <span class="pill">${AR_PROVERBS.length} provérbios</span>
+      </div>
+      <div class="col" style="gap:10px">
+        ${AR_PROVERBS.map(p => `
+          <div class="proverb-card">
+            <div class="card-hd"><span class="ar ar-lg">${p.ar}</span>${audioBtn(p.ar, 'Ouvir')}</div>
+            <div class="tr">${p.tr}</div>
+            <div style="font-size:13.5px;color:var(--tx)"><b>Literal:</b> “${p.literal}”</div>
+            <p class="muted-txt" style="font-size:13px">${p.meaning}</p>
+          </div>`).join('')}
+      </div>
+    </div>
+    <div class="doc-block">
+      <h3>Cultura, Etiqueta &amp; Cotidiano</h3>
+      <div class="cult-grid">
+        ${AR_CULTURE_CARDS.map(k => `
+          <div class="etiquette-card">
+            <div class="card-hd"><span style="font-size:20px" aria-hidden="true">${k.icon}</span><span class="ar ar-md" style="color:var(--gold)">${k.ar}</span></div>
+            <h4>${k.title}</h4>
+            <p class="muted-txt" style="font-size:13px;line-height:1.6">${k.body}</p>
+          </div>`).join('')}
+      </div>
+    </div>`;
+}

@@ -4,10 +4,10 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="theme-color" id="metaTheme" content="#0e0f12"/>
-<title>Hub de Árabe — v1.0 (MSA + Fala)</title>
+<title>Hub de Árabe — v2.0 (Trilha, MSA &amp; Cultura)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
@@ -59,29 +59,34 @@
     </div>
 
     <div class="tabs" role="tablist" aria-label="Áreas do Hub">
-      <button class="tb on" type="button" role="tab" aria-selected="true" aria-controls="vStudy" id="tStudy" onclick="setTab('study')">Teoria</button>
-      <button class="tb" type="button" role="tab" aria-selected="false" aria-controls="vLab" id="tLab" onclick="setTab('lab')">Laboratório</button>
-      <button class="tb" type="button" role="tab" aria-selected="false" aria-controls="vTools" id="tTools" onclick="setTab('tools')">Ferramentas</button>
+      <button class="tb on" type="button" role="tab" aria-selected="true" aria-controls="vPath" id="tPath" onclick="setTab('path')">Trilha</button>
+      <button class="tb" type="button" role="tab" aria-selected="false" aria-controls="vStudy" id="tStudy" onclick="setTab('study')">Lições</button>
+      <button class="tb" type="button" role="tab" aria-selected="false" aria-controls="vLab" id="tLab" onclick="setTab('lab')">Lab</button>
+      <button class="tb" type="button" role="tab" aria-selected="false" aria-controls="vTools" id="tTools" onclick="setTab('tools')">Cultura &amp; Ref.</button>
     </div>
 
     <div class="bar-util">
-      <button class="ghost-btn" type="button" onclick="openLab('builder')" title="Abrir Laboratório de Árabe">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        <span>Lab</span>
+      <span id="hudStreak" class="hud-pill streak" title="Ofensiva diária"><span aria-hidden="true">🔥</span><b>0</b></span>
+      <span id="hudXp" class="hud-pill xp" title="Experiência acumulada"><span aria-hidden="true">✦</span><b>0</b> XP</span>
+      <button class="icon-btn" type="button" id="btnSound" onclick="toggleSound()" aria-label="Alternar efeitos sonoros" aria-pressed="true" title="Som ativado">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
       </button>
       <button class="icon-btn" type="button" id="btnTheme" onclick="togTheme()" aria-label="Alternar tema claro e escuro" title="Alternar tema">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         <span id="themeLbl" class="sr-only">Claro</span>
       </button>
-      <button class="icon-btn" type="button" onclick="window.print()" aria-label="Imprimir em PDF" title="Imprimir / PDF">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-      </button>
     </div>
   </header>
 
   <div class="workspace">
+    <!-- ==================== TRILHA (DUOLINGO) ==================== -->
+    <section id="vPath" class="path-wrap" role="tabpanel" aria-labelledby="tPath">
+      <div id="pathContent" class="col" style="gap:20px"></div>
+      <div id="sprintHost" class="col is-hidden"></div>
+    </section>
+
     <!-- ==================== TEORIA ==================== -->
-    <section id="vStudy" class="study-wrap" role="tabpanel" aria-labelledby="tStudy">
+    <section id="vStudy" class="study-wrap is-hidden" role="tabpanel" aria-labelledby="tStudy">
       <div class="lesson-rail" id="lessonBar" aria-label="Lições do módulo"></div>
 
       <div class="study-doc">
@@ -175,11 +180,16 @@
         <div class="tools-title">Referência &amp; Ferramentas</div>
         <div class="subtabs" role="tablist" aria-label="Seções de ferramentas">
           <button class="st on" type="button" role="tab" aria-selected="true" aria-controls="tAlpha" id="bAlpha" onclick="setScope('alpha')">Alfabeto 28</button>
+          <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tCult" id="bCult" onclick="setScope('cult')">Cultura</button>
           <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tVocab" id="bVocab" onclick="setScope('vocab')">Vocabulário</button>
-          <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tHarak" id="bHarak" onclick="setScope('harak')">Harakat &amp; Sinais</button>
+          <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tHarak" id="bHarak" onclick="setScope('harak')">Harakat</button>
           <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tAnlz" id="bAnlz" onclick="setScope('anlz')">Analisador</button>
-          <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tChk" id="bChk" onclick="setScope('chk')">Checklist (<span id="mProg">0%</span>)</button>
+          <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tChk" id="bChk" onclick="setScope('chk')">Progresso (<span id="mProg">0%</span>)</button>
         </div>
+      </div>
+
+      <div id="tCult" class="col is-hidden" role="tabpanel" aria-labelledby="bCult">
+        <div id="cultContent" class="col" style="gap:20px"></div>
       </div>
 
       <div id="tAlpha" class="col" role="tabpanel" aria-labelledby="bAlpha">
@@ -295,7 +305,7 @@
       </div>
     </section>
 
-    <footer>Hub de Árabe v1.0 • Base MSA (Fusha) com notas práticas de conversação (Levantino / Egípcio). Áudio via síntese do navegador (ar-SA).</footer>
+    <footer>Hub de Árabe v2.0 • Trilha gamificada, MSA (Fusha), notas de conversação e cultura árabe. Áudio via navegador (ar-SA).</footer>
   </div>
 </main>
 
@@ -315,6 +325,8 @@
 <script src="js/lessons-mod3.js"></script>
 <script src="js/lessons-mod4.js"></script>
 <script src="js/practice.js"></script>
+<script src="js/culture.js"></script>
+<script src="js/gamify.js"></script>
 <script src="js/lab.js"></script>
 <script src="js/tools.js"></script>
 <script src="js/app.js"></script>

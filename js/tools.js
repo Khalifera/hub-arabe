@@ -6,7 +6,7 @@ function openTool(s) {
 }
 
 function setScope(s) {
-  ['alpha', 'vocab', 'harak', 'anlz', 'chk'].forEach(k => {
+  ['alpha', 'cult', 'vocab', 'harak', 'anlz', 'chk'].forEach(k => {
     const p = $('t' + k[0].toUpperCase() + k.slice(1));
     const b = $('b' + k[0].toUpperCase() + k.slice(1));
     const active = k === s;
@@ -14,6 +14,7 @@ function setScope(s) {
     if (b) { b.classList.toggle('on', active); b.setAttribute('aria-selected', String(active)); }
   });
   if (s === 'alpha') renderAlphaTable();
+  if (s === 'cult' && typeof renderCultureTab === 'function') renderCultureTab();
   if (s === 'vocab') renderVocabTable();
   if (s === 'harak') renderHarakGrid();
   if (s === 'anlz') renderAnalyzerPresets();
