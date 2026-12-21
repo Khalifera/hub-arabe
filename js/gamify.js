@@ -326,8 +326,28 @@ function launchPlayer({ title, shortTitle = '', steps, reward = 20, lessonId = n
       copy.ans = shuf.indexOf(correctTxt);
     }
     if (copy.type === 'pairs' && Array.isArray(copy.pairs)) {
-      copy._arOrder = shuffle(copy.pairs.map((p, idx) => ({ ...p, idx })));
-      copy._ptOrder = shuffle(copy.pairs.map((p, idx) => ({ ...p, idx })));
+      const arBase = copy.pairs.map((p, idx) => ({ ...p, idx }));
+      const ptBase = copy.pairs.map((p, idx) => ({ ...p, idx }));
+      copy._arOrder = shuffle(arBase);
+      let ptOrd = shuffle(ptBase);
+      if (copy.pairs.length >= 2) {
+        for (let tries = 0; tries < 12; tries++) {
+          if (ptOrd.every((p, r) => p.idx !== copy._arOrder[r].idx)) break;
+          ptOrd = shuffle(ptBase);
+        }
+      }
+      copy._ptOrder = ptOrd;
+    }
+    if ((copy.type === 'tile' || copy.type === 'word_bank') && Array.isArray(copy.tiles) && copy.tiles.length > 1) {
+      let shuf = shuffle(copy.tiles);
+      if (Array.isArray(copy.answer) && copy.answer.length > 1) {
+        for (let tries = 0; tries < 8; tries++) {
+          const matchesPrefix = copy.answer.every((a, idx) => shuf[idx] === a);
+          if (!matchesPrefix) break;
+          shuf = shuffle(copy.tiles);
+        }
+      }
+      copy.tiles = shuf;
     }
     return copy;
   });
@@ -502,6 +522,7 @@ function renderPlayer() {
   } else if (step.type === 'mc' || step.type === 'audio_mc') {
     const isListen = step.type === 'audio_mc';
     const showVisualFallback = isListen && silent;
+    const hideQAudio = !isListen && (!!step.hideAudio || /qual som/i.test(step.prompt || ''));
     body = `<div class="player-card">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
         <div class="row" style="gap:6px"><span class="pill">${isListen && !silent ? `${iconSvg('headphones', 'ico ico-xs')}<span>Escute e escolha</span>` : 'Escolha a resposta'}</span>${retryPill}</div>
@@ -512,7 +533,7 @@ function renderPlayer() {
       ${step.ar && step.ar !== '؟' ? `<div class="word-stage">
         <div class="stage-hero">
           ${(!isListen || showVisualFallback) ? `<div class="ar ar-xl">${step.ar}</div>` : ''}
-          ${hasArAudio && !silent ? audioPair(step.ar) : ''}
+          ${hasArAudio && !silent && !hideQAudio ? audioPair(step.ar, isListen) : ''}
         </div>
       </div>` : ''}
       <div class="choice-grid" id="plOpts">${step.opts.map((o, i) => `
@@ -558,6 +579,7 @@ function renderPlayer() {
           <span class="blank-slot" aria-label="lacuna">؟</span>
           ${step.post ? `<span>${step.post}</span>` : ''}
         </div>
+        ${step.pt ? `<div class="blank-pt">${step.pt}</div>` : ''}
       </div>
       <div class="choice-grid" id="plOpts">${step.opts.map((o, i) => `
         <button type="button" class="choice-btn keyed" ${PLAYER.answered ? 'disabled' : ''} onclick="playerCheckMC(${i})">
@@ -620,7 +642,7 @@ function renderPlayer() {
       <div class="word-stage">
         <div class="stage-hero">
           <div class="ar ar-xl">${step.ar}</div>
-          ${hasArAudio && !silent ? audioPair(step.ar) : ''}
+          ${hasArAudio && !silent && !step.hideAudio ? audioPair(step.ar) : ''}
         </div>
       </div>
       ${hintHtml}
@@ -636,7 +658,7 @@ function renderPlayer() {
     fb = `<div class="player-fb ${PLAYER.lastOk ? 'ok' : 'er'}">
       <div class="player-fb-inner">
         <div class="col" style="gap:4px">
-          <div class="fb-title">${PLAYER.lastOk ? (PLAYER.combo >= 5 ? `مُمْتَاز! ${PLAYER.combo} seguidas!` : 'مُمْتَاز! Muito bem!') : 'Quase lá — vamos ver o motivo:'}</div>
+          <div class="fb-title" dir="ltr">${PLAYER.lastOk ? (PLAYER.combo >= 5 ? `<bdi class="ar-inline">مُمْتَاز!</bdi> ${PLAYER.combo} seguidas!` : '<bdi class="ar-inline">مُمْتَاز!</bdi> Muito bem!') : 'Quase lá — vamos ver o motivo:'}</div>
           <div class="fb-desc">${step.explain || ''}</div>
           ${!PLAYER.lastOk && !step._retried ? '<div class="fb-requeue">Colocamos este passo no fim da lição para você tentar de novo sem perder progresso.</div>' : ''}
           ${!PLAYER.lastOk && hasArAudio && !silent ? `<div style="margin-top:4px">${audioBtn(step.ar, 'Ouvir de novo')}</div>` : ''}

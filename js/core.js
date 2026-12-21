@@ -260,13 +260,16 @@ function iconSvg(name, cls = 'ico') {
   return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
 }
 
-function audioBtn(text, label = 'Ouvir', slow = false) {
+function audioBtn(text, label = 'Ouvir', slow = false, hideAriaWord = false) {
   const ico = iconSvg(slow ? 'slow' : 'volume');
-  return `<button type="button" class="audio-btn${slow ? ' slow' : ''}" onclick="speakAr('${escAttr(text)}',this,${slow})" aria-label="${escAttr(label || (slow ? 'Ouvir devagar' : 'Ouvir'))}: ${escAttr(text)}">${ico}${label ? `<span>${escHtml(label)}</span>` : ''}</button>`;
+  const aria = hideAriaWord
+    ? (slow ? 'Ouvir áudio devagar' : 'Ouvir áudio')
+    : `${label || (slow ? 'Ouvir devagar' : 'Ouvir')}: ${text}`;
+  return `<button type="button" class="audio-btn${slow ? ' slow' : ''}" onclick="speakAr('${escAttr(text)}',this,${slow})" aria-label="${escAttr(aria)}">${ico}${label ? `<span>${escHtml(label)}</span>` : ''}</button>`;
 }
 
-function audioPair(text) {
-  return `<span class="audio-pair">${audioBtn(text, 'Ouvir', false)}${audioBtn(text, '0.7×', true)}</span>`;
+function audioPair(text, hideAriaWord = false) {
+  return `<span class="audio-pair">${audioBtn(text, 'Ouvir', false, hideAriaWord)}${audioBtn(text, '0.7×', true, hideAriaWord)}</span>`;
 }
 
 function renderLetterStrip(chars, title = '') {

@@ -10,7 +10,7 @@ window.UNITS.push(
     guideHtml: `<div class="concept-box"><b>Fórmula simples:</b> masc. <span class="ar ar-inline">كَبِير</span> → fem. <span class="ar ar-inline">كَبِيرَة</span> · <span class="ar ar-inline">جَمِيل</span> → <span class="ar ar-inline">جَمِيلَة</span> · <span class="ar ar-inline">طَالِب</span> → <span class="ar ar-inline">طَالِبَة</span>.</div>`,
     lessons: [
       { id: 'u7-l1', emblem: 'ة', title: 'Adjetivo جَمِيلَةٌ (bonita)', steps: [
-        { type: 'teach', tag: 'Espelho sonoro', title: 'Transformando em feminino', ar: 'جَمِيلَةٌ', tr: 'jamīla', pt: 'Bonita', mnemonic: 'Adicione ة no fim: جَمِيل (bonito) → جَمِيلَة (bonita)!', cta: 'Praticar' },
+        { type: 'teach', tag: 'Espelho sonoro', title: 'Transformando em feminino', ar: 'جَمِيلَةٌ', tr: 'jamīla (tāʾ marbūṭa)', pt: 'Bonita', mnemonic: 'Adicione ة no fim: جَمِيل (bonito) → جَمِيلَة (bonita)!', cta: 'Praticar' },
         { type: 'mc', prompt: 'Qual é o feminino de جَمِيلٌ?', ar: 'جَمِيلٌ', opts: ['جَمِيلَةٌ', 'جَمِيلُ'], ans: 0, hint: 'Basta fechar com ة.', explain: 'جَمِيلَةٌ = bonita.' }
       ]},
       { id: 'u7-l2', emblem: 'ة', title: 'كَبِيرَةٌ e صَغِيرَةٌ', steps: [

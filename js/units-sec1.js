@@ -40,16 +40,16 @@ window.UNITS = [
       {
         id: 'u1-l1', emblem: 'د', title: 'Direção RTL e o som د',
         steps: [
-          { type: 'teach', tag: '1ª letra', title: 'Começando do zero', ar: 'د', tr: 'd (Dāl)', pt: 'Som de “d” como em dado', mnemonic: 'O árabe se lê ← da direita para a esquerda. د parece um pequeno bumerangue aberto para a esquerda: curva de “dado”.', spoken: 'Ela é “teimosa”: pode ligar pela direita, mas nunca dá a mão para a esquerda.', cta: 'Praticar' },
+          { type: 'teach', tag: '1ª letra', title: 'Começando do zero', ar: 'د', tr: 'd (Dāl)', pt: 'Som de “d” como em dado', mnemonic: 'O árabe se lê ← da direita para a esquerda. د parece um pequeno bumerangue aberto para a esquerda: curva de “dado”. Ela é “teimosa”: liga pela direita, mas nunca dá a mão para a esquerda.', cta: 'Praticar' },
           { type: 'mc', prompt: 'Em qual direção lemos uma palavra em árabe?', ar: '؟', opts: ['Da direita para a esquerda', 'Da esquerda para a direita'], ans: 0, hint: 'Lembre da seta ← no cartão anterior.', explain: 'Todo texto árabe vai da direita para a esquerda (RTL).' },
           { type: 'mc', prompt: 'A letra Dāl (som “d”) se conecta com a letra seguinte à esquerda?', ar: 'د', opts: ['Não, é teimosa', 'Sim, sempre'], ans: 0, hint: 'Ela prefere ficar separada do lado esquerdo.', explain: 'د nunca liga à esquerda — deixa um pequeno espaço.' },
           { type: 'audio_mc', prompt: 'Ouça o som apresentado e escolha a letra correspondente:', ar: 'د', opts: ['د', 'ا', 'ر'], ans: 0, hint: 'Procure o pequeno bumerangue sentado na linha.', explain: 'د (Dāl) tem som de “d” seco, como em dado.' },
-          { type: 'mc', prompt: 'Qual som corresponde à letra abaixo?', ar: 'د', opts: ['Som de “d” (dado)', 'Som de “a” longo', 'Som de “b” (bola)'], ans: 0, hint: 'É a primeira consoante que você viu hoje.', explain: 'د = som de “d” (Dāl).' },
+          { type: 'mc', prompt: 'Qual som corresponde à letra abaixo?', ar: 'د', hideAudio: true, opts: ['Som de “d” (dado)', 'Som de “a” longo', 'Som de “b” (bola)'], ans: 0, hint: 'É a primeira consoante que você viu hoje.', explain: 'د = som de “d” (Dāl).' },
           { type: 'mc', prompt: 'Qual imagem mental ajuda a lembrar do desenho de Dāl?', ar: '؟', opts: ['Pequeno bumerangue aberto para a esquerda', 'Traço reto em pé igual ao número 1'], ans: 0, hint: 'Pense numa curva baixa apoiada na linha.', explain: 'د lembra um bumerangue sentado na linha.' },
           { type: 'mc', prompt: 'Por que existem pequenos espaços no meio de algumas palavras árabes?', ar: '؟', opts: ['Porque letras teimosas não ligam à esquerda', 'Por erro de digitação'], ans: 0, hint: 'Lembre do comportamento de Dāl.', explain: 'Letras teimosas sempre criam um corte visual à esquerda.' },
           { type: 'mc', prompt: 'Em uma linha de texto árabe, qual lado você lê primeiro?', ar: '؟', opts: ['O lado direito', 'O lado esquerdo'], ans: 0, hint: 'O inverso do português.', explain: 'Começamos sempre pela direita (RTL).' },
-          { type: 'mc', prompt: 'Quantos pontos em cima ou embaixo tem a letra Dāl?', ar: 'د', opts: ['Nenhum ponto', '1 ponto embaixo', '2 pontos em cima'], ans: 0, hint: 'Observe bem o desenho acima.', explain: 'د (Dāl) não leva nenhum ponto.' },
-          { type: 'input', prompt: 'Digite a letra do nosso alfabeto que representa o som de د:', ar: 'د', accept: ['d', 'da', 'dal'], placeholder: 'Ex: d', hint: 'Como em “dado”.', explain: 'د (Dāl) equivale ao som de “d”!' }
+          { type: 'mc', prompt: 'Quantos pontos em cima ou embaixo tem a letra Dāl?', ar: '؟', opts: ['Nenhum ponto', '1 ponto embaixo', '2 pontos em cima'], ans: 0, hint: 'Pense no desenho simples de um bumerangue limpo.', explain: 'د (Dāl) não leva nenhum ponto.' },
+          { type: 'input', prompt: 'Digite a letra do nosso alfabeto que representa o som de د:', ar: 'د', hideAudio: true, accept: ['d', 'da', 'dal'], placeholder: 'Digite aqui...', hint: 'Como em “dado”.', explain: 'د (Dāl) equivale ao som de “d”!' }
         ]
       },
       {
@@ -64,7 +64,7 @@ window.UNITS = [
           { type: 'mc', prompt: 'Qual é a direção correta ao ler várias letras árabes seguidas?', ar: '؟', opts: ['Direita → Esquerda', 'Esquerda → Direita'], ans: 0, hint: 'RTL (Right-to-Left).', explain: 'Todo texto árabe segue da direita para a esquerda.' },
           { type: 'mc', prompt: 'Na fala cotidiana, o som de د costuma mudar para “dj” (como em “dia”)?', ar: 'د', opts: ['Não, é sempre “d” seco', 'Sim, vira “dj”'], ans: 0, hint: 'Som limpo como em “dado”.', explain: 'No árabe, د é sempre “d” seco.' },
           { type: 'mc', prompt: 'Qual letra abaixo é exatamente o bumerangue sem ponto?', ar: '؟', opts: ['د', 'ب', 'ت'], ans: 0, hint: 'Sem nenhum ponto em cima ou embaixo.', explain: 'د (Dāl) não tem ponto.' },
-          { type: 'input', prompt: 'Escreva o som curto de Dāl (1 letra):', ar: 'د', accept: ['d', 'da'], placeholder: 'Ex: d', hint: 'Mesma consoante inicial de “dado”.', explain: 'د = “d”!' }
+          { type: 'input', prompt: 'Escreva o som curto de Dāl (1 letra):', ar: 'د', hideAudio: true, accept: ['d', 'da'], placeholder: 'Digite aqui...', hint: 'Mesma consoante inicial de “dado”.', explain: 'د = “d”!' }
         ]
       },
       {
@@ -88,7 +88,7 @@ window.UNITS = [
         steps: [
           { type: 'teach', tag: 'Nova letra', title: 'Escorregador abaixo da linha', ar: 'ر', tr: 'r (Rāʾ)', pt: 'Som de “r” vibrante de “caro”', mnemonic: 'Diferente de د (que senta na linha), ر desce abaixo dela como um escorregador. Também não liga à esquerda.', cta: 'Praticar' },
           { type: 'mc', prompt: 'Qual letra abaixo é Rāʾ (som de “r” vibrante)?', ar: '؟', opts: ['د', 'ا', 'ر'], ans: 2, hint: 'Procure a curva fina que desce abaixo da linha.', explain: 'ر (Rāʾ) tem som de “r” vibrante.' },
-          { type: 'teach', tag: 'Sua 1ª palavra real', title: 'Juntando 3 letras conhecidas', ar: 'دَار', tr: 'dār', pt: 'Lar / casa', breakdown: [{ ar: 'دَ', tr: 'da', note: '1ª (direita)' }, { ar: 'ا', tr: 'ā', note: '2ª (meio)' }, { ar: 'ر', tr: 'r', note: '3ª (esquerda)' }], mnemonic: 'Nenhuma das três se encosta porque د, ا e ر não ligam à esquerda!', cta: 'Ouvir e praticar' }
+          { type: 'teach', tag: 'Sua 1ª palavra real', title: 'Juntando 3 letras conhecidas', ar: 'دَار', tr: 'dār', pt: 'Lar / casa', breakdown: [{ ar: 'دَ', tr: 'da', note: '1ª (direita)' }, { ar: 'ا', tr: 'ā', note: '2ª (meio)' }, { ar: 'ر', tr: 'r', note: '3ª (esquerda)' }], mnemonic: 'Nenhuma das três se encosta porque <bdi class="ar-inline">د</bdi>, <bdi class="ar-inline">ا</bdi> e <bdi class="ar-inline">ر</bdi> não ligam à esquerda!', cta: 'Ouvir e praticar' }
         ]
       },
       {

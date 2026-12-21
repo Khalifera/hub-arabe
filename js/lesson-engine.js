@@ -2,69 +2,69 @@
 // 70% foco no tema atual + 30% revisão espiral/SRS, zero spoilers e exatamente 10 tarefas por lição.
 const TARGET_LESSON_STEPS = 10;
 
-// Frases reais para completar lacuna (desbloqueadas por unidade mínima)
+// Frases reais para completar lacuna (desbloqueadas por unidade e lição mínima)
 const BLANK_BANK = [
-  { minUnit: 1, pre: '', post: 'ا ر', opts: ['دَ', 'بَ', 'سَ', 'حَ'], ans: 0, explain: 'دَار (dār) = lar / casa.', hint: 'Qual letra abre a palavra “dār”?' },
-  { minUnit: 1, pre: 'بَ', post: 'ب', opts: ['ا', 'و', 'ر', 'د'], ans: 0, explain: 'بَاب (bāb) = porta.', hint: 'Vogal longa “ā” entre os dois ب.' },
-  { minUnit: 1, pre: 'دُ', post: 'ر', opts: ['و', 'ا', 'ب', 'ت'], ans: 0, explain: 'دُور (dūr) = lares / casas.', hint: 'Vogal longa “ū”.' },
-  { minUnit: 2, pre: 'بَ', post: 'تٌ', opts: ['يْ', 'نْ', 'ا', 'و'], ans: 0, explain: 'بَيْتٌ (bayt) = casa.', hint: '2 pontos embaixo no meio.' },
-  { minUnit: 2, pre: 'بِ', post: 'تٌ', opts: ['نْ', 'يْ', 'رْ', 'سْ'], ans: 0, explain: 'بِنْتٌ (bint) = menina / filha.', hint: '1 ponto em cima no meio.' },
-  { minUnit: 2, pre: 'دَ', post: 'سٌ', opts: ['رْ', 'يْ', 'نْ', 'و'], ans: 0, explain: 'دَرْسٌ (dars) = lição / aula.', hint: 'A letra “r” teimosa.' },
-  { minUnit: 2, pre: 'سَ', post: 'مٌ', opts: ['لَا', 'بَا', 'دَا', 'رَا'], ans: 0, explain: 'سَلَامٌ (salām) = paz.', hint: 'Ligadura Lām + Alif.' },
-  { minUnit: 3, pre: 'صَ', post: 'حٌ', opts: ['بَا', 'لَا', 'نَا', 'تَا'], ans: 0, explain: 'صَبَاحٌ (ṣabāḥ) = manhã.', hint: 'Começa com Bāʾ + Alif.' },
-  { minUnit: 3, pre: 'كِ', post: 'بٌ', opts: ['تَا', 'بَا', 'سَا', 'نَا'], ans: 0, explain: 'كِتَابٌ (kitāb) = livro.', hint: 'Sílaba “tā”.' },
-  { minUnit: 4, pre: 'كَ', post: 'يم', opts: ['رِ', 'بِ', 'دِ', 'مِ'], ans: 0, explain: 'كَرِيم (Karīm) — nome próprio.', hint: 'Som de “r” vibrante com kasra.' },
-  { minUnit: 6, pre: 'الْبَيْتُ', post: '', opts: ['كَبِيرٌ', 'كَبِيرَةٌ', 'مِنْ'], ans: 0, explain: 'الْبَيْتُ كَبِيرٌ = a casa é grande (masc.).', hint: 'بَيْتٌ é masculino!' },
-  { minUnit: 6, pre: 'الْكِتَابُ', post: '', opts: ['جَدِيدٌ', 'جَدِيدَةٌ', 'فِي'], ans: 0, explain: 'الْكِتَابُ جَدِيدٌ = o livro é novo.', hint: 'كِتَابٌ não termina com ة.' },
-  { minUnit: 7, pre: 'الْمَدِينَةُ', post: '', opts: ['جَمِيلَةٌ', 'جَمِيلٌ', 'أَنَا'], ans: 0, explain: 'الْمَدِينَةُ جَمِيلَةٌ = a cidade é bonita (fem.).', hint: 'Observe o ة no fim de مَدِينَةٌ.' },
-  { minUnit: 7, pre: 'الْغُرْفَةُ', post: '', opts: ['صَغِيرَةٌ', 'صَغِيرٌ', 'نَحْنُ'], ans: 0, explain: 'الْغُرْفَةُ صَغِيرَةٌ = o quarto é pequeno.', hint: 'غُرْفَةٌ é feminina.' },
-  { minUnit: 8, pre: 'أَنَا', post: 'الْبَرَازِيلِ', opts: ['مِنَ', 'فِي', 'أَوْ', 'لَا'], ans: 0, explain: 'أَنَا مِنَ الْبَرَازِيلِ = eu sou do Brasil.', hint: 'Preposição “de / vindo de”.' },
-  { minUnit: 9, pre: 'مَا', post: '؟', opts: ['اسْمُكَ', 'بَيْتِي', 'مِنْ'], ans: 0, explain: 'مَا اسْمُكَ؟ = qual é o seu nome?', hint: 'Pergunta de apresentação.' },
-  { minUnit: 10, pre: 'صَبَاحُ الْخَيْرِ ← صَبَاحُ', post: '', opts: ['النُّورِ', 'السُّوقِ', 'الْبَيْتِ'], ans: 0, explain: 'صَبَاحُ النُّورِ = manhã de luz!', hint: 'Resposta poética a bom dia.' },
-  { minUnit: 11, pre: 'أَنَا', post: 'الْمَطْعَمِ', opts: ['فِي', 'مِنَ', 'لَا', 'كَمْ'], ans: 0, explain: 'أَنَا فِي الْمَطْعَمِ = estou no restaurante.', hint: 'Preposição “em / dentro”.' },
-  { minUnit: 12, pre: '', post: 'قَهْوَةً مِنْ فَضْلِكَ', opts: ['أُرِيدُ', 'أَنَا', 'مَا', 'أَيْنَ'], ans: 0, explain: 'أُرِيدُ قَهْوَةً مِنْ فَضْلِكَ = quero um café, por favor.', hint: 'Verbo “eu quero”.' },
-  { minUnit: 13, pre: 'أَنَا', post: 'الْعَرَبِيَّةَ', opts: ['أَدْرُسُ', 'أَشْرَبُ', 'مِصْرُ'], ans: 0, explain: 'أَدْرُسُ الْعَرَبِيَّةَ = eu estudo árabe.', hint: 'Raiz د-ر-س (estudar).' },
-  { minUnit: 15, pre: 'كُتُبٌ', post: '', opts: ['جَدِيدَةٌ', 'جَدِيدٌ', 'بَيْتٌ'], ans: 0, explain: 'Plural de coisas usa adjetivo feminino singular!', hint: 'كُتُبٌ é plural não humano.' },
-  { minUnit: 16, pre: 'أَمْسِ', post: 'شَايًا', opts: ['شَرِبْتُ', 'أَشْرَبُ', 'مِائَةٌ'], ans: 0, explain: 'أَمْسِ شَرِبْتُ شَايًا = ontem bebi chá.', hint: 'أَمْسِ pede passado (sufixo ـتُ).' },
-  { minUnit: 17, pre: 'أَيْنَ', post: '؟', opts: ['الْفُنْدُقُ', 'غَالِي', 'نَعَمْ'], ans: 0, explain: 'أَيْنَ الْفُنْدُقُ؟ = onde fica o hotel?', hint: 'Substantivo de lugar.' },
-  { minUnit: 18, pre: '', post: 'فَهِمْتُ', opts: ['مَا', 'لَا', 'فِي'], ans: 0, explain: 'مَا فَهِمْتُ = não entendi (passado usa مَا).', hint: 'Qual partícula nega o passado?' }
+  { minUnit: 1, minLesson: 5, pre: '', post: 'ا ر', opts: ['دَ', 'بَ', 'سَ', 'حَ'], ans: 0, pt: 'lar / casa (dār)', explain: 'دَار (dār) = lar / casa.', hint: 'Qual letra abre a palavra “dār”?' },
+  { minUnit: 1, minLesson: 9, pre: 'بَ', post: 'ب', opts: ['ا', 'و', 'ر', 'د'], ans: 0, pt: 'porta (bāb)', explain: 'بَاب (bāb) = porta.', hint: 'Vogal longa “ā” entre os dois ب.' },
+  { minUnit: 1, minLesson: 7, pre: 'دُ', post: 'ر', opts: ['و', 'ا', 'ب', 'ت'], ans: 0, pt: 'lares / casas (dūr)', explain: 'دُور (dūr) = lares / casas.', hint: 'Vogal longa “ū”.' },
+  { minUnit: 2, minLesson: 1, pre: 'بَ', post: 'تٌ', opts: ['يْ', 'نْ', 'ا', 'و'], ans: 0, pt: 'casa (bayt)', explain: 'بَيْتٌ (bayt) = casa.', hint: '2 pontos embaixo no meio.' },
+  { minUnit: 2, minLesson: 1, pre: 'بِ', post: 'تٌ', opts: ['نْ', 'يْ', 'رْ', 'سْ'], ans: 0, pt: 'menina / filha (bint)', explain: 'بِنْتٌ (bint) = menina / filha.', hint: '1 ponto em cima no meio.' },
+  { minUnit: 2, minLesson: 1, pre: 'دَ', post: 'سٌ', opts: ['رْ', 'يْ', 'نْ', 'و'], ans: 0, pt: 'lição / aula (dars)', explain: 'دَرْسٌ (dars) = lição / aula.', hint: 'A letra “r” teimosa.' },
+  { minUnit: 2, minLesson: 1, pre: 'سَ', post: 'مٌ', opts: ['لَا', 'بَا', 'دَا', 'رَا'], ans: 0, pt: 'paz (salām)', explain: 'سَلَامٌ (salām) = paz.', hint: 'Ligadura Lām + Alif.' },
+  { minUnit: 3, minLesson: 1, pre: 'صَ', post: 'حٌ', opts: ['بَا', 'لَا', 'نَا', 'تَا'], ans: 0, pt: 'manhã (ṣabāḥ)', explain: 'صَبَاحٌ (ṣabāḥ) = manhã.', hint: 'Começa com Bāʾ + Alif.' },
+  { minUnit: 3, minLesson: 1, pre: 'كِ', post: 'بٌ', opts: ['تَا', 'بَا', 'سَا', 'نَا'], ans: 0, pt: 'livro (kitāb)', explain: 'كِتَابٌ (kitāb) = livro.', hint: 'Sílaba “tā”.' },
+  { minUnit: 4, minLesson: 1, pre: 'كَ', post: 'يم', opts: ['رِ', 'بِ', 'دِ', 'مِ'], ans: 0, pt: 'Karim (nome próprio)', explain: 'كَرِيم (Karīm) — nome próprio.', hint: 'Som de “r” vibrante com kasra.' },
+  { minUnit: 6, minLesson: 7, pre: 'الْبَيْتُ', post: '', opts: ['كَبِيرٌ', 'كَبِيرَةٌ', 'مِنْ'], ans: 0, pt: 'A casa é grande.', explain: 'الْبَيْتُ كَبِيرٌ = a casa é grande (masc.).', hint: 'بَيْتٌ é masculino!' },
+  { minUnit: 6, minLesson: 10, pre: 'الْكِتَابُ', post: '', opts: ['جَدِيدٌ', 'جَدِيدَةٌ', 'فِي'], ans: 0, pt: 'O livro é novo.', explain: 'الْكِتَابُ جَدِيدٌ = o livro é novo.', hint: 'كِتَابٌ não termina com ة.' },
+  { minUnit: 7, minLesson: 7, pre: 'الْمَدِينَةُ', post: '', opts: ['جَمِيلَةٌ', 'جَمِيلٌ', 'أَنَا'], ans: 0, pt: 'A cidade é bonita.', explain: 'الْمَدِينَةُ جَمِيلَةٌ = a cidade é bonita (fem.).', hint: 'Observe o ة no fim de مَدِينَةٌ.' },
+  { minUnit: 7, minLesson: 8, pre: 'الْغُرْفَةُ', post: '', opts: ['صَغِيرَةٌ', 'صَغِيرٌ', 'نَحْنُ'], ans: 0, pt: 'O quarto é pequeno.', explain: 'الْغُرْفَةُ صَغِيرَةٌ = o quarto é pequeno.', hint: 'غُرْفَةٌ é feminina.' },
+  { minUnit: 8, minLesson: 6, pre: 'أَنَا', post: 'الْبَرَازِيلِ', opts: ['مِنَ', 'فِي', 'أَوْ', 'لَا'], ans: 0, pt: 'Eu sou do Brasil.', explain: 'أَنَا مِنَ الْبَرَازِيلِ = eu sou do Brasil.', hint: 'Preposição “de / vindo de”.' },
+  { minUnit: 9, minLesson: 1, pre: 'مَا', post: '؟', opts: ['اسْمُكَ', 'بَيْتِي', 'مِنْ'], ans: 0, pt: 'Qual é o seu nome?', explain: 'مَا اسْمُكَ؟ = qual é o seu nome?', hint: 'Pergunta de apresentação.' },
+  { minUnit: 10, minLesson: 1, pre: 'صَبَاحُ الْخَيْرِ ← صَبَاحُ', post: '', opts: ['النُّورِ', 'السُّوقِ', 'الْبَيْتِ'], ans: 0, pt: 'Bom dia! ← Manhã de luz!', explain: 'صَبَاحُ النُّورِ = manhã de luz!', hint: 'Resposta poética a bom dia.' },
+  { minUnit: 11, minLesson: 1, pre: 'أَنَا', post: 'الْمَطْعَمِ', opts: ['فِي', 'مِنَ', 'لَا', 'كَمْ'], ans: 0, pt: 'Estou no restaurante.', explain: 'أَنَا فِي الْمَطْعَمِ = estou no restaurante.', hint: 'Preposição “em / dentro”.' },
+  { minUnit: 12, minLesson: 1, pre: '', post: 'قَهْوَةً مِنْ فَضْلِكَ', opts: ['أُرِيدُ', 'أَنَا', 'مَا', 'أَيْنَ'], ans: 0, pt: 'Quero um café, por favor.', explain: 'أُرِيدُ قَهْوَةً مِنْ فَضْلِكَ = quero um café, por favor.', hint: 'Verbo “eu quero”.' },
+  { minUnit: 13, minLesson: 1, pre: 'أَنَا', post: 'الْعَرَبِيَّةَ', opts: ['أَدْرُسُ', 'أَشْرَبُ', 'مِصْرُ'], ans: 0, pt: 'Eu estudo árabe.', explain: 'أَدْرُسُ الْعَرَبِيَّةَ = eu estudo árabe.', hint: 'Raiz د-ر-س (estudar).' },
+  { minUnit: 15, minLesson: 1, pre: 'كُتُبٌ', post: '', opts: ['جَدِيدَةٌ', 'جَدِيدٌ', 'بَيْتٌ'], ans: 0, pt: 'Livros novos.', explain: 'Plural de coisas usa adjetivo feminino singular!', hint: 'كُتُبٌ é plural não humano.' },
+  { minUnit: 16, minLesson: 1, pre: 'أَمْسِ', post: 'شَايًا', opts: ['شَرِبْتُ', 'أَشْرَبُ', 'مِائَةٌ'], ans: 0, pt: 'Ontem bebi chá.', explain: 'أَمْسِ شَرِبْتُ شَايًا = ontem bebi chá.', hint: 'أَمْسِ pede passado (sufixo ـتُ).' },
+  { minUnit: 17, minLesson: 1, pre: 'أَيْنَ', post: '؟', opts: ['الْفُنْدُقُ', 'غَالِي', 'نَعَمْ'], ans: 0, pt: 'Onde fica o hotel?', explain: 'أَيْنَ الْفُنْدُقُ؟ = onde fica o hotel?', hint: 'Substantivo de lugar.' },
+  { minUnit: 18, minLesson: 1, pre: '', post: 'فَهِمْتُ', opts: ['مَا', 'لَا', 'فِي'], ans: 0, pt: 'Não entendi.', explain: 'مَا فَهِمْتُ = não entendi (passado usa مَا).', hint: 'Qual partícula nega o passado?' }
 ];
 
 // Frases para Word Bank (tradução em blocos PT-BR ou montagem árabe)
 const WORD_BANK_DATA = [
-  { minUnit: 6, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'الْبَيْتُ كَبِيرٌ', tiles: ['A', 'casa', 'é', 'grande', 'porta', 'pequena'], answer: ['A', 'casa', 'é', 'grande'], explain: 'الْبَيْتُ كَبِيرٌ = A casa é grande.' },
-  { minUnit: 6, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'الْكِتَابُ جَمِيلٌ', tiles: ['O', 'livro', 'é', 'bonito', 'novo', 'casa'], answer: ['O', 'livro', 'é', 'bonito'], explain: 'الْكِتَابُ جَمِيلٌ = O livro é bonito.' },
-  { minUnit: 7, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'الْمَدْرَسَةُ جَدِيدَةٌ', tiles: ['A', 'escola', 'é', 'nova', 'cidade', 'velha'], answer: ['A', 'escola', 'é', 'nova'], explain: 'الْمَدْرَسَةُ جَدِيدَةٌ = A escola é nova.' },
-  { minUnit: 8, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'أَنَا مِنَ الْبَرَازِيلِ', tiles: ['Eu', 'sou', 'do', 'Brasil', 'Egito', 'no'], answer: ['Eu', 'sou', 'do', 'Brasil'], explain: 'أَنَا مِنَ الْبَرَازِيلِ = Eu sou do Brasil.' },
-  { minUnit: 9, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'عَائِلَتِي كَبِيرَةٌ', tiles: ['Minha', 'família', 'é', 'grande', 'casa', 'pequena'], answer: ['Minha', 'família', 'é', 'grande'], explain: 'عَائِلَتِي كَبِيرَةٌ = Minha família é grande.' },
-  { minUnit: 11, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'أَنَا فِي الْمَطْعَمِ', tiles: ['Estou', 'no', 'restaurante', 'do', 'mercado'], answer: ['Estou', 'no', 'restaurante'], explain: 'أَنَا فِي الْمَطْعَمِ = Estou no restaurante.' },
-  { minUnit: 12, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'أُرِيدُ قَهْوَةً مِنْ فَضْلِكَ', tiles: ['Quero', 'um', 'café,', 'por', 'favor', 'chá,'], answer: ['Quero', 'um', 'café,', 'por', 'favor'], explain: 'أُرِيدُ قَهْوَةً مِنْ فَضْلِكَ = Quero um café, por favor.' },
-  { minUnit: 13, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'أَدْرُسُ الْعَرَبِيَّةَ', tiles: ['Eu', 'estudo', 'árabe', 'bebo', 'café'], answer: ['Eu', 'estudo', 'árabe'], explain: 'أَدْرُسُ الْعَرَبِيَّةَ = Eu estudo árabe.' },
-  { minUnit: 16, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'أَمْسِ دَرَسْتُ', tiles: ['Ontem', 'eu', 'estudei', 'amanhã', 'fui'], answer: ['Ontem', 'eu', 'estudei'], explain: 'أَمْسِ دَرَسْتُ = Ontem eu estudei.' },
-  { minUnit: 18, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'لَا أَفْهَمُ', tiles: ['Eu', 'não', 'entendo', 'quero', 'sim'], answer: ['Eu', 'não', 'entendo'], explain: 'لَا أَفْهَمُ = Eu não entendo.' }
+  { minUnit: 6, minLesson: 7, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'الْبَيْتُ كَبِيرٌ', tiles: ['A', 'casa', 'é', 'grande', 'porta', 'pequena'], answer: ['A', 'casa', 'é', 'grande'], explain: 'الْبَيْتُ كَبِيرٌ = A casa é grande.' },
+  { minUnit: 6, minLesson: 10, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'الْكِتَابُ جَمِيلٌ', tiles: ['O', 'livro', 'é', 'bonito', 'novo', 'casa'], answer: ['O', 'livro', 'é', 'bonito'], explain: 'الْكِتَابُ جَمِيلٌ = O livro é bonito.' },
+  { minUnit: 7, minLesson: 6, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'الْمَدْرَسَةُ جَدِيدَةٌ', tiles: ['A', 'escola', 'é', 'nova', 'cidade', 'velha'], answer: ['A', 'escola', 'é', 'nova'], explain: 'الْمَدْرَسَةُ جَدِيدَةٌ = A escola é nova.' },
+  { minUnit: 8, minLesson: 6, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'أَنَا مِنَ الْبَرَازِيلِ', tiles: ['Eu', 'sou', 'do', 'Brasil', 'Egito', 'no'], answer: ['Eu', 'sou', 'do', 'Brasil'], explain: 'أَنَا مِنَ الْبَرَازِيلِ = Eu sou do Brasil.' },
+  { minUnit: 9, minLesson: 1, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'عَائِلَتِي كَبِيرَةٌ', tiles: ['Minha', 'família', 'é', 'grande', 'casa', 'pequena'], answer: ['Minha', 'família', 'é', 'grande'], explain: 'عَائِلَتِي كَبِيرَةٌ = Minha família é grande.' },
+  { minUnit: 11, minLesson: 1, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'أَنَا فِي الْمَطْعَمِ', tiles: ['Estou', 'no', 'restaurante', 'do', 'mercado'], answer: ['Estou', 'no', 'restaurante'], explain: 'أَنَا فِي الْمَطْعَمِ = Estou no restaurante.' },
+  { minUnit: 12, minLesson: 1, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'أُرِيدُ قَهْوَةً مِنْ فَضْلِكَ', tiles: ['Quero', 'um', 'café,', 'por', 'favor', 'chá,'], answer: ['Quero', 'um', 'café,', 'por', 'favor'], explain: 'أُرِيدُ قَهْوَةً مِنْ فَضْلِكَ = Quero um café, por favor.' },
+  { minUnit: 13, minLesson: 1, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'أَدْرُسُ الْعَرَبِيَّةَ', tiles: ['Eu', 'estudo', 'árabe', 'bebo', 'café'], answer: ['Eu', 'estudo', 'árabe'], explain: 'أَدْرُسُ الْعَرَبِيَّةَ = Eu estudo árabe.' },
+  { minUnit: 16, minLesson: 1, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'أَمْسِ دَرَسْتُ', tiles: ['Ontem', 'eu', 'estudei', 'amanhã', 'fui'], answer: ['Ontem', 'eu', 'estudei'], explain: 'أَمْسِ دَرَسْتُ = Ontem eu estudei.' },
+  { minUnit: 18, minLesson: 1, dir: 'ltr', prompt: 'Monte a tradução em português:', ar: 'لَا أَفْهَمُ', tiles: ['Eu', 'não', 'entendo', 'quero', 'sim'], answer: ['Eu', 'não', 'entendo'], explain: 'لَا أَفْهَمُ = Eu não entendo.' }
 ];
 
 // Palavras reais ricas para o exercício spot_letter (caça à letra na forma cursiva)
 const SPOT_WORDS = [
-  { minUnit: 1, word: 'بَاب', plain: 'باب', tr: 'bāb' },
-  { minUnit: 1, word: 'دَار', plain: 'دار', tr: 'dār' },
-  { minUnit: 1, word: 'دُور', plain: 'دور', tr: 'dūr' },
-  { minUnit: 2, word: 'بَيْتٌ', plain: 'بيت', tr: 'bayt' },
-  { minUnit: 2, word: 'بِنْتٌ', plain: 'بنت', tr: 'bint' },
-  { minUnit: 2, word: 'دَرْسٌ', plain: 'درس', tr: 'dars' },
-  { minUnit: 2, word: 'سَلَامٌ', plain: 'سلام', tr: 'salām' },
-  { minUnit: 2, word: 'شَمْسٌ', plain: 'شمس', tr: 'shams' },
-  { minUnit: 2, word: 'خُبْزٌ', plain: 'خبز', tr: 'khubz' },
-  { minUnit: 2, word: 'جَمِيلٌ', plain: 'جميل', tr: 'jamīl' },
-  { minUnit: 3, word: 'صَبَاحٌ', plain: 'صباح', tr: 'ṣabāḥ' },
-  { minUnit: 3, word: 'طَرِيقٌ', plain: 'طريق', tr: 'ṭarīq' },
-  { minUnit: 3, word: 'قَهْوَةٌ', plain: 'قهوة', tr: 'qahwa' },
-  { minUnit: 3, word: 'كِتَابٌ', plain: 'كتاب', tr: 'kitāb' },
-  { minUnit: 4, word: 'مَدِينَةٌ', plain: 'مدينة', tr: 'madīna' },
-  { minUnit: 5, word: 'مَكْتَبٌ', plain: 'مكتب', tr: 'maktab' },
-  { minUnit: 6, word: 'مَدْرَسَةٌ', plain: 'مدرسة', tr: 'madrasa' },
-  { minUnit: 11, word: 'مَطْعَمٌ', plain: 'مطعم', tr: 'maṭʿam' },
-  { minUnit: 17, word: 'فُنْدُقٌ', plain: 'فندق', tr: 'funduq' }
+  { minUnit: 1, minLesson: 9, word: 'بَاب', plain: 'باب', tr: 'bāb' },
+  { minUnit: 1, minLesson: 5, word: 'دَار', plain: 'دار', tr: 'dār' },
+  { minUnit: 1, minLesson: 7, word: 'دُور', plain: 'دور', tr: 'dūr' },
+  { minUnit: 2, minLesson: 1, word: 'بَيْتٌ', plain: 'بيت', tr: 'bayt' },
+  { minUnit: 2, minLesson: 1, word: 'بِنْتٌ', plain: 'بنت', tr: 'bint' },
+  { minUnit: 2, minLesson: 1, word: 'دَرْسٌ', plain: 'درس', tr: 'dars' },
+  { minUnit: 2, minLesson: 1, word: 'سَلَامٌ', plain: 'سلام', tr: 'salām' },
+  { minUnit: 2, minLesson: 1, word: 'شَمْسٌ', plain: 'شمس', tr: 'shams' },
+  { minUnit: 2, minLesson: 1, word: 'خُبْزٌ', plain: 'خبز', tr: 'khubz' },
+  { minUnit: 2, minLesson: 1, word: 'جَمِيلٌ', plain: 'جميل', tr: 'jamīl' },
+  { minUnit: 3, minLesson: 1, word: 'صَبَاحٌ', plain: 'صباح', tr: 'ṣabāḥ' },
+  { minUnit: 3, minLesson: 1, word: 'طَرِيقٌ', plain: 'طريق', tr: 'ṭarīq' },
+  { minUnit: 3, minLesson: 1, word: 'قَهْوَةٌ', plain: 'قهوة', tr: 'qahwa' },
+  { minUnit: 3, minLesson: 1, word: 'كِتَابٌ', plain: 'كتاب', tr: 'kitāb' },
+  { minUnit: 4, minLesson: 1, word: 'مَدِينَةٌ', plain: 'مدينة', tr: 'madīna' },
+  { minUnit: 5, minLesson: 1, word: 'مَكْتَبٌ', plain: 'مكتب', tr: 'maktab' },
+  { minUnit: 6, minLesson: 1, word: 'مَدْرَسَةٌ', plain: 'مدرسة', tr: 'madrasa' },
+  { minUnit: 11, minLesson: 1, word: 'مَطْعَمٌ', plain: 'مطعم', tr: 'maṭʿam' },
+  { minUnit: 17, minLesson: 1, word: 'فُنْدُقٌ', plain: 'فندق', tr: 'funduq' }
 ];
 
 function _hashStr(s) {
@@ -226,14 +226,15 @@ function buildLessonSteps(unit, lesson, lIdx) {
   const allLetters = [...allLettersMap.values()];
   const unitWords = [...unitWordsMap.values()];
   const allWords = [...allWordsMap.values()];
-  const distractorLetters = allLetters.length >= 4 ? allLetters : AR_LETTERS;
+  const distractorLetters = allLetters.length >= 2 ? allLetters : AR_LETTERS;
+  const isUnlocked = item => item.minUnit < unit.id || (item.minUnit === unit.id && (item.minLesson || 1) <= lIdx + 1);
 
   // Buckets por tipo cognitivo para garantir curva em 3 atos (sem repetir o mesmo tipo seguido!)
   const act2Pool = { audio: [], spot: [], blank: [], mc: [] };
   const act3Pool = { prod: [] };
 
   // 1) spot_letter (caça à letra em palavra real)
-  const availSpots = _seededShuffle(SPOT_WORDS.filter(sw => sw.minUnit <= unit.id), rand);
+  const availSpots = _seededShuffle(SPOT_WORDS.filter(isUnlocked), rand);
   for (const sw of availSpots.slice(0, 4)) {
     const plainLetters = [..._stripHarak(sw.word)].filter(c => LETTER_MAP.has(c));
     if (!plainLetters.length) continue;
@@ -260,12 +261,13 @@ function buildLessonSteps(unit, lesson, lIdx) {
   }
 
   // 2) blank (completar lacuna em frase real)
-  const availBlanks = _seededShuffle(BLANK_BANK.filter(b => b.minUnit <= unit.id), rand);
+  const availBlanks = _seededShuffle(BLANK_BANK.filter(isUnlocked), rand);
   for (const b of availBlanks.slice(0, 4)) {
     act2Pool.blank.push({
       type: 'blank',
       prompt: 'Complete a lacuna com a opção correta:',
       ar: `${b.pre} ${b.post}`.trim(),
+      pt: b.pt || '',
       pre: b.pre,
       post: b.post,
       opts: b.opts.slice(),
@@ -276,7 +278,7 @@ function buildLessonSteps(unit, lesson, lIdx) {
   }
 
   // 3) word_bank + input + tile (produção ativa — Ato 3)
-  const availWB = _seededShuffle(WORD_BANK_DATA.filter(w => w.minUnit <= unit.id && _hasAudio(w.ar)), rand);
+  const availWB = _seededShuffle(WORD_BANK_DATA.filter(w => isUnlocked(w) && _hasAudio(w.ar)), rand);
   for (const wb of availWB.slice(0, 2)) {
     act3Pool.prod.push({
       type: 'word_bank',
@@ -304,10 +306,10 @@ function buildLessonSteps(unit, lesson, lIdx) {
     }
   }
 
-  // 4) audio_mc + mc (com 3–4 opções, priorizando 70% unidade atual!)
+  // 4) audio_mc + mc (com opções desbloqueadas, priorizando 70% unidade atual!)
   const focusLetters = _seededShuffle([...unitLetters, ..._seededShuffle(allLetters, rand).slice(0, 2)], rand);
   for (const target of focusLetters.slice(0, 5)) {
-    if (distractorLetters.length < 3) break;
+    if (distractorLetters.length < 2) break;
     const dist = _seededShuffle(distractorLetters.filter(x => x.ar !== target.ar), rand).slice(0, 3);
     const optsL = _seededShuffle([target, ...dist], rand);
     if (_hasAudio(target.soundAr || target.ar)) {
@@ -315,6 +317,7 @@ function buildLessonSteps(unit, lesson, lIdx) {
         type: 'audio_mc',
         prompt: 'Ouça o som e escolha a letra correspondente:',
         ar: target.soundAr || target.ar,
+        _targetKey: `L:${target.ar}`,
         opts: optsL.map(o => o.ar),
         ans: optsL.findIndex(o => o.ar === target.ar),
         hint: target.tip.split('.')[0] + '.',
@@ -325,6 +328,7 @@ function buildLessonSteps(unit, lesson, lIdx) {
       type: 'mc',
       prompt: `Qual letra representa o som “${target.soundTr || target.sound}”?`,
       ar: '؟',
+      _targetKey: `L:${target.ar}`,
       opts: optsL.map(o => o.ar),
       ans: optsL.findIndex(o => o.ar === target.ar),
       hint: target.tip.split('.')[0] + '.',
@@ -342,6 +346,7 @@ function buildLessonSteps(unit, lesson, lIdx) {
       type: 'audio_mc',
       prompt: 'Ouça a palavra e aponte a escrita correta:',
       ar: w.ar,
+      _targetKey: `W:${w.plain}`,
       opts: optsW.map(o => o.ar),
       ans: optsW.findIndex(o => o.plain === w.plain),
       hint: `Significa “${w.pt}”.`,
@@ -351,6 +356,7 @@ function buildLessonSteps(unit, lesson, lIdx) {
       type: 'mc',
       prompt: 'O que significa a palavra abaixo?',
       ar: w.ar,
+      _targetKey: `W:${w.plain}`,
       opts: optsW.map(o => o.pt),
       ans: optsW.findIndex(o => o.plain === w.plain),
       hint: w.spoken || `Começa com o som “${(w.tr || '').slice(0, 2)}”.`,
@@ -361,12 +367,21 @@ function buildLessonSteps(unit, lesson, lIdx) {
   // Reserva o último slot (Passo 10) para `pairs` quando houver >= 3 itens
   const pairsStep = _makePairsStep(unitLetters, unitWords, allLetters, allWords, rand);
   const fillTarget = pairsStep ? TARGET_LESSON_STEPS - 1 : TARGET_LESSON_STEPS;
+  const usedTargetKeys = new Set();
+  for (const s of base) {
+    if ((s.type === 'audio_mc' || s.type === 'mc') && s.ar && s.ar !== '؟') {
+      usedTargetKeys.add(`L:${_stripHarak(s.ar)}`);
+      usedTargetKeys.add(`W:${_stripHarak(s.ar)}`);
+    }
+  }
 
-  const tryAdd = st => {
+  const tryAdd = (st, allowDupTarget = false) => {
     if (!st || base.length >= fillTarget) return false;
     const k = _stepKey(st);
     if (seen.has(k)) return false;
+    if (!allowDupTarget && st._targetKey && usedTargetKeys.has(st._targetKey)) return false;
     seen.add(k);
+    if (st._targetKey) usedTargetKeys.add(st._targetKey);
     base.push(st);
     return true;
   };
@@ -378,7 +393,7 @@ function buildLessonSteps(unit, lesson, lIdx) {
     const lastType = base[base.length - 1]?.type;
     const bucket = ring[rIdx % ring.length];
     rIdx++;
-    const cand = bucket.find(c => !seen.has(_stepKey(c)) && c.type !== lastType);
+    const cand = bucket.find(c => !seen.has(_stepKey(c)) && c.type !== lastType && (!c._targetKey || !usedTargetKeys.has(c._targetKey)));
     if (cand && tryAdd(cand)) { stuck = 0; } else { stuck++; }
   }
 
@@ -398,7 +413,7 @@ function buildLessonSteps(unit, lesson, lIdx) {
   }
   for (const c of leftovers) {
     if (base.length >= fillTarget) break;
-    tryAdd(c);
+    tryAdd(c, true);
   }
 
   // Passo 10: fechamento dinâmico com `pairs`!
