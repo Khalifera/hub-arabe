@@ -128,6 +128,6 @@ function renderDailyQuestsAside() {
       </div>
       <div class="pbar pbar-sm"><div class="pfill${it.done ? ' gold' : ''}" style="transform:scaleX(${it.cur / it.target})"></div></div>
     </div>`).join('') + (srs.due > 0
-      ? `<div class="srs-note">${iconSvg('refresh', 'ico ico-xs')}<span>${srs.due} ${srs.due === 1 ? 'item pronto' : 'itens prontos'} para revisão</span></div>`
+      ? `<button type="button" class="srs-note" onclick="startQuickSprint()">${iconSvg('refresh', 'ico ico-xs')}<span>${srs.due} ${srs.due === 1 ? 'item pronto' : 'itens prontos'} para revisão</span></button>`
       : '');
 }

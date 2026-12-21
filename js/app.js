@@ -87,7 +87,7 @@ function renderProgressPage() {
 function applyTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
   const m = $('metaTheme');
-  if (m) m.setAttribute('content', t === 'light' ? '#fbf8f1' : '#0d1518');
+  if (m) m.setAttribute('content', t === 'light' ? '#f6f1e6' : '#0d1815');
   const b = $('btnTheme');
   if (b) b.setAttribute('aria-label', t === 'light' ? 'Ativar modo escuro' : 'Ativar modo claro');
   try { localStorage.setItem('hub_ar_theme_v1', t); } catch (e) {}

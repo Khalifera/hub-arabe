@@ -160,13 +160,16 @@ function renderPath() {
 
   let curId = null;
   let curSec = 1;
+  let curUnitId = UNITS[0].id;
+  let curLIdx = 0;
   for (const u of UNITS) {
-    for (const l of u.lessons) {
-      if (!doneMap[l.id]) { curId = l.id; curSec = u.section || 1; break; }
+    for (let li = 0; li < u.lessons.length; li++) {
+      const l = u.lessons[li];
+      if (!doneMap[l.id]) { curId = l.id; curSec = u.section || 1; curUnitId = u.id; curLIdx = li; break; }
     }
     if (curId) break;
   }
-  if (!curId) { curId = UNITS[0].lessons[0].id; curSec = UNITS[0].section || 1; }
+  if (!curId) { curId = UNITS[0].lessons[0].id; curSec = UNITS[0].section || 1; curUnitId = UNITS[0].id; curLIdx = 0; }
   const activeSec = ACTIVE_SECTION || curSec;
   const secObj = sections.find(s => s.id === activeSec) || sections[0];
   const visibleUnits = UNITS.filter(u => (u.section || 1) === activeSec);
@@ -195,7 +198,7 @@ function renderPath() {
           ${embHtml}
         </button>`;
       const nodeHtml = isCur
-        ? `<div class="node-cur-ring"><svg class="node-rub-star" viewBox="0 0 92 92" fill="none" aria-hidden="true"><rect x="19" y="19" width="54" height="54" rx="5" stroke="currentColor" stroke-width="1.35" stroke-opacity="0.72"/><rect x="19" y="19" width="54" height="54" rx="5" transform="rotate(45 46 46)" stroke="currentColor" stroke-width="1.35" stroke-opacity="0.52"/></svg>${btnHtml}</div>`
+        ? `<div class="node-cur-ring"><svg class="node-rub-star" viewBox="0 0 104 104" fill="none" aria-hidden="true"><rect x="17" y="17" width="70" height="70" rx="5" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.72"/><rect x="17" y="17" width="70" height="70" rx="5" transform="rotate(45 52 52)" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.54"/></svg>${btnHtml}</div>`
         : btnHtml;
       return `<div class="path-node-wrap${isCur ? ' is-cur' : ''}" style="--ox:${ox}px">
         ${isCur ? '<div class="node-float">Começar</div>' : ''}
@@ -238,7 +241,7 @@ function renderPath() {
           <div class="ar ar-lg hero-ar">أَهْلًا وَسَهْلًا!</div>
           <h2>Sua trilha de árabe</h2>
           <p class="muted-txt">18 unidades em 3 seções progressivas (216 lições) — do traço inicial da escrita até diálogos reais.</p>
-          <button type="button" class="bp bp-hero" onclick="startQuickSprint()">Sessão rápida (+25 XP)</button>
+          <button type="button" class="bp bp-hero" onclick="openUnitLesson(${curUnitId}, ${curLIdx})">Continuar trilha</button>
         </div>
       </div>
     </div>
