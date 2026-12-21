@@ -113,7 +113,15 @@ const AR_VOCAB = [
   { cat: 'numeros', ar: 'سَبْعَةٌ (٧)', plain: 'سبعة', tr: 'sabʿa', pt: '7 — sete', spoken: 'Universal: sabʿa.', level: 1 },
   { cat: 'numeros', ar: 'ثَمَانِيَةٌ (٨)', plain: 'ثمانية', tr: 'thamāniya', pt: '8 — oito', spoken: 'Na fala: tamānya.', level: 1 },
   { cat: 'numeros', ar: 'تِسْعَةٌ (٩)', plain: 'تسعة', tr: 'tisʿa', pt: '9 — nove', spoken: 'Universal: tisʿa.', level: 1 },
-  { cat: 'numeros', ar: 'عَشَرَةٌ (١٠)', plain: 'عشرة', tr: 'ʿashara', pt: '10 — dez', spoken: 'Universal: ʿashara.', level: 1 }
+  { cat: 'numeros', ar: 'عَشَرَةٌ (١٠)', plain: 'عشرة', tr: 'ʿashara', pt: '10 — dez', spoken: 'Universal: ʿashara.', level: 1 },
+  { cat: 'numeros', ar: 'عِشْرُونَ (٢٠)', plain: 'عشرون', tr: 'ʿishrūn', pt: '20 — vinte', spoken: 'Na fala: ʿishrīn.', level: 2 },
+  { cat: 'numeros', ar: 'خَمْسُونَ (٥٠)', plain: 'خمسون', tr: 'khamsūn', pt: '50 — cinquenta', spoken: 'Na fala: khamsīn.', level: 2 },
+  { cat: 'numeros', ar: 'مِائَةٌ (١٠٠)', plain: 'مائة', tr: 'miʾa', pt: '100 — cem', spoken: 'Na fala: miyya.', level: 2 },
+  { cat: 'pessoas', ar: 'أَبٌ / أُمٌّ', plain: 'أب / أم', tr: 'ab / umm', pt: 'Pai / Mãe', spoken: 'Meu pai: أَبِي (abī) · Minha mãe: أُمِّي (ummī).', level: 1 },
+  { cat: 'pessoas', ar: 'أَخٌ / أُخْتٌ', plain: 'أخ / أخت', tr: 'akh / ukht', pt: 'Irmão / Irmã', spoken: 'Meu irmão: أَخِي / akhūya.', level: 1 },
+  { cat: 'adjetivos', ar: 'الْيَوْمَ', plain: 'اليوم', tr: 'al-yawm', pt: 'Hoje', spoken: 'Universal: il-yōm.', level: 1 },
+  { cat: 'adjetivos', ar: 'غَدًا', plain: 'غدا', tr: 'ghadan', pt: 'Amanhã', spoken: 'Na fala: بُكْرَا (bukrā).', level: 1 },
+  { cat: 'adjetivos', ar: 'غَالِي / رَخِيص', plain: 'غالي / رخيص', tr: 'ghālī / rakhīṣ', pt: 'Caro / Barato', spoken: 'Essencial no souq!', level: 2 }
 ];
 
 const AR_ROOTS = [

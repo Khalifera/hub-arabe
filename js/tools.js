@@ -6,16 +6,15 @@ function openTool(s) {
 }
 
 function setScope(s) {
-  ['alpha', 'cult', 'vocab', 'harak', 'anlz', 'chk'].forEach(k => {
+  ['vocab', 'cult', 'harak', 'anlz'].forEach(k => {
     const p = $('t' + k[0].toUpperCase() + k.slice(1));
     const b = $('b' + k[0].toUpperCase() + k.slice(1));
     const active = k === s;
     if (p) { p.classList.toggle('is-hidden', !active); p.style.display = active ? 'flex' : 'none'; }
     if (b) { b.classList.toggle('on', active); b.setAttribute('aria-selected', String(active)); }
   });
-  if (s === 'alpha') renderAlphaTable();
-  if (s === 'cult' && typeof renderCultureTab === 'function') renderCultureTab();
   if (s === 'vocab') renderVocabTable();
+  if (s === 'cult' && typeof renderCultureTab === 'function') renderCultureTab();
   if (s === 'harak') renderHarakGrid();
   if (s === 'anlz') renderAnalyzerPresets();
 }
@@ -141,9 +140,9 @@ function updChk() {
   if (!bs.length) return;
   const d = bs.filter(b => b.checked).length;
   const p = Math.round((d / bs.length) * 100);
-  $('pTxt').textContent = `${p}% (${d}/${bs.length})`;
-  $('mProg').textContent = `${p}%`;
-  $('pFill').style.transform = `scaleX(${p / 100})`;
+  if ($('pTxt')) $('pTxt').textContent = `${p}% (${d}/${bs.length})`;
+  if ($('mProg')) $('mProg').textContent = `${p}%`;
+  if ($('pFill')) $('pFill').style.transform = `scaleX(${p / 100})`;
 }
 
 let _lastDlgOpener = null;
@@ -166,7 +165,7 @@ function confirmRstChk() {
   closeResetDlg();
 }
 
-(function initChk() {
+function mountChecklist() {
   const sv = getChkStore();
   const box = $('chkBox');
   if (!box) return;
@@ -178,4 +177,5 @@ function confirmRstChk() {
     updChk();
   }));
   updChk();
-})();
+}
+mountChecklist();

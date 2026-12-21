@@ -133,32 +133,104 @@ function analyzeArabicWord(raw) {
   return { joined, plain: stripHarakat(text), letters: realLetters, allUnits: letters, tr };
 }
 
-function speakAr(text, btn) {
-  const clean = String(text || '').replace(/[·()]/g, ' ').trim();
-  if (!clean) return;
-  if (!('speechSynthesis' in window)) {
-    if (btn) btn.title = 'Áudio indisponível neste navegador';
-    return;
+let _CUR_AUDIO = null;
+let _CUR_BTN = null;
+
+function lookupAudioSrc(text) {
+  if (typeof AR_AUDIO_MAP === 'undefined') return null;
+  const raw = String(text || '').trim();
+  if (AR_AUDIO_MAP[raw]) return AR_AUDIO_MAP[raw];
+  const noParen = raw.replace(/\([^)]*\)/g, '').trim();
+  if (AR_AUDIO_MAP[noParen]) return AR_AUDIO_MAP[noParen];
+  if (noParen.includes(' / ')) {
+    const first = noParen.split(' / ')[0].trim();
+    if (AR_AUDIO_MAP[first]) return AR_AUDIO_MAP[first];
+    const fp = stripHarakat(first);
+    if (AR_AUDIO_MAP[fp]) return AR_AUDIO_MAP[fp];
   }
-  try {
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(clean);
-    u.lang = 'ar-SA';
-    u.rate = 0.88;
-    const voices = window.speechSynthesis.getVoices() || [];
-    const arVoice = voices.find(v => /^ar/i.test(v.lang));
-    if (arVoice) u.voice = arVoice;
-    if (btn) btn.classList.add('speaking');
-    u.onend = () => { if (btn) btn.classList.remove('speaking'); };
-    u.onerror = () => { if (btn) btn.classList.remove('speaking'); };
-    window.speechSynthesis.speak(u);
-  } catch (e) {
-    if (btn) btn.classList.remove('speaking');
+  const plain = stripHarakat(noParen);
+  if (plain && AR_AUDIO_MAP[plain]) return AR_AUDIO_MAP[plain];
+  return null;
+}
+
+function stopCurAudio() {
+  if (_CUR_AUDIO) {
+    try { _CUR_AUDIO.pause(); } catch (e) {}
+    _CUR_AUDIO = null;
+  }
+  if (_CUR_BTN) {
+    _CUR_BTN.classList.remove('speaking');
+    _CUR_BTN = null;
   }
 }
 
-function audioBtn(text, label = 'Ouvir') {
-  return `<button type="button" class="audio-btn" onclick="speakAr('${escAttr(text)}',this)" aria-label="${escAttr(label)}: ${escAttr(text)}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>${label ? `<span>${escHtml(label)}</span>` : ''}</button>`;
+function playLetterSequence(text, btn, slow) {
+  const letters = [...stripHarakat(text)].filter(ch => IS_AR_LETTER_RE.test(ch));
+  const srcs = letters.map(ch => lookupAudioSrc(ch)).filter(Boolean);
+  if (!srcs.length) return false;
+  let i = 0;
+  if (btn) { btn.classList.add('speaking'); _CUR_BTN = btn; }
+  const next = () => {
+    if (i >= srcs.length) { stopCurAudio(); return; }
+    const a = new Audio(srcs[i++]);
+    a.playbackRate = slow ? 0.78 : 1.05;
+    _CUR_AUDIO = a;
+    a.onended = next;
+    a.onerror = next;
+    a.play().catch(next);
+  };
+  next();
+  return true;
+}
+
+function speakAr(text, btn, slow = false) {
+  const clean = String(text || '').trim();
+  if (!clean) return;
+  stopCurAudio();
+
+  const src = lookupAudioSrc(clean);
+  if (src) {
+    const a = new Audio(src);
+    a.playbackRate = slow ? 0.72 : 1.0;
+    _CUR_AUDIO = a;
+    if (btn) { btn.classList.add('speaking'); _CUR_BTN = btn; }
+    a.onended = stopCurAudio;
+    a.onerror = stopCurAudio;
+    a.play().catch(() => { stopCurAudio(); });
+    return;
+  }
+
+  // Fallback: Web Speech SOMENTE se houver voz árabe instalada; senão toca letras em MP3
+  if ('speechSynthesis' in window) {
+    const voices = window.speechSynthesis.getVoices() || [];
+    const arVoice = voices.find(v => /^ar/i.test(v.lang));
+    if (arVoice) {
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(clean.replace(/[·()]/g, ' ').trim());
+        u.lang = 'ar-SA';
+        u.rate = slow ? 0.65 : 0.9;
+        u.voice = arVoice;
+        if (btn) { btn.classList.add('speaking'); _CUR_BTN = btn; }
+        u.onend = stopCurAudio;
+        u.onerror = stopCurAudio;
+        window.speechSynthesis.speak(u);
+        return;
+      } catch (e) {}
+    }
+  }
+  playLetterSequence(clean, btn, slow);
+}
+
+function audioBtn(text, label = 'Ouvir', slow = false) {
+  const ico = slow
+    ? '<span aria-hidden="true">🐢</span>'
+    : '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+  return `<button type="button" class="audio-btn${slow ? ' slow' : ''}" onclick="speakAr('${escAttr(text)}',this,${slow})" aria-label="${escAttr(label || (slow ? 'Ouvir devagar' : 'Ouvir'))}: ${escAttr(text)}">${ico}${label ? `<span>${escHtml(label)}</span>` : ''}</button>`;
+}
+
+function audioPair(text) {
+  return `<span class="audio-pair">${audioBtn(text, 'Ouvir', false)}${audioBtn(text, '0.7×', true)}</span>`;
 }
 
 function renderLetterStrip(chars, title = '') {

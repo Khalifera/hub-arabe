@@ -1,0 +1,496 @@
+// Hub de Letras & Central de Prática fora da Trilha (estilo Duolingo Practice Hub + Stories)
+const AR_MISTAKES_KEY = 'hub_ar_mistakes_v3';
+const AR_LETTERS_MAST_KEY = 'hub_ar_letters_v3';
+
+function loadMistakes() {
+  try { return JSON.parse(localStorage.getItem(AR_MISTAKES_KEY) || '[]'); }
+  catch (e) { return []; }
+}
+function saveMistakes(list) {
+  try { localStorage.setItem(AR_MISTAKES_KEY, JSON.stringify(list.slice(-30))); } catch (e) {}
+}
+function recordMistake(step) {
+  if (!step || !step.prompt) return;
+  const list = loadMistakes();
+  const key = `${step.type}|${step.prompt}|${step.ar || ''}`;
+  if (!list.some(x => x._k === key)) {
+    list.push({ ...step, _k: key });
+    saveMistakes(list);
+  }
+}
+function clearMistake(step) {
+  if (!step || !step._k) return;
+  const list = loadMistakes().filter(x => x._k !== step._k);
+  saveMistakes(list);
+}
+
+function loadLetterMastery() {
+  try { return JSON.parse(localStorage.getItem(AR_LETTERS_MAST_KEY) || '{}'); }
+  catch (e) { return {}; }
+}
+function bumpLetterMastery(ch, delta = 1) {
+  const m = loadLetterMastery();
+  m[ch] = Math.max(0, Math.min(5, (m[ch] || 0) + delta));
+  try { localStorage.setItem(AR_LETTERS_MAST_KEY, JSON.stringify(m)); } catch (e) {}
+}
+
+// ==================== 3 MINI-HISTÓRIAS INTERATIVAS (DUOLINGO STORIES) ====================
+const AR_STORIES = [
+  {
+    id: 'cafe',
+    title: 'Um Café em Beirute',
+    ar: 'فِي الْمَقْهَى',
+    level: 'Nível 1',
+    desc: 'Peça seu café, responda ao cumprimento e peça a conta.',
+    lines: [
+      { who: 'Garçom', ar: 'صَبَاحُ الْخَيْرِ! مَرْحَبًا بِكَ.', tr: 'ṣabāḥ al-khayr! marḥaban bik.', pt: 'Bom dia! Seja bem-vindo.' },
+      { who: 'Você', ar: 'صَبَاحُ النُّورِ! شُكْرًا.', tr: 'ṣabāḥ an-nūr! shukran.', pt: 'Bom dia (manhã de luz)! Obrigado.' },
+      { q: { prompt: 'Por que você respondeu com النُّورِ (a luz)?', opts: ['Porque é resposta tradicional a صَبَاحُ الْخَيْرِ', 'Porque pediu café', 'Porque vai embora'], ans: 0, explain: 'No mundo árabe, “bom dia” é sempre respondido poeticamente com “manhã de luz!”' } },
+      { who: 'Garçom', ar: 'مَاذَا تُرِيدُ؟ قَهْوَةً أَمْ شَايًا؟', tr: 'mādhā turīdu? qahwatan am shāyan?', pt: 'O que você quer? Café ou chá?' },
+      { who: 'Você', ar: 'أُرِيدُ قَهْوَةً بِدُونِ سُكَّرٍ، مِنْ فَضْلِكَ.', tr: 'urīdu qahwatan bidūn sukkar, min faḍlik.', pt: 'Quero um café sem açúcar, por favor.' },
+      { who: 'Garçom', ar: 'تَفَضَّلْ! الْقَهْوَةُ جَيِّدَةٌ جِدًّا.', tr: 'tafaḍḍal! al-qahwa jayyida jiddan.', pt: 'Aqui está! O café está muito bom.' },
+      { who: 'Você', ar: 'مُمْتَازٌ! الْحِسَابُ لَوْ سَمَحْتَ.', tr: 'mumtāz! al-ḥisāb law samaḥt.', pt: 'Excelente! A conta, por favor.' },
+      { q: { prompt: 'O que o cliente pediu no final?', opts: ['Mais açúcar', 'A conta', 'Um livro'], ans: 1, explain: 'الْحِسَاب (al-ḥisāb) = a conta.' } }
+    ]
+  },
+  {
+    id: 'souq',
+    title: 'No Souq do Cairo',
+    ar: 'فِي السُّوقِ',
+    level: 'Nível 2',
+    desc: 'Pergunte preços, descubra um desconto e pratique números orientais.',
+    lines: [
+      { who: 'Vendedor', ar: 'أَهْلًا وَسَهْلًا! مَاذَا تُرِيدُ؟', tr: 'ahlan wa sahlan! mādhā turīdu?', pt: 'Bem-vindo! O que procura?' },
+      { who: 'Você', ar: 'هٰذَا جَمِيلٌ جِدًّا. بِكَمْ هٰذَا؟', tr: 'hādhā jamīl jiddan. bi-kam hādhā?', pt: 'Isto é muito bonito. Quanto custa isto?' },
+      { who: 'Vendedor', ar: 'بِمِائَةٍ وَخَمْسِينَ.', tr: 'bi-miʾa wa khamsīn.', pt: 'Por cento e cinquenta (١٥٠).' },
+      { q: { prompt: 'Qual valor o vendedor disse?', opts: ['50 (٥٠)', '100 (١٠٠)', '150 (١٥٠)'], ans: 2, explain: 'مِائَة (100) + خَمْسِينَ (50) = 150!' } },
+      { who: 'Você', ar: 'غَالِي شُوَيَّة!', tr: 'ghālī shuwayya!', pt: 'Está um pouco caro!' },
+      { who: 'Vendedor', ar: 'طَيِّبْ! بِمِائَةٍ لَكَ.', tr: 'ṭayyib! bi-miʾa lak.', pt: 'Tudo bem! Por cem (١٠٠) para você.' },
+      { who: 'Você', ar: 'شُكْرًا! مَعَ السَّلَامَةِ.', tr: 'shukran! maʿa s-salāma.', pt: 'Obrigado! Tchau.' },
+      { q: { prompt: 'O vendedor aceitou baixar o preço para quanto?', opts: ['20', '100', '200'], ans: 1, explain: 'مِائَة (miʾa / miyya) = 100.' } }
+    ]
+  },
+  {
+    id: 'friend',
+    title: 'O Novo Amigo',
+    ar: 'صَدِيقٌ جَدِيدٌ',
+    level: 'Nível 1',
+    desc: 'Apresente-se, diga de onde é e combine de estudar árabe.',
+    lines: [
+      { who: 'Karim', ar: 'مَرْحَبًا! أَنَا كَرِيم. مَا اسْمُكَ؟', tr: 'marḥaban! anā Karīm. mā ismuka?', pt: 'Olá! Eu sou Karim. Qual o seu nome?' },
+      { who: 'Você', ar: 'أَنَا مِنَ الْبَرَازِيلِ. تَشَرَّفْنَا!', tr: 'anā mina l-barāzīl. tasharrafnā!', pt: 'Eu sou do Brasil. Muito prazer!' },
+      { who: 'Karim', ar: 'هَلْ تَدْرُسُ الْعَرَبِيَّةَ؟', tr: 'hal tadrusu l-ʿarabiyya?', pt: 'Você estuda árabe?' },
+      { q: { prompt: 'O que Karim perguntou?', opts: ['Se você bebe café', 'Se você estuda árabe', 'Onde fica o mercado'], ans: 1, explain: 'تَدْرُسُ (tadrusu) vem da raiz د-ر-س (estudar).' } },
+      { who: 'Você', ar: 'نَعَمْ! أَنَا أَدْرُسُ الْيَوْمَ.', tr: 'naʿam! anā adrusu l-yawm.', pt: 'Sim! Eu estou estudando hoje.' },
+      { who: 'Karim', ar: 'مُمْتَازٌ! إِنْ شَاءَ اللهُ غَدًا نَشْرَبُ شَايًا.', tr: 'mumtāz! in shāʾa llāh ghadan nashrabu shāyan.', pt: 'Excelente! Se Deus quiser, amanhã bebemos chá.' },
+      { q: { prompt: 'Quando eles vão beber chá?', opts: ['Hoje', 'Amanhã', 'Ontem'], ans: 1, explain: 'غَدًا (ghadan / na fala: bukrā) = amanhã.' } }
+    ]
+  }
+];
+
+// ==================== ABA LETRAS (SCRIPT HUB ESTILO DUOLINGO) ====================
+let SELECTED_LETTER_IDX = 0;
+
+function renderLettersHub() {
+  const box = $('lettersContent');
+  if (!box) return;
+  const mast = loadLetterMastery();
+  const sel = AR_LETTERS[SELECTED_LETTER_IDX] || AR_LETTERS[0];
+  const mastered = AR_LETTERS.filter(l => (mast[l.ar] || 0) >= 3).length;
+
+  const tiles = AR_LETTERS.map((l, i) => {
+    const lv = mast[l.ar] || 0;
+    const pct = Math.round((lv / 5) * 100);
+    return `<button type="button" class="script-tile${i === SELECTED_LETTER_IDX ? ' on' : ''}${l.nonConn ? ' stub' : ''}" onclick="selectScriptLetter(${i})" aria-label="${l.name} (${l.sound})">
+      <span class="ar">${l.ar}</span>
+      <span class="st-name">${l.name}</span>
+      <span class="st-bar"><span style="width:${pct}%"></span></span>
+    </button>`;
+  }).join('');
+
+  box.innerHTML = `
+    <div class="hub-head">
+      <div>
+        <h2>Letras do Árabe</h2>
+        <p class="muted-txt">Toque em qualquer letra para ouvir o som real, ver as 4 formas e treinar o traçado. ${mastered}/28 dominadas.</p>
+      </div>
+      <button type="button" class="bp" onclick="startLettersDrill()">Treinar Letras (+15 XP)</button>
+    </div>
+
+    <div class="script-inspector">
+      <div class="si-main">
+        <div class="ar ar-xl">${sel.ar}</div>
+        <div>
+          <div class="row" style="gap:6px">
+            <h3>${sel.name}</h3>
+            ${sel.nonConn ? '<span class="badge-stub">Teimosa</span>' : ''}
+            <span class="badge-stub ${sel.sun ? 'badge-sun' : 'badge-moon'}">${sel.sun ? 'Solar' : 'Lunar'}</span>
+          </div>
+          <div class="tr">${sel.sound} · ${sel.ipa}</div>
+          <p class="muted-txt" style="margin-top:4px;font-size:13px">${sel.tip}</p>
+        </div>
+        <div class="row" style="margin-left:auto">
+          ${audioPair(sel.ex.ar)}
+          <button type="button" class="ba" onclick="openPracticeTool('draw', ${SELECTED_LETTER_IDX})">Traçar</button>
+        </div>
+      </div>
+      <div class="si-forms" dir="rtl">
+        <div><span class="ar ar-lg">${sel.ar}</span><span class="fl">Isolada</span></div>
+        <div><span class="ar ar-lg">${sel.init}</span><span class="fl">Inicial</span></div>
+        <div><span class="ar ar-lg">${sel.med}</span><span class="fl">Medial</span></div>
+        <div><span class="ar ar-lg">${sel.fin}</span><span class="fl">Final</span></div>
+      </div>
+      <div class="spoke-box"><span class="spoke-hd">Exemplo (${sel.ex.pt}) &amp; Fala</span><span><span class="ar ar-inline">${sel.ex.ar}</span> <span class="tr">${sel.ex.tr}</span> — ${sel.spoken}</span></div>
+    </div>
+
+    <div class="script-grid" dir="rtl">${tiles}</div>`;
+}
+
+function selectScriptLetter(i) {
+  SELECTED_LETTER_IDX = i;
+  const l = AR_LETTERS[i];
+  renderLettersHub();
+  if (l) {
+    bumpLetterMastery(l.ar, 0);
+    speakAr(l.ex.ar);
+  }
+}
+
+function startLettersDrill() {
+  const pool = shuffle(AR_LETTERS).slice(0, 6);
+  const steps = pool.map(target => {
+    const dist = shuffle(AR_LETTERS.filter(x => x.id !== target.id)).slice(0, 3);
+    const opts = shuffle([target, ...dist]);
+    const form = pick(['init', 'med', 'fin']);
+    const useAudio = Math.random() < 0.45;
+    if (useAudio) {
+      return {
+        type: 'audio_mc',
+        prompt: `Ouça o exemplo e escolha a letra inicial / destaque (${target.name}):`,
+        ar: target.ex.ar,
+        opts: opts.map(o => `${o.ar} · ${o.name}`),
+        ans: opts.findIndex(o => o.id === target.id),
+        explain: `${target.name} (${target.ar}) — som: ${target.sound}.`,
+        _letter: target.ar
+      };
+    }
+    const fLbl = form === 'init' ? 'inicial' : (form === 'med' ? 'medial' : 'final');
+    return {
+      type: 'mc',
+      prompt: `Que letra aparece nesta forma ${fLbl}?`,
+      ar: target[form],
+      opts: opts.map(o => `${o.name} (${o.sound})`),
+      ans: opts.findIndex(o => o.id === target.id),
+      explain: `${target.name} (${target.ar}) — ${target.tip}`,
+      _letter: target.ar
+    };
+  });
+  launchPlayer({ title: 'Treino de Letras', reward: 15, steps });
+}
+
+// ==================== CENTRAL DE PRÁTICA (FORA DA TRILHA) ====================
+function renderPracticeHub() {
+  const box = $('practiceHubContent');
+  if (!box) return;
+  const mistakes = loadMistakes().length;
+
+  box.innerHTML = `
+    <div class="hub-head">
+      <div>
+        <h2>Central de Prática</h2>
+        <p class="muted-txt">Treinos focados fora da trilha principal — reforce seus pontos fracos, ouvido e leitura real.</p>
+      </div>
+    </div>
+    <div class="phub-grid">
+      <button type="button" class="phub-card" onclick="startMistakesReview()">
+        <div class="phub-top"><span class="phub-ico" aria-hidden="true">🎯</span>${mistakes ? `<span class="badge-stub">${mistakes} pendentes</span>` : '<span class="pill">Em dia</span>'}</div>
+        <h3>Revisão de Erros</h3>
+        <p>Refaça exatamente as questões que você errou até zerar a fila.</p>
+      </button>
+      <button type="button" class="phub-card" onclick="startListeningDrill()">
+        <div class="phub-top"><span class="phub-ico" aria-hidden="true">🎧</span><span class="pill">Áudio real</span></div>
+        <h3>Treino Auditivo</h3>
+        <p>Ouça palavras e frases em velocidade normal e devagar (0.7×).</p>
+      </button>
+      <button type="button" class="phub-card" onclick="startMatchMadness()">
+        <div class="phub-top"><span class="phub-ico" aria-hidden="true">⚡</span><span class="pill">60s · +20 XP</span></div>
+        <h3>Pares Relâmpago</h3>
+        <p>Combine palavras árabes com suas traduções antes do tempo acabar.</p>
+      </button>
+      <button type="button" class="phub-card" onclick="openStoriesList()">
+        <div class="phub-top"><span class="phub-ico" aria-hidden="true">📚</span><span class="pill">3 histórias</span></div>
+        <h3>Mini-Histórias</h3>
+        <p>Diálogos interativos com áudio linha a linha e perguntas no meio.</p>
+      </button>
+      <button type="button" class="phub-card" onclick="openPracticeTool('draw')">
+        <div class="phub-top"><span class="phub-ico" aria-hidden="true">✍️</span><span class="pill">RTL</span></div>
+        <h3>Caligrafia &amp; Construtor</h3>
+        <p>Desenhe as 28 letras sobre o guia ou monte palavras com 4 formas.</p>
+      </button>
+      <button type="button" class="phub-card" onclick="openPracticeTool('roots')">
+        <div class="phub-top"><span class="phub-ico" aria-hidden="true">🌳</span><span class="pill">6 raízes</span></div>
+        <h3>Raízes &amp; Sem Harakat</h3>
+        <p>Explore famílias de 3 letras e treine leitura sem vogais curtas.</p>
+      </button>
+    </div>
+    <div id="practiceSubStage" class="col"></div>`;
+}
+
+function startMistakesReview() {
+  const list = loadMistakes();
+  if (!list.length) {
+    const sub = $('practiceSubStage');
+    if (sub) sub.innerHTML = `<div class="empty-box"><span style="font-size:28px" aria-hidden="true">✨</span><b>Zero erros pendentes!</b><p class="muted-txt">Quando você errar uma questão nas lições ou treinos, ela aparece automaticamente aqui.</p><button type="button" class="ba" onclick="startListeningDrill()">Fazer Treino Auditivo</button></div>`;
+    return;
+  }
+  launchPlayer({ title: 'Revisão de Erros', reward: 15, steps: shuffle(list).slice(0, 6), isMistakeReview: true });
+}
+
+function startListeningDrill() {
+  const pool = shuffle(AR_VOCAB.filter(v => !v.ar.includes('/') && !v.ar.includes('('))).slice(0, 6);
+  const steps = pool.map(item => {
+    const dist = shuffle(AR_VOCAB.filter(v => v.plain !== item.plain && !v.ar.includes('/'))).slice(0, 3);
+    const opts = shuffle([item, ...dist]);
+    return {
+      type: 'audio_mc',
+      prompt: 'Ouça o áudio (normal ou devagar) e escolha a tradução:',
+      ar: item.ar,
+      opts: opts.map(o => o.pt),
+      ans: opts.findIndex(o => o.plain === item.plain),
+      explain: `${item.ar} (${item.tr}) = ${item.pt}. ${item.spoken}`
+    };
+  });
+  launchPlayer({ title: 'Treino Auditivo', reward: 20, steps });
+}
+
+// ==================== PARES RELÂMPAGO (MATCH MADNESS 60s) ====================
+let MATCH_TIMER = null;
+let MATCH_STATE = null;
+
+function stopMatchTimer() {
+  if (MATCH_TIMER) { clearInterval(MATCH_TIMER); MATCH_TIMER = null; }
+}
+
+function startMatchMadness() {
+  stopMatchTimer();
+  const pairs = shuffle(AR_VOCAB.filter(v => !v.ar.includes('/') && !v.ar.includes('(') && v.ar.length <= 24)).slice(0, 5);
+  MATCH_STATE = {
+    pairs,
+    arList: shuffle(pairs),
+    ptList: shuffle(pairs),
+    selAr: null,
+    selPt: null,
+    matched: new Set(),
+    secs: 60,
+    combo: 0
+  };
+  renderMatchBoard();
+  MATCH_TIMER = setInterval(() => {
+    if (!MATCH_STATE) return stopMatchTimer();
+    MATCH_STATE.secs--;
+    const t = $('mmTime');
+    if (t) t.textContent = `${MATCH_STATE.secs}s`;
+    if (MATCH_STATE.secs <= 0) {
+      stopMatchTimer();
+      renderMatchEnd(false);
+    }
+  }, 1000);
+}
+
+function renderMatchBoard() {
+  const sub = $('practiceSubStage');
+  if (!sub || !MATCH_STATE) return;
+  const st = MATCH_STATE;
+  sub.innerHTML = `<div class="sprint-box">
+    <div class="card-hd">
+      <div><h3>⚡ Pares Relâmpago</h3><span class="muted-txt" style="font-size:12.5px">Clique em uma palavra árabe e no seu significado.</span></div>
+      <div class="row">
+        <span class="hud-pill xp" id="mmTime">${st.secs}s</span>
+        <span class="pill">${st.matched.size}/${st.pairs.length}</span>
+        <button type="button" class="bs" onclick="stopMatchTimer();$('practiceSubStage').innerHTML=''">Fechar</button>
+      </div>
+    </div>
+    <div class="match-grid">
+      <div class="col" style="gap:8px">${st.arList.map(p => {
+        const isM = st.matched.has(p.plain), isS = st.selAr === p.plain;
+        return `<button type="button" class="choice-btn match-btn${isM ? ' ok' : ''}${isS ? ' sel' : ''}" ${isM ? 'disabled' : ''} onclick="pickMatch('ar','${escAttr(p.plain)}','${escAttr(p.ar)}')"><span class="ar ar-md">${p.ar}</span></button>`;
+      }).join('')}</div>
+      <div class="col" style="gap:8px">${st.ptList.map(p => {
+        const isM = st.matched.has(p.plain), isS = st.selPt === p.plain;
+        return `<button type="button" class="choice-btn match-btn${isM ? ' ok' : ''}${isS ? ' sel' : ''}" ${isM ? 'disabled' : ''} onclick="pickMatch('pt','${escAttr(p.plain)}','')"><b>${p.pt}</b></button>`;
+      }).join('')}</div>
+    </div>
+  </div>`;
+  sub.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function pickMatch(side, id, arText) {
+  if (!MATCH_STATE) return;
+  if (side === 'ar') {
+    MATCH_STATE.selAr = id;
+    if (arText) speakAr(arText);
+  } else {
+    MATCH_STATE.selPt = id;
+  }
+  if (MATCH_STATE.selAr && MATCH_STATE.selPt) {
+    if (MATCH_STATE.selAr === MATCH_STATE.selPt) {
+      MATCH_STATE.matched.add(MATCH_STATE.selAr);
+      MATCH_STATE.combo++;
+      playChime(true);
+      MATCH_STATE.selAr = null;
+      MATCH_STATE.selPt = null;
+      if (MATCH_STATE.matched.size >= MATCH_STATE.pairs.length) {
+        stopMatchTimer();
+        renderMatchEnd(true);
+        return;
+      }
+    } else {
+      MATCH_STATE.combo = 0;
+      playChime(false);
+      MATCH_STATE.selAr = null;
+      MATCH_STATE.selPt = null;
+    }
+  }
+  renderMatchBoard();
+}
+
+function renderMatchEnd(won) {
+  const sub = $('practiceSubStage');
+  if (!sub) return;
+  if (won) awardXp(20);
+  sub.innerHTML = `<div class="sprint-box sprint-done">
+    <div class="ar ar-xl" style="color:var(--gold)">${won ? 'مُمْتَاز!' : 'حَاوِلْ مَرَّةً أُخْرَى'}</div>
+    <h3>${won ? 'Todos os pares em tempo recorde! +20 XP' : 'Tempo esgotado — tente novamente!'}</h3>
+    <div class="row">
+      <button type="button" class="bp" onclick="startMatchMadness()">Jogar de novo</button>
+      <button type="button" class="bs" onclick="$('practiceSubStage').innerHTML=''">Fechar</button>
+    </div>
+  </div>`;
+}
+
+// ==================== MINI-HISTÓRIAS (DUOLINGO STORIES) ====================
+let STORY_CUR = null;
+
+function openStoriesList() {
+  stopMatchTimer();
+  const sub = $('practiceSubStage');
+  if (!sub) return;
+  sub.innerHTML = `<div class="col" style="gap:12px">
+    <div class="card-hd"><h3>Mini-Histórias Interativas</h3><button type="button" class="bs" onclick="$('practiceSubStage').innerHTML=''">Fechar</button></div>
+    <div class="cult-grid">${AR_STORIES.map(s => `
+      <div class="cognate-card">
+        <div class="card-hd"><span class="ar ar-md" style="color:var(--gold-tx)">${s.ar}</span><span class="pill">${s.level}</span></div>
+        <h4>${s.title}</h4>
+        <p class="muted-txt" style="font-size:13px">${s.desc}</p>
+        <button type="button" class="bp" onclick="startStory('${s.id}')">Ler e ouvir</button>
+      </div>`).join('')}</div>
+  </div>`;
+  sub.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function startStory(id) {
+  const s = AR_STORIES.find(x => x.id === id);
+  if (!s) return;
+  STORY_CUR = { story: s, step: 0, waitingQ: false, answeredQ: false, lastOk: false };
+  renderStoryStep();
+}
+
+function renderStoryStep() {
+  const sub = $('practiceSubStage');
+  if (!sub || !STORY_CUR) return;
+  const { story, step } = STORY_CUR;
+  const shown = story.lines.slice(0, step + 1);
+  const cur = story.lines[step];
+  const isDone = step >= story.lines.length;
+
+  const linesHtml = shown.map(item => {
+    if (item.q) {
+      if (item === cur && !STORY_CUR.answeredQ) {
+        return `<div class="story-q">
+          <b>${item.q.prompt}</b>
+          <div class="col" style="gap:6px;margin-top:8px">${item.q.opts.map((o, i) => `<button type="button" class="choice-btn" style="min-height:46px;padding:10px" onclick="answerStoryQ(${i})">${o}</button>`).join('')}</div>
+        </div>`;
+      }
+      return `<div class="spoke-box"><span class="spoke-hd">Compreensão</span><span>✓ ${item.q.explain}</span></div>`;
+    }
+    const isYou = item.who === 'Você';
+    return `<div class="story-line${isYou ? ' me' : ''}">
+      <div class="card-hd"><span class="sl-who">${item.who}</span>${audioPair(item.ar)}</div>
+      <div class="ar ar-md">${item.ar}</div>
+      <div class="tr">${item.tr}</div>
+      <div class="muted-txt" style="font-size:12.5px">${item.pt}</div>
+    </div>`;
+  }).join('');
+
+  if (isDone) {
+    awardXp(20);
+    playChime(true);
+    sub.innerHTML = `<div class="sprint-box sprint-done">
+      <div class="ar ar-xl" style="color:var(--gold)">أَحْسَنْتَ!</div>
+      <h3>História “${story.title}” concluída • +20 XP</h3>
+      <div class="row"><button type="button" class="bp" onclick="openStoriesList()">Outras histórias</button></div>
+    </div>`;
+    return;
+  }
+
+  const blockNext = cur && cur.q && !STORY_CUR.answeredQ;
+  sub.innerHTML = `<div class="sprint-box">
+    <div class="card-hd">
+      <div><h3>${story.title}</h3><span class="ar ar-md" style="color:var(--gold-tx)">${story.ar}</span></div>
+      <button type="button" class="bs" onclick="openStoriesList()">Voltar</button>
+    </div>
+    <div class="col" style="gap:10px">${linesHtml}</div>
+    ${!blockNext ? `<div class="row" style="justify-content:flex-end"><button type="button" class="bp" onclick="advanceStory()">Continuar</button></div>` : ''}
+  </div>`;
+  if (cur && cur.ar) speakAr(cur.ar);
+}
+
+function advanceStory() {
+  if (!STORY_CUR) return;
+  STORY_CUR.step++;
+  STORY_CUR.answeredQ = false;
+  renderStoryStep();
+}
+
+function answerStoryQ(idx) {
+  if (!STORY_CUR) return;
+  const cur = STORY_CUR.story.lines[STORY_CUR.step];
+  if (!cur || !cur.q) return;
+  if (idx === cur.q.ans) {
+    playChime(true);
+    STORY_CUR.answeredQ = true;
+    STORY_CUR.step++;
+    renderStoryStep();
+  } else {
+    playChime(false);
+  }
+}
+
+function openPracticeTool(mode, letterIdx) {
+  stopMatchTimer();
+  setTab('practice');
+  const sub = $('practiceSubStage');
+  if (!sub) return;
+  if (typeof letterIdx === 'number') LAB_STATE.drawLetterIdx = letterIdx;
+  sub.innerHTML = `<div class="sprint-box">
+    <div class="card-hd">
+      <div class="row">
+        <button type="button" class="bs${mode === 'draw' ? ' on' : ''}" onclick="openPracticeTool('draw')">Caligrafia</button>
+        <button type="button" class="bs${mode === 'builder' ? ' on' : ''}" onclick="openPracticeTool('builder')">Construtor RTL</button>
+        <button type="button" class="bs${mode === 'roots' ? ' on' : ''}" onclick="openPracticeTool('roots')">Raízes</button>
+        <button type="button" class="bs${mode === 'reading' ? ' on' : ''}" onclick="openPracticeTool('reading')">Sem Harakat</button>
+      </div>
+      <button type="button" class="bs" onclick="$('practiceSubStage').innerHTML=''">Fechar</button>
+    </div>
+    <div class="wb inline-wb">
+      <aside class="wb-side inline-side"><div id="labCtrls" class="ctrls"></div></aside>
+      <div class="wb-main inline-main">
+        <div id="labBanner" class="val-banner ok"></div>
+        <div id="labStage" class="col"></div>
+        <div id="labCrit"></div>
+      </div>
+    </div>
+  </div>`;
+  setLabMode(mode);
+  sub.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}

@@ -37,9 +37,9 @@ function updLabScore() {
 }
 
 function openLab(mode = 'builder') {
-  setTab('lab');
+  if (typeof openPracticeTool === 'function') { openPracticeTool(mode); return; }
+  setTab('practice');
   setLabMode(mode);
-  togNav(false);
 }
 
 function setLabMode(mode) {

@@ -1,148 +1,87 @@
-// Navegação, Tema, Stepper & Bootstrap — Hub de Árabe v1.0
-let mod = 1, les = 0, EX_CUR = 0, EX_MAX = 0;
-
-function togNav(on) {
-  const s = $('sideNav'), b = $('navBd'), t = $('navTrigger');
-  if (!s || !b) return;
-  const open = typeof on === 'boolean' ? on : !s.classList.contains('open');
-  s.classList.toggle('open', open);
-  s.setAttribute('aria-hidden', String(!open));
-  b.classList.toggle('on', open);
-  if (t) {
-    t.setAttribute('aria-expanded', String(open));
-    if (!open) t.focus();
-  }
-}
-
-function togQ(btn, id) {
-  tog(id);
-  const el = $(id);
-  if (btn && el) btn.setAttribute('aria-expanded', String(el.style.display === 'block'));
-}
-
-function setStudyPane(p) {
-  document.querySelectorAll('.study-pane').forEach(el => el.classList.toggle('on', el.id === 'sp_' + p));
-  document.querySelectorAll('#vStudy .subtabs .st').forEach(b => {
-    const active = b.dataset.sp === p;
-    b.classList.toggle('on', active);
-    b.setAttribute('aria-selected', String(active));
-  });
-}
+// Navegação, Tema, Página de Progresso & Bootstrap — Hub de Árabe v3.0
+let ACTIVE_TAB = 'path';
 
 function setTab(t) {
-  ['path', 'study', 'lab', 'tools'].forEach(k => {
-    const tb = $('t' + k[0].toUpperCase() + k.slice(1));
-    const panel = $('v' + k[0].toUpperCase() + k.slice(1));
+  ACTIVE_TAB = t;
+  if (typeof stopMatchTimer === 'function') stopMatchTimer();
+  const map = {
+    path: 'vPath',
+    letters: 'vLetters',
+    practice: 'vPracticeHub',
+    culture: 'vTools',
+    progress: 'vProgress'
+  };
+  Object.entries(map).forEach(([k, pid]) => {
     const active = k === t;
-    if (tb) { tb.classList.toggle('on', active); tb.setAttribute('aria-selected', String(active)); }
-    if (panel) { panel.classList.toggle('is-hidden', !active); panel.style.display = active ? 'flex' : 'none'; }
+    const panel = $(pid);
+    if (panel) {
+      panel.classList.toggle('is-hidden', !active);
+      panel.style.display = active ? 'flex' : 'none';
+    }
+    const navBtn = $('nav_' + k);
+    if (navBtn) {
+      navBtn.classList.toggle('on', active);
+      navBtn.setAttribute('aria-current', active ? 'page' : 'false');
+    }
   });
   if (t === 'path' && typeof renderPath === 'function') renderPath();
-  if (t === 'lab') renderLab();
-  if (t === 'tools') setScope('alpha');
+  if (t === 'letters' && typeof renderLettersHub === 'function') renderLettersHub();
+  if (t === 'practice' && typeof renderPracticeHub === 'function') renderPracticeHub();
+  if (t === 'culture' && typeof setScope === 'function') setScope('vocab');
+  if (t === 'progress') renderProgressPage();
+  window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
-function openPathLesson(mId, lIdx) {
-  mod = mId;
-  les = lIdx;
-  const m = MODS.find(x => x.id === mId) || MODS[0];
-  renderSide();
-  $('modTag').textContent = m.tag;
-  $('modHeading').textContent = m.title;
-  renderLessons();
-  setTab('study');
-  togNav(false);
-}
+function renderProgressPage() {
+  const box = $('progressContent');
+  if (!box) return;
+  const st = loadGamify();
+  const rank = getRank(st.xp);
+  const doneMap = loadDoneLessons();
+  const dailyPct = Math.min(100, Math.round((st.dailyXp / DAILY_GOAL) * 100));
+  const totalLessons = UNITS.reduce((s, u) => s + u.lessons.length, 0);
+  const doneTotal = UNITS.reduce((s, u) => s + u.lessons.filter(l => doneMap[l.id]).length, 0);
+  const mistakes = typeof loadMistakes === 'function' ? loadMistakes().length : 0;
 
-function renderSide() {
-  $('modList').innerHTML = MODS.map(m => `
-    <button class="mb ${m.id === mod ? 'on' : ''}" type="button" aria-current="${m.id === mod ? 'page' : 'false'}" onclick="selMod(${m.id})">
-      <b>${m.tag}: ${m.title}</b>
-      <span>${m.desc}</span>
-    </button>`).join('');
-}
+  const unitRows = UNITS.map(u => {
+    const uDone = u.lessons.filter(l => doneMap[l.id]).length;
+    const pct = Math.round((uDone / u.lessons.length) * 100);
+    return `<div class="prog-unit">
+      <div class="card-hd"><span><b>${u.tag}:</b> ${u.title}</span><span class="meta-count">${uDone}/${u.lessons.length} (${pct}%)</span></div>
+      <div class="pbar"><div class="pfill" style="transform:scaleX(${pct / 100})"></div></div>
+    </div>`;
+  }).join('');
 
-function selMod(id) {
-  mod = id;
-  les = 0;
-  const m = MODS.find(x => x.id === id) || MODS[0];
-  renderSide();
-  $('modTag').textContent = m.tag;
-  $('modHeading').textContent = m.title;
-  renderLessons();
-  togNav(false);
-}
-
-function renderLessons() {
-  const m = MODS.find(x => x.id === mod) || MODS[0];
-  $('lessonBar').innerHTML = m.lessons.map((l, i) => `
-    <button class="lp ${i === les ? 'on' : ''}" type="button" aria-current="${i === les ? 'true' : 'false'}" onclick="openLes(${i})">${l.t}</button>`).join('');
-  openLes(les);
-}
-
-function setExStep(k) {
-  EX_CUR = Math.max(0, Math.min(EX_MAX, k));
-  const sol = $('exSol');
-  if (sol) {
-    sol.style.display = EX_CUR > 0 ? 'flex' : 'none';
-    sol.querySelectorAll('.ex-step').forEach((card, idx) => {
-      const sn = idx + 1;
-      card.style.display = sn <= EX_CUR ? 'flex' : 'none';
-      card.classList.toggle('on', sn === EX_CUR);
-      card.classList.toggle('dim', sn < EX_CUR);
-      card.setAttribute('aria-current', sn === EX_CUR ? 'step' : 'false');
-    });
-  }
-  const lbl = $('exStepLbl'), pr = $('exPrev'), nx = $('exNext');
-  if (lbl) lbl.textContent = EX_CUR === 0 ? `Início (0/${EX_MAX})` : `Passo ${EX_CUR} de ${EX_MAX}`;
-  if (pr) pr.disabled = EX_CUR <= 0;
-  if (nx) {
-    nx.disabled = EX_CUR >= EX_MAX;
-    nx.textContent = EX_CUR === 0 ? 'Iniciar Passo 1' : (EX_CUR < EX_MAX ? `Passo ${EX_CUR + 1}` : 'Concluído');
-  }
-}
-
-function stepEx(d) { setExStep(EX_CUR + d); }
-function togExSol() { if (EX_MAX > 0) setExStep(EX_CUR > 0 ? 0 : EX_MAX); }
-
-function openLes(i) {
-  les = i;
-  const l = (MODS.find(x => x.id === mod) || MODS[0]).lessons[i];
-  document.querySelectorAll('#lessonBar .lp').forEach((b, k) => {
-    b.classList.toggle('on', k === i);
-    b.setAttribute('aria-current', String(k === i));
-  });
-  setStudyPane('concept');
-  $('lTitle').textContent = l.t;
-  $('lVisual').innerHTML = typeof l.visual === 'function' ? l.visual() : (l.visual || '');
-  $('lBody').innerHTML = l.b;
-  $('lSpoken').innerHTML = `<span class="spoke-hd">Na conversação (dia a dia)</span><span>${l.spoken}</span>`;
-  $('tTxt').innerHTML = l.tr;
-  $('fBox').innerHTML = (l.f || []).map(x => `<div class="eq-card">${x}</div>`).join('');
-  $('sList').innerHTML = (l.s || []).map(x => `<li>${x}</li>`).join('');
-  $('exEn').innerHTML = l.en || '';
-  $('exVisual').innerHTML = typeof l.exVisual === 'function' ? l.exVisual() : (l.exVisual || '');
-  if (l.exSteps && l.exSteps.length) {
-    EX_MAX = l.exSteps.length;
-    $('exSol').innerHTML = l.exSteps.map((st, idx) => `
-      <button type="button" class="ex-step" onclick="setExStep(${idx + 1})">
-        <div class="step-hd">Passo ${idx + 1} — ${st.hd}</div>
-        <div class="ex-why"><b>Por quê:</b> ${st.why}</div>
-        <div class="ex-body">${st.eq}</div>
-        <div class="ex-phys"><b>Dica prática:</b> ${st.phys}</div>
-      </button>`).join('');
-    setExStep(0);
-  }
-  renderPractice(mod, i);
+  box.innerHTML = `
+    <div class="hub-head">
+      <div><h2>Seu Progresso</h2><p class="muted-txt">Acompanhe ofensiva, meta diária, unidades concluídas e marcos do idioma.</p></div>
+      <button type="button" class="bs" onclick="openResetDlg()">Resetar checklist</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hs-lbl">Patente</span><span class="hs-val"><span class="ar ar-inline">${rank.ar}</span> ${rank.pt}</span><span class="q-src">Total: ${st.xp} XP</span></div>
+      <div class="hero-stat"><span class="hs-lbl">Meta Diária</span><span class="hs-val">${st.dailyXp} / ${DAILY_GOAL} XP</span><div class="pbar"><div class="pfill gold" style="transform:scaleX(${dailyPct / 100})"></div></div></div>
+      <div class="hero-stat"><span class="hs-lbl">Lições</span><span class="hs-val">${doneTotal} / ${totalLessons}</span><span class="q-src">Erros pendentes: ${mistakes}</span></div>
+    </div>
+    <div class="doc-block">
+      <h3>Progresso por Unidade</h3>
+      <div class="col" style="gap:10px">${unitRows}</div>
+    </div>
+    <div class="doc-block">
+      <div class="card-hd"><h3>Marcos de Estudo (Checklist)</h3><span id="pTxt" class="ok">0%</span></div>
+      <div class="pbar"><div id="pFill" class="pfill"></div></div>
+      <ul id="chkBox"></ul>
+    </div>`;
+  if (typeof mountChecklist === 'function') mountChecklist();
 }
 
 function applyTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
-  const m = $('metaTheme'), l = $('themeLbl');
-  if (m) m.setAttribute('content', t === 'light' ? '#ffffff' : '#0e0f12');
-  if (l) l.textContent = t === 'light' ? 'Escuro' : 'Claro';
+  const m = $('metaTheme');
+  if (m) m.setAttribute('content', t === 'light' ? '#fbf8f1' : '#0d1518');
+  const b = $('btnTheme');
+  if (b) b.setAttribute('aria-label', t === 'light' ? 'Ativar modo escuro' : 'Ativar modo claro');
   try { localStorage.setItem('hub_ar_theme_v1', t); } catch (e) {}
-  if (LAB_STATE.mode === 'draw' && $('drawCanvas')) drawGuideCanvas();
+  if (typeof LAB_STATE !== 'undefined' && LAB_STATE.mode === 'draw' && $('drawCanvas')) drawGuideCanvas();
 }
 
 function togTheme() {
@@ -154,10 +93,13 @@ function togTheme() {
   let saved = 'dark';
   try { saved = localStorage.getItem('hub_ar_theme_v1') || 'dark'; } catch (e) {}
   applyTheme(saved);
+  document.addEventListener('pointerdown', () => { if (typeof unlockAudioCtx === 'function') unlockAudioCtx(); }, { once: true });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && $('sideNav')?.classList.contains('open')) togNav(false);
+    if (e.key === 'Escape') {
+      if (PLAYER) closePlayer();
+      closeUnitGuide();
+    }
   });
-  selMod(1);
-  if (typeof updHud === 'function') updHud();
+  updHud();
   setTab('path');
 })();
