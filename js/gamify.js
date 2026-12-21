@@ -50,10 +50,11 @@ function getTodayStr() { return new Date().toISOString().slice(0, 10); }
 function getYesterdayStr() { return new Date(Date.now() - 86400000).toISOString().slice(0, 10); }
 
 function getRank(xp) {
-  if (xp >= 500) return { ar: 'فَصِيح', pt: 'Fluente', min: 500, next: 800 };
-  if (xp >= 250) return { ar: 'قَارِئ', pt: 'Leitor', min: 250, next: 500 };
-  if (xp >= 100) return { ar: 'مُسَافِر', pt: 'Viajante', min: 100, next: 250 };
-  return { ar: 'مُبْتَدِئ', pt: 'Iniciante', min: 0, next: 100 };
+  if (xp >= 1400) return { ar: 'فَصِيح', pt: 'Fluente', min: 1400, next: 2200 };
+  if (xp >= 800) return { ar: 'قَارِئ', pt: 'Leitor', min: 800, next: 1400 };
+  if (xp >= 400) return { ar: 'مُسَافِر', pt: 'Viajante', min: 400, next: 800 };
+  if (xp >= 150) return { ar: 'تِلْمِيذ', pt: 'Aprendiz', min: 150, next: 400 };
+  return { ar: 'مُبْتَدِئ', pt: 'Iniciante', min: 0, next: 150 };
 }
 
 function playChime(ok = true) {
@@ -141,24 +142,46 @@ function updHud(pulse = false) {
   }
 }
 
-// ==================== TRILHA PRINCIPAL (6 UNIDADES / 42 LIÇÕES) ====================
+// ==================== TRILHA PRINCIPAL (3 SEÇÕES / 18 UNIDADES / 108 LIÇÕES) ====================
 const NODE_OFFSETS = [0, 52, 76, 26, -42, -72, -16];
+let ACTIVE_SECTION = null;
+
+function setActiveSection(secId) {
+  ACTIVE_SECTION = secId;
+  renderPath();
+}
 
 function renderPath() {
   const pc = $('pathContent');
   if (!pc) return;
   const doneMap = loadDoneLessons();
+  const sections = (typeof window.SECTIONS !== 'undefined' && Array.isArray(window.SECTIONS)) ? window.SECTIONS : [{ id: 1, tag: 'Seção 1', title: 'Trilha', sub: '' }];
 
   let curId = null;
+  let curSec = 1;
   for (const u of UNITS) {
     for (const l of u.lessons) {
-      if (!doneMap[l.id]) { curId = l.id; break; }
+      if (!doneMap[l.id]) { curId = l.id; curSec = u.section || 1; break; }
     }
     if (curId) break;
   }
-  if (!curId) curId = UNITS[0].lessons[0].id;
+  if (!curId) { curId = UNITS[0].lessons[0].id; curSec = UNITS[0].section || 1; }
+  const activeSec = ACTIVE_SECTION || curSec;
+  const secObj = sections.find(s => s.id === activeSec) || sections[0];
+  const visibleUnits = UNITS.filter(u => (u.section || 1) === activeSec);
 
-  const unitsHtml = UNITS.map(u => {
+  const secTabsHtml = `<div class="sec-tabs" role="tablist" aria-label="Seções da trilha">${sections.map(s => {
+    const sUnits = UNITS.filter(u => (u.section || 1) === s.id);
+    const sTotal = sUnits.reduce((a, u) => a + u.lessons.length, 0);
+    const sDone = sUnits.reduce((a, u) => a + u.lessons.filter(l => doneMap[l.id]).length, 0);
+    const isOn = s.id === activeSec;
+    return `<button type="button" role="tab" aria-selected="${isOn}" class="sec-tab${isOn ? ' on' : ''}" onclick="setActiveSection(${s.id})">
+      <span class="sec-tab-top"><b>${s.tag}</b><span class="meta-count">${sDone}/${sTotal}</span></span>
+      <span class="sec-tab-sub">${s.title.split(':')[0]}</span>
+    </button>`;
+  }).join('')}</div>`;
+
+  const unitsHtml = visibleUnits.map(u => {
     const uDone = u.lessons.filter(l => doneMap[l.id]).length;
     const nodes = u.lessons.map((l, i) => {
       const isDone = !!doneMap[l.id];
@@ -199,11 +222,13 @@ function renderPath() {
         <div>
           <div class="ar ar-lg hero-ar">أَهْلًا وَسَهْلًا!</div>
           <h2>Sua trilha de árabe</h2>
-          <p class="muted-txt">Toque em qualquer círculo para abrir uma lição rápida com áudio real e exercícios práticos.</p>
+          <p class="muted-txt">18 unidades em 3 seções progressivas (108 lições) — do zero absoluto até diálogos reais.</p>
         </div>
         <button type="button" class="bp bp-hero" onclick="startQuickSprint()">Sessão rápida (+25 XP)</button>
       </div>
     </div>
+    ${secTabsHtml}
+    <div class="sec-banner"><b>${secObj.tag} — ${secObj.title}</b><span class="muted-txt">${secObj.sub}</span></div>
     <div class="col" style="gap:20px">${unitsHtml}</div>`;
 }
 

@@ -32,19 +32,23 @@ def clean_phrase(s: str) -> str:
     return s
 
 
-def collect_phrases() -> list[str]:
+def collect_phrases() -> tuple[list[str], dict[str, str]]:
     node_script = r"""
 const vm = require('vm'), fs = require('fs'), path = require('path');
 const root = process.argv[1];
 global.window = global;
 global.document = { getElementById: () => null, querySelectorAll: () => [], addEventListener: () => {} };
 global.localStorage = { getItem: () => null, setItem(){}, removeItem(){} };
-['js/data-alphabet.js','js/core.js','js/culture.js','js/units-1-3.js','js/units-4-6.js','js/practice-hub.js'].forEach(f => {
+['js/data-alphabet.js','js/core.js','js/culture.js','js/units-sec1.js','js/units-sec2.js','js/units-sec3.js','js/practice-hub.js'].forEach(f => {
   vm.runInThisContext(fs.readFileSync(path.join(root, f), 'utf8'));
 });
 const out = new Set();
+const letterOverrides = {};
 const add = s => { if (s && typeof s === 'string') out.add(s.trim()); };
-AR_LETTERS.forEach(l => { add(l.ar); add(l.ex.ar); });
+AR_LETTERS.forEach(l => {
+  if (l.soundAr) { add(l.soundAr); letterOverrides[l.ar] = l.soundAr; }
+  add(l.ex.ar);
+});
 AR_VOCAB.forEach(v => { add(v.ar); });
 AR_COGNATES.forEach(c => add(c.ar));
 AR_PROVERBS.forEach(p => add(p.ar));
@@ -57,19 +61,20 @@ UNITS.forEach(u => u.lessons.forEach(l => {
   });
 }));
 AR_STORIES.forEach(st => st.lines.forEach(ln => { if (ln.ar) add(ln.ar); }));
-console.log(JSON.stringify([...out]));
+console.log(JSON.stringify({ list: [...out], letterOverrides }));
 """
     res = subprocess.run(["node", "-e", node_script, ROOT], capture_output=True, text=True, check=True, encoding="utf-8")
-    raw_list = json.loads(res.stdout.strip())
+    data = json.loads(res.stdout.strip())
+    raw_list = data["list"]
+    overrides = data["letterOverrides"]
     seen = {}
     for raw in raw_list:
         cleaned = clean_phrase(raw)
         if not cleaned:
             continue
-        # Ignora strings longas que são listas de letras separadas por ponto (mantém as vogais curtas)
         if cleaned not in seen:
             seen[cleaned] = raw
-    return list(seen.keys())
+    return list(seen.keys()), overrides
 
 
 def file_id_for(text: str) -> str:
@@ -101,7 +106,7 @@ async def main():
     import edge_tts
 
     os.makedirs(AUDIO_DIR, exist_ok=True)
-    phrases = collect_phrases()
+    phrases, letter_overrides = collect_phrases()
     print(f"Collected {len(phrases)} unique Arabic clips to ensure.")
     sem = asyncio.Semaphore(5)
     tasks = []
@@ -113,6 +118,12 @@ async def main():
         if plain and plain not in mapping:
             mapping[plain] = f"audio/{fname}"
         tasks.append(gen_one(sem, edge_tts, text, fname))
+
+    # Garante que toda letra isolada (ا، ب، ع، و...) toque o som fonético aberto limpo (soundAr)
+    for iso_char, sound_ar in letter_overrides.items():
+        fname = file_id_for(sound_ar)
+        mapping[iso_char] = f"audio/{fname}"
+        mapping[sound_ar] = f"audio/{fname}"
 
     results = await asyncio.gather(*tasks)
     ok = sum(1 for r in results if r)

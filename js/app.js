@@ -43,12 +43,22 @@ function renderProgressPage() {
   const doneTotal = UNITS.reduce((s, u) => s + u.lessons.filter(l => doneMap[l.id]).length, 0);
   const mistakes = typeof loadMistakes === 'function' ? loadMistakes().length : 0;
 
-  const unitRows = UNITS.map(u => {
-    const uDone = u.lessons.filter(l => doneMap[l.id]).length;
-    const pct = Math.round((uDone / u.lessons.length) * 100);
-    return `<div class="prog-unit">
-      <div class="card-hd"><span><b>${u.tag}:</b> ${u.title}</span><span class="meta-count">${uDone}/${u.lessons.length} (${pct}%)</span></div>
-      <div class="pbar"><div class="pfill" style="transform:scaleX(${pct / 100})"></div></div>
+  const sections = (typeof window.SECTIONS !== 'undefined' && Array.isArray(window.SECTIONS)) ? window.SECTIONS : [{ id: 1, tag: 'Seção 1', title: 'Trilha', sub: '' }];
+  const unitRows = sections.map(s => {
+    const sUnits = UNITS.filter(u => (u.section || 1) === s.id);
+    const sDone = sUnits.reduce((a, u) => a + u.lessons.filter(l => doneMap[l.id]).length, 0);
+    const sTot = sUnits.reduce((a, u) => a + u.lessons.length, 0);
+    const rows = sUnits.map(u => {
+      const uDone = u.lessons.filter(l => doneMap[l.id]).length;
+      const pct = Math.round((uDone / u.lessons.length) * 100);
+      return `<div class="prog-unit">
+        <div class="card-hd"><span><b>${u.tag}:</b> ${u.title}</span><span class="meta-count">${uDone}/${u.lessons.length} (${pct}%)</span></div>
+        <div class="pbar"><div class="pfill" style="transform:scaleX(${pct / 100})"></div></div>
+      </div>`;
+    }).join('');
+    return `<div class="col" style="gap:8px;margin-top:6px">
+      <div class="card-hd"><span class="spoke-hd">${s.tag} · ${s.title}</span><span class="pill">${sDone}/${sTot}</span></div>
+      ${rows}
     </div>`;
   }).join('');
 

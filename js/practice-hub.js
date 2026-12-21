@@ -130,7 +130,7 @@ function renderLettersHub() {
           <p class="muted-txt" style="margin-top:4px;font-size:13px">${sel.tip}</p>
         </div>
         <div class="row" style="margin-left:auto">
-          ${audioPair(sel.ex.ar)}
+          <span class="audio-pair">${audioBtn(sel.soundAr || sel.ar, 'Som (' + (sel.soundTr || sel.name) + ')', false)}${audioBtn(sel.soundAr || sel.ar, '0.7×', true)}</span>
           <button type="button" class="ba" onclick="openPracticeTool('draw', ${SELECTED_LETTER_IDX})">Traçar</button>
         </div>
       </div>
@@ -140,7 +140,10 @@ function renderLettersHub() {
         <div><span class="ar ar-lg">${sel.med}</span><span class="fl">Medial</span></div>
         <div><span class="ar ar-lg">${sel.fin}</span><span class="fl">Final</span></div>
       </div>
-      <div class="spoke-box"><span class="spoke-hd">Exemplo (${sel.ex.pt}) &amp; Fala</span><span><span class="ar ar-inline">${sel.ex.ar}</span> <span class="tr">${sel.ex.tr}</span> — ${sel.spoken}</span></div>
+      <div class="spoke-box">
+        <div class="card-hd"><span class="spoke-hd">Exemplo (${sel.ex.pt}) &amp; Fala</span>${audioBtn(sel.ex.ar, 'Exemplo')}</div>
+        <span><span class="ar ar-inline">${sel.ex.ar}</span> <span class="tr">${sel.ex.tr}</span> — ${sel.spoken}</span>
+      </div>
     </div>
 
     <div class="script-grid" dir="rtl">${tiles}</div>`;
@@ -152,7 +155,7 @@ function selectScriptLetter(i) {
   renderLettersHub();
   if (l) {
     bumpLetterMastery(l.ar, 0);
-    speakAr(l.ex.ar);
+    speakAr(l.soundAr || l.ar);
   }
 }
 
@@ -166,11 +169,11 @@ function startLettersDrill() {
     if (useAudio) {
       return {
         type: 'audio_mc',
-        prompt: `Ouça o exemplo e escolha a letra inicial / destaque (${target.name}):`,
-        ar: target.ex.ar,
+        prompt: 'Ouça o som da letra e escolha qual é:',
+        ar: target.soundAr || target.ar,
         opts: opts.map(o => `${o.ar} · ${o.name}`),
         ans: opts.findIndex(o => o.id === target.id),
-        explain: `${target.name} (${target.ar}) — som: ${target.sound}.`,
+        explain: `${target.name} (${target.ar}) — som: ${target.soundTr || target.sound} (ex.: ${target.ex.ar} = ${target.ex.pt}).`,
         _letter: target.ar
       };
     }
