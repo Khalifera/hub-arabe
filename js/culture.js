@@ -2,8 +2,8 @@
 const UNIT_THEMES = {
   1: { cls: 'unit-1', ar: 'حُرُوف', emblem: 'أ', sub: 'A porta de entrada: o alfabeto, o ritmo RTL e a elegância das 4 formas', note: 'Na tradição árabe, a caligrafia (خَطّ) é considerada a mais nobre das artes visuais — cada traço carrega equilíbrio e proporção.' },
   2: { cls: 'unit-2', ar: 'قِرَاءَة', emblem: 'ا', sub: 'Dando voz às consoantes: harakat, vogais longas e letras solares', note: 'As vogais curtas nasceram no século VII para preservar a pronúncia exata do Alcorão e facilitar o ensino.' },
-  3: { cls: 'unit-3', ar: 'مُحَادَثَة', emblem: '☕', sub: 'Do café com cardamomo às conversas de rua: cumprimentos e pedidos', note: 'Oferecer café ou chá a um visitante é regra sagrada de hospitalidade (ضِيَافَة) em todo o mundo árabe.' },
-  4: { cls: 'unit-4', ar: 'جُذُور', emblem: '✦', sub: 'O coração lógico do idioma: raízes de 3 letras, verbos e negação viva', note: 'Dominar o sistema de raízes é como ganhar um mapa geométrico: uma família de 3 letras desbloqueia dezenas de palavras.' }
+  3: { cls: 'unit-3', ar: 'مُحَادَثَة', emblem: 'م', sub: 'Do café com cardamomo às conversas de rua: cumprimentos e pedidos', note: 'Oferecer café ou chá a um visitante é regra sagrada de hospitalidade (ضِيَافَة) em todo o mundo árabe.' },
+  4: { cls: 'unit-4', ar: 'جُذُور', emblem: 'ج', sub: 'O coração lógico do idioma: raízes de 3 letras, verbos e negação viva', note: 'Dominar o sistema de raízes é como ganhar um mapa geométrico: uma família de 3 letras desbloqueia dezenas de palavras.' }
 };
 
 const AR_COGNATES = [
@@ -28,12 +28,12 @@ const AR_PROVERBS = [
 ];
 
 const AR_CULTURE_CARDS = [
-  { icon: '☕', title: 'Hospitalidade & Café com Cardamomo', ar: 'ضِيَافَة', body: 'Receber bem (ضِيَافَة) é um valor central. Em visitas, costuma-se servir café árabe aromatizado com cardamomo ou chá com hortelã (شَاي بِالنَّعْنَاع). Recusar imediatamente pode soar seco — aceitar ao menos um gole é sinal de carinho.' },
-  { icon: '✦', title: 'Caligrafia & Geometria', ar: 'خَطّ وَزَخْرَفَة', body: 'Como a arte clássica islâmica privilegia padrões geométricos infinitos (estrelas de 8 pontas, zellij) e escrita artística, as próprias letras árabes viraram arquitetura em palácios, pátios e azulejos.' },
-  { icon: '🤝', title: 'A Arte de Cumprimentar', ar: 'تَحِيَّة', body: 'Na cultura árabe, ir direto ao assunto antes de perguntar pela saúde e pela família soa apressado. Reserve sempre alguns segundos para dizer السَّلَامُ عَلَيْكُمْ ou صَبَاحُ الْخَيْرِ e esperar a resposta poética.' },
-  { icon: '🤲', title: 'Mão Direita & Mesa Compartilhada', ar: 'مَائِدَة', body: 'Tradicionalmente, cumpre-se entregar objetos, cumprimentar e comer com a mão direita. Refeições são momentos coletivos: dizer صِحَّة وَعَافِيَة (ṣiḥḥa wa ʿāfiya — "saúde e bem-estar") equivale ao nosso "bom apetite".' },
-  { icon: '🏛️', title: 'Azulejos Zellij & Pátios Frescos', ar: 'فِنَاء', body: 'De Córdoba e Granada a Fez e Damasco, pátios internos com fonte central e azulejos geométricos criavam frescor no calor e convidavam à conversa — inspiração direta da paleta esmeralda, turquesa e dourado deste Hub.' },
-  { icon: '🗣️', title: 'MSA × Dialetos na Vida Real', ar: 'فُصْحَى وَعَامِّيَّة', body: 'O árabe funciona em diglossia: o MSA (فُصْحَى) é lido em livros, notícias e discursos em todos os 22 países árabes; já os dialetos (عَامِّيَّة) como Levantino e Egípcio são a voz calorosa das ruas, músicas e famílias.' }
+  { icon: 'cup', title: 'Hospitalidade & Café com Cardamomo', ar: 'ضِيَافَة', body: 'Receber bem (ضِيَافَة) é um valor central. Em visitas, costuma-se servir café árabe aromatizado com cardamomo ou chá com hortelã (شَاي بِالنَّعْنَاع). Recusar imediatamente pode soar seco — aceitar ao menos um gole é sinal de carinho.' },
+  { icon: 'spark', title: 'Caligrafia & Geometria', ar: 'خَطّ وَزَخْرَفَة', body: 'Como a arte clássica islâmica privilegia padrões geométricos infinitos (estrelas de 8 pontas, zellij) e escrita artística, as próprias letras árabes viraram arquitetura em palácios, pátios e azulejos.' },
+  { icon: 'handshake', title: 'A Arte de Cumprimentar', ar: 'تَحِيَّة', body: 'Na cultura árabe, ir direto ao assunto antes de perguntar pela saúde e pela família soa apressado. Reserve sempre alguns segundos para dizer السَّلَامُ عَلَيْكُمْ ou صَبَاحُ الْخَيْرِ e esperar a resposta poética.' },
+  { icon: 'hands', title: 'Mão Direita & Mesa Compartilhada', ar: 'مَائِدَة', body: 'Tradicionalmente, cumpre-se entregar objetos, cumprimentar e comer com a mão direita. Refeições são momentos coletivos: dizer صِحَّة وَعَافِيَة (ṣiḥḥa wa ʿāfiya — "saúde e bem-estar") equivale ao nosso "bom apetite".' },
+  { icon: 'arch', title: 'Azulejos Zellij & Pátios Frescos', ar: 'فِنَاء', body: 'De Córdoba e Granada a Fez e Damasco, pátios internos com fonte central e azulejos geométricos criavam frescor no calor e convidavam à conversa — inspiração direta da paleta esmeralda, turquesa e dourado deste Hub.' },
+  { icon: 'chat', title: 'MSA × Dialetos na Vida Real', ar: 'فُصْحَى وَعَامِّيَّة', body: 'O árabe funciona em diglossia: o MSA (فُصْحَى) é lido em livros, notícias e discursos em todos os 22 países árabes; já os dialetos (عَامِّيَّة) como Levantino e Egípcio são a voz calorosa das ruas, músicas e famílias.' }
 ];
 
 function getDailyProverb() {
@@ -80,7 +80,7 @@ function renderCultureTab() {
       <div class="cult-grid">
         ${AR_CULTURE_CARDS.map(k => `
           <div class="etiquette-card">
-            <div class="card-hd"><span style="font-size:20px" aria-hidden="true">${k.icon}</span><span class="ar ar-md" style="color:var(--gold)">${k.ar}</span></div>
+            <div class="card-hd"><span class="cult-ico">${iconSvg(k.icon)}</span><span class="ar ar-md" style="color:var(--gold)">${k.ar}</span></div>
             <h4>${k.title}</h4>
             <p class="muted-txt" style="font-size:13px;line-height:1.6">${k.body}</p>
           </div>`).join('')}

@@ -15,7 +15,7 @@ window.UNITS.push(
     </div>`,
     lessons: [
       {
-        id: 'u4-l1', emblem: '☀', title: 'Cumprimentos em Par',
+        id: 'u4-l1', emblem: 'ص', emblemIcon: 'sun', title: 'Cumprimentos em Par',
         intro: { ar: 'صَبَاحُ الْخَيْرِ', tr: 'ṣabāḥ al-khayr', pt: 'Bom dia', tip: 'No árabe, cada cumprimento tem uma resposta poética: khayr (bem) é respondido com nūr (luz)!', spoken: 'مَرْحَبَا (marḥaba) é o “oi” mais universal do Oriente Médio.' },
         steps: [
           { type: 'mc', prompt: 'Qual é a resposta tradicional para صَبَاحُ الْخَيْرِ?', ar: 'صَبَاحُ الْخَيْرِ', opts: ['صَبَاحُ النُّورِ', 'عَفْوًا', 'لَا أَفْهَمُ', 'مَعَ السَّلَامَةِ'], ans: 0, explain: '“Manhã de bem” → “Manhã de luz!”' },
@@ -55,7 +55,7 @@ window.UNITS.push(
         ]
       },
       {
-        id: 'u4-l5', emblem: '⌂', title: 'Frase Nominal (sem “ser”)',
+        id: 'u4-l5', emblem: 'ب', emblemIcon: 'home', title: 'Frase Nominal (sem “ser”)',
         intro: { ar: 'الْبَيْتُ كَبِيرٌ', tr: 'al-bayt kabīr', pt: 'A casa é grande', tip: 'Substantivo COM الـ + adjetivo SEM الـ = frase completa com “é” implícito!', spoken: 'Funciona do mesmo jeito no Egito e Levante: il-bēt kbīr.' },
         steps: [
           { type: 'tile', prompt: 'Monte: “A casa é grande”', ar: 'الْبَيْتُ كَبِيرٌ', tiles: ['الْبَيْتُ', 'كَبِيرٌ', 'الْكَبِيرُ', 'قَهْوَةٌ'], answer: ['الْبَيْتُ', 'كَبِيرٌ'], explain: 'Definido + indefinido = frase completa.' },
@@ -65,7 +65,7 @@ window.UNITS.push(
         ]
       },
       {
-        id: 'u4-l6', emblem: '☕', title: 'Café & Restaurante',
+        id: 'u4-l6', emblem: 'ق', emblemIcon: 'cup', title: 'Café & Restaurante',
         intro: { ar: 'أُرِيدُ قَهْوَةً مِنْ فَضْلِكَ', tr: 'urīdu qahwatan min faḍlik', pt: 'Eu quero um café, por favor', tip: 'بِدُون = sem · مَعَ = com · الْحِسَاب = a conta.', spoken: 'Na fala: بَدِّي (baddī, Levante) ou عَايِز (ʿāyiz, Egito) + لَوْ سَمَحْت (por favor).' },
         steps: [
           { type: 'tile', prompt: 'Monte: “Eu quero um café”', ar: 'أُرِيدُ قَهْوَةً', tiles: ['أُرِيدُ', 'قَهْوَةً', 'شَايٌ', 'أَيْنَ'], answer: ['أُرِيدُ', 'قَهْوَةً'], explain: 'urīdu qahwatan.' },
@@ -75,7 +75,7 @@ window.UNITS.push(
         ]
       },
       {
-        id: 'u4-l7', emblem: '★', title: 'Diálogo no Café',
+        id: 'u4-l7', emblem: '★', emblemIcon: 'star', title: 'Diálogo no Café',
         intro: { ar: 'شُكْرًا وَمَعَ السَّلَامَةِ', tr: 'shukran wa maʿa s-salāma', pt: 'Revisão de Conversa', tip: 'Experimente a Mini-História “Um Café em Beirute” na aba Praticar!', spoken: 'تَفَضَّل (tafaḍḍal) = “fique à vontade / aqui está”.' },
         steps: [
           { type: 'mc', prompt: 'Como dizer “sem açúcar” em árabe?', ar: 'بِدُونِ سُكَّرٍ', opts: ['بِدُونِ سُكَّرٍ', 'مَعَ الْبَرَازِيلِ', 'صَبَاحُ النُّورِ', 'أَيْنَ السُّوقُ'], ans: 0, explain: 'بِدُون = sem · سُكَّر = açúcar.' },
@@ -130,7 +130,7 @@ window.UNITS.push(
         ]
       },
       {
-        id: 'u5-l4', emblem: '⌂', title: 'Lugares na Cidade',
+        id: 'u5-l4', emblem: 'م', emblemIcon: 'arch', title: 'Lugares na Cidade',
         intro: { ar: 'السُّوقُ · الْمَطَارُ', tr: 'as-sūq · al-maṭār', pt: 'O mercado · O aeroporto', tip: 'Muitos lugares começam com مَـ (ma-): مَطْعَم (restaurante), مَطَار (aeroporto), مَكْتَب (escritório), مَدْرَسَة (escola).', spoken: 'Repare no som solar em السُّوقُ (as-sūq).' },
         steps: [
           { type: 'audio_mc', prompt: 'Ouça e escolha o lugar:', ar: 'مَطَارٌ', opts: ['Mercado', 'Aeroporto', 'Escola', 'Restaurante'], ans: 1, explain: 'مَطَارٌ (maṭār) = aeroporto.' },
@@ -140,7 +140,7 @@ window.UNITS.push(
         ]
       },
       {
-        id: 'u5-l5', emblem: '☺', title: 'Família & Pessoas',
+        id: 'u5-l5', emblem: 'أ', emblemIcon: 'user', title: 'Família & Pessoas',
         intro: { ar: 'أُسْرَةٌ · صَدِيقٌ', tr: 'usra · ṣadīq', pt: 'Família · Amigo', tip: 'أَب (pai), أُمّ (mãe), أَخ (irmão), أُخْت (irmã) + sufixo ـِي para dizer “meu/minha”.', spoken: 'Na fala: ʿēla (família) e ṣāḥib (amigo/companheiro).' },
         steps: [
           { type: 'audio_mc', prompt: 'Ouça e identifique:', ar: 'صَدِيقٌ', opts: ['Amigo', 'Casa', 'Café', 'Professor'], ans: 0, explain: 'صَدِيقٌ (ṣadīq) = amigo.' },
@@ -150,7 +150,7 @@ window.UNITS.push(
         ]
       },
       {
-        id: 'u5-l6', emblem: '◷', title: 'Dias & Tempo',
+        id: 'u5-l6', emblem: 'ي', emblemIcon: 'clock', title: 'Dias & Tempo',
         intro: { ar: 'الْيَوْمَ · غَدًا', tr: 'al-yawm · ghadan', pt: 'Hoje · Amanhã', tip: 'Em países árabes, a semana de trabalho costuma começar no domingo (الأَحَد) e o fim de semana é sexta/sábado.', spoken: 'Na fala, “amanhã” quase sempre é بُكْرَا (bukrā)!' },
         steps: [
           { type: 'audio_mc', prompt: 'Ouça e escolha o significado:', ar: 'الْيَوْمَ', opts: ['Ontem', 'Hoje', 'Amanhã', 'Noite'], ans: 1, explain: 'الْيَوْمَ (al-yawm) = hoje.' },
@@ -160,7 +160,7 @@ window.UNITS.push(
         ]
       },
       {
-        id: 'u5-l7', emblem: '★', title: 'Compras no Souq',
+        id: 'u5-l7', emblem: '★', emblemIcon: 'star', title: 'Compras no Souq',
         intro: { ar: 'كَمِ السِّعْرُ؟', tr: 'kam is-siʿr?', pt: 'Qual é o preço?', tip: 'Depois desta lição, jogue a Mini-História “No Souq do Cairo” na aba Praticar!', spoken: 'تَعَالَ! (taʿāla = venha cá!) é o chamado clássico dos vendedores no mercado.' },
         steps: [
           { type: 'mc', prompt: 'Qual é a forma educada de achar algo caro?', ar: 'غَالِي شُوَيَّة', opts: ['Está um pouco caro', 'Eu quero dois', 'Muito obrigado', 'Onde fica?'], ans: 0, explain: 'شُوَيَّة (shuwayya) = um pouco.' },
@@ -216,7 +216,7 @@ window.UNITS.push(
         ]
       },
       {
-        id: 'u6-l4', emblem: '✦', title: 'Raízes Triconsonantais',
+        id: 'u6-l4', emblem: 'ج', emblemIcon: 'root', title: 'Raízes Triconsonantais',
         intro: { ar: 'ك - ت - ب', tr: 'k - t - b', pt: 'Escrever / registrar', tip: 'Retire prefixos como مَـ ou مُـ para descobrir a raiz de 3 letras escondida na palavra.', spoken: 'Explore as 6 famílias completas em Praticar → Raízes & Leitura!' },
         steps: [
           { type: 'mc', prompt: 'Qual é a raiz de 3 letras de مَكْتَبَة (biblioteca)?', ar: 'مَكْتَبَةٌ', opts: ['م-ك-ت', 'ك-ت-ب', 'د-ر-س', 'س-ل-م'], ans: 1, explain: 'ك-ت-ب (escrever).' },
@@ -246,7 +246,7 @@ window.UNITS.push(
         ]
       },
       {
-        id: 'u6-l7', emblem: '★', title: 'Negação & Conversa Real',
+        id: 'u6-l7', emblem: '★', emblemIcon: 'star', title: 'Negação & Conversa Real',
         intro: { ar: 'لَا أَفْهَمُ  /  مِش فَاهِم', tr: 'lā afhamu / mish fāhim', pt: 'Eu não entendo', tip: 'MSA: لَا + presente · مَا + passado · لَيْسَ + frase nominal.', spoken: 'Na fala: مِش (mish) nega adjetivos e particípios — مِش كَبِير (não é grande), مِش فَاهِم (não estou entendendo).' },
         steps: [
           { type: 'mc', prompt: 'Como negar um verbo no PRESENTE no MSA?', ar: 'لَا أَفْهَمُ', opts: ['لَا + presente', 'مَا + futuro', 'أَيْنَ', 'كَمْ'], ans: 0, explain: 'لَا أَفْهَمُ = eu não entendo.' },

@@ -4,85 +4,343 @@ window.UNITS = [
     id: 1,
     cls: 'unit-1',
     tag: 'Unidade 1',
-    title: 'Alfabeto I — Primeiros Traços',
+    title: 'Primeiros Sons & Letras',
     ar: 'حُرُوف',
-    sub: 'Direção RTL, as 6 letras teimosas, família dos barcos, ganchos e dentes.',
+    sub: 'Passo a passo do zero: 1 a 2 letras por vez, leitura da direita para a esquerda e primeiras palavras.',
     cultureNote: 'Na tradição árabe, a caligrafia (خَطّ) é considerada a mais nobre das artes visuais — cada curva tem ritmo e proporção.',
     guideHtml: `<div class="col" style="gap:12px">
-      <p>O árabe é escrito da <b>direita para a esquerda (RTL)</b> e funciona como escrita cursiva: quase todas as letras dão as mãos dos dois lados.</p>
-      <div class="concept-box"><b>As 6 letras teimosas:</b> <span class="ar ar-inline">ا د ذ ر ز و</span> conectam apenas à <b>direita</b> — nunca à esquerda. A letra seguinte recomeça como inicial ou isolada.</div>
-      <div class="concept-box"><b>Famílias desta unidade:</b><br>• Barcos: <span class="ar ar-inline">ب</span> (1 baixo) · <span class="ar ar-inline">ن</span> (1 cima) · <span class="ar ar-inline">ت</span> (2 cima) · <span class="ar ar-inline">ي</span> (2 baixo) · <span class="ar ar-inline">ث</span> (3 cima)<br>• Ganchos: <span class="ar ar-inline">ج</span> (ponto dentro) · <span class="ar ar-inline">ح</span> (sem ponto) · <span class="ar ar-inline">خ</span> (ponto cima)<br>• Dentes: <span class="ar ar-inline">س</span> (s) · <span class="ar ar-inline">ش</span> (sh)</div>
-      <div class="spoke-box"><span class="spoke-hd">Na conversação</span><span>No Egito, <span class="ar ar-inline">ج</span> vira “g” duro (<i>gamīl</i>). No Levante e Egito, <span class="ar ar-inline">ث</span> costuma virar “t” ou “s” (<i>talāta</i>).</span></div>
+      <p><b>Nunca viu árabe antes?</b> Esta unidade foi feita para você: cada lição ensina apenas <b>1 ou 2 letras por vez</b> e já junta tudo em palavras reais, sem decoreba.</p>
+      <div class="concept-box"><b>A única regra de ouro:</b> o árabe se lê e escreve <b>da direita para a esquerda (←)</b>. Não há vidas: se errar, veja a explicação, ouça de novo e tente outra vez no fim da lição.</div>
+      <div class="concept-box"><b>Ritmo desta unidade:</b><br>• Lições 1–2: <span class="ar ar-inline">د ا ر و</span> → <span class="ar ar-inline">دَار</span> (lar)<br>• Lições 3–4: barcos <span class="ar ar-inline">ب ت ن ي</span> → <span class="ar ar-inline">بَاب</span>, <span class="ar ar-inline">بَيْت</span>, <span class="ar ar-inline">بِنْت</span><br>• Lição 5: completa as 6 teimosas (<span class="ar ar-inline">ذ ز</span>) → <span class="ar ar-inline">دَرْس</span><br>• Lição 6: dentes (<span class="ar ar-inline">س ش</span>) → <span class="ar ar-inline">سَلَام</span>, <span class="ar ar-inline">شَمْس</span><br>• Lição 7: ganchos (<span class="ar ar-inline">ح خ ج</span>) → <span class="ar ar-inline">خُبْز</span>, <span class="ar ar-inline">جَمِيل</span></div>
+      <div class="spoke-box"><span class="spoke-hd">Na conversação</span><span>No Egito, <span class="ar ar-inline">ج</span> soa “g” duro (<i>gamīl</i>). No Levante e Egito, <span class="ar ar-inline">ذ</span> suaviza para “d” ou “z”.</span></div>
     </div>`,
     lessons: [
       {
-        id: 'u1-l1', emblem: 'ا', title: 'RTL e as 6 Teimosas',
-        intro: { ar: 'ا د ذ ر ز و', tr: 'ā · d · dh · r · z · w', pt: 'As 6 letras que não ligam à esquerda', tip: 'Em qualquer palavra árabe, os “cortes” visuais acontecem sempre depois de uma dessas 6 letras.', spoken: 'A direção RTL e a regra das 6 teimosas são iguais em todos os 22 países árabes.' },
+        id: 'u1-l1', emblem: 'د', title: 'Seus 2 Primeiros Sons: د e ا',
         steps: [
-          { type: 'mc', prompt: 'Em qual direção se lê uma frase em árabe?', ar: 'مَرْحَبًا', opts: ['Da direita para a esquerda', 'Da esquerda para a direita', 'De cima para baixo', 'Depende do país'], ans: 0, explain: 'Todo texto árabe vai da direita para a esquerda (RTL). Apenas os números vão da esquerda para a direita.' },
-          { type: 'mc', prompt: 'Qual grupo contém SOMENTE letras teimosas?', ar: '؟', opts: ['ب · ت · ث · ن', 'ا · د · ر · و', 'س · ش · ح · خ', 'ج · ك · ل · م'], ans: 1, explain: 'As 6 teimosas são ا د ذ ر ز و — elas só conectam pela direita.' },
-          { type: 'mc', prompt: 'Por que nenhuma letra se encosta em دَرْسٌ (lição)?', ar: 'دَرْسٌ', opts: ['Porque é uma palavra estrangeira', 'Porque د e ر são teimosas', 'Porque tem vogais curtas', 'Por erro de digitação'], ans: 1, explain: 'د e ر não ligam à esquerda, então ر e س ficam isoladas.' },
-          { type: 'audio_mc', prompt: 'Ouça a palavra e escolha o significado:', ar: 'دَرْسٌ', opts: ['Lição / aula', 'Casa', 'Água', 'Café'], ans: 0, explain: 'دَرْسٌ (dars) significa lição ou aula.' }
+          {
+            type: 'teach', tag: '1ª letra', title: 'Começando do zero',
+            ar: 'د', tr: 'd (Dāl)', pt: 'Som de “d” como em dado',
+            mnemonic: 'O árabe se lê ← da direita para a esquerda. A letra د parece um pequeno bumerangue aberto para a esquerda. Guarde assim: curva de “dado”.',
+            spoken: 'Ela é “teimosa”: pode grudar pela direita, mas nunca dá a mão para a esquerda.',
+            cta: 'Praticar د'
+          },
+          {
+            type: 'mc', prompt: 'Qual destes símbolos tem som de “d” (Dāl)?', ar: '؟',
+            opts: ['ا', 'د'], ans: 1,
+            hint: 'Procure o pequeno bumerangue virado para a esquerda.',
+            explain: 'د (Dāl) é o bumerangue com som de “d” de dado.'
+          },
+          {
+            type: 'teach', tag: '2ª letra', title: 'Agora uma vogal longa',
+            ar: 'ا', tr: 'ā (Alif)', pt: 'Som de “a” longo, como em “casa”',
+            mnemonic: 'ا (Alif) é a letra mais simples do árabe: um traço reto em pé, igual ao número 1. Ela também não liga para a esquerda.',
+            cta: 'Praticar ا'
+          },
+          {
+            type: 'mc', prompt: 'Qual som corresponde ao traço reto ا (Alif)?', ar: 'ا',
+            opts: ['Som de “d”', 'Som de “a” longo'], ans: 1,
+            hint: 'Pense numa letra aberta e comprida.',
+            explain: 'ا (Alif) alonga o som de “a” (ā).'
+          },
+          {
+            type: 'teach', tag: 'Juntando os dois', title: 'Sua primeira sílaba RTL',
+            ar: 'دَا', tr: 'dā', pt: 'Som: “dá” (lido da direita para a esquerda)',
+            breakdown: [
+              { ar: 'د', tr: 'd', note: '1ª (direita)' },
+              { ar: 'ا', tr: 'ā', note: '2ª (esquerda)' }
+            ],
+            mnemonic: 'Leia sempre começando pela direita: primeiro د (“d”), depois ا (“ā”). O traço curto em cima de د (ـَ) ajuda o iniciante a lembrar do som “a”.',
+            cta: 'Ouvir e reconhecer'
+          },
+          {
+            type: 'audio_mc', prompt: 'Ouça o áudio e escolha a sílaba que você aprendeu:', ar: 'دَا',
+            opts: ['دَا (dā)', 'د (d)', 'ا (ā)'], ans: 0,
+            hint: 'Ouça se o som tem o “d” seguido de um “a” longo.',
+            explain: 'دَا = د (“d”) + ا (“ā”), lido da direita para a esquerda: dā.'
+          }
         ]
       },
       {
-        id: 'u1-l2', emblem: 'ب', title: 'Barcos: ب e ت',
-        intro: { ar: 'بَيْتٌ', tr: 'bayt', pt: 'Casa', tip: 'ب (Bāʾ) tem 1 ponto embaixo (“baixo = b”). ت (Tāʾ) tem 2 pontos em cima (“teto duplo = t”).', spoken: 'Na fala cotidiana, بَيْت (bayt) costuma soar como “bēt”.' },
+        id: 'u1-l2', emblem: 'ر', title: 'Sua 1ª Palavra: ر e و',
         steps: [
-          { type: 'mc', prompt: 'Qual letra é Bāʾ (som de “b”)?', ar: 'ب', opts: ['1 ponto embaixo', '1 ponto em cima', '2 pontos em cima', '3 pontos em cima'], ans: 0, explain: 'ب tem exatamente 1 ponto embaixo.' },
-          { type: 'audio_mc', prompt: 'Ouça e escolha a palavra correta:', ar: 'بَيْتٌ', opts: ['تَمْرٌ (tâmara)', 'بَيْتٌ (casa)', 'دَرْسٌ (lição)', 'نُورٌ (luz)'], ans: 1, explain: 'بَيْتٌ (bayt) significa casa — na fala vira bēt.' },
-          { type: 'mc', prompt: 'Que letra inicia تَمْرٌ (tâmara)?', ar: 'تَمْرٌ', opts: ['Bāʾ (b)', 'Tāʾ (t)', 'Nūn (n)', 'Yāʾ (y)'], ans: 1, explain: '2 pontos em cima = ت (Tāʾ, som “t” seco).' },
-          { type: 'input', prompt: 'Digite o som da letra inicial de بَيْتٌ (em transliteração simples):', ar: 'بَ', accept: ['ba', 'b'], placeholder: 'Ex: ba', explain: 'بَ lê-se “ba”.' }
+          {
+            type: 'teach', tag: 'Nova letra', title: 'Mais um som fácil',
+            ar: 'ر', tr: 'r (Rāʾ)', pt: 'Som de “r” vibrante, como em “caro”',
+            mnemonic: 'ر parece um escorregador que desce abaixo da linha. Diferente de د (que fica sentado na linha), ر mergulha.',
+            spoken: 'Assim como د e ا, a letra ر também não liga à esquerda.',
+            cta: 'Reconhecer ر'
+          },
+          {
+            type: 'mc', prompt: 'Qual das três letras é o “r” vibrante (escorregador)?', ar: '؟',
+            opts: ['ا', 'د', 'ر'], ans: 2,
+            hint: 'Procure a curva fina que desce abaixo da linha.',
+            explain: 'ر (Rāʾ) é o escorregador com som de “r” de caro.'
+          },
+          {
+            type: 'teach', tag: 'Sua 1ª palavra real', title: 'Juntando 3 letras que você já sabe',
+            ar: 'دَار', tr: 'dār', pt: 'Lar / casa',
+            breakdown: [
+              { ar: 'دَ', tr: 'da', note: '1ª (direita)' },
+              { ar: 'ا', tr: 'ā', note: '2ª (meio)' },
+              { ar: 'ر', tr: 'r', note: '3ª (esquerda)' }
+            ],
+            mnemonic: 'Repare que nenhuma letra se encostou! Isso acontece porque د, ا e ر são letras que não ligam à esquerda.',
+            cta: 'Montar دَار'
+          },
+          {
+            type: 'tile', prompt: 'Monte a palavra دَار (lar) da direita para a esquerda:', ar: 'دَار',
+            tiles: ['دَ', 'ا', 'ر', 'بَ'], answer: ['دَ', 'ا', 'ر'],
+            hint: 'Comece pelo som “d” (دَ), depois o traço “a” longo (ا) e termine com “r” (ر).',
+            explain: 'دَ + ا + ر = دَار (dār = lar / casa).'
+          },
+          {
+            type: 'teach', tag: 'Nova letra', title: 'Fechando a vogal longa “u”',
+            ar: 'و', tr: 'w / ū (Wāw)', pt: 'Som de “u” longo ou “w”',
+            mnemonic: 'و parece um laço pequeno com cauda. Quando vem depois de uma consoante com som de “u”, ela estica para “ū”, como em دُور (dūr = casas).',
+            cta: 'Ouvir دُور'
+          },
+          {
+            type: 'audio_mc', prompt: 'Ouça com atenção: qual palavra significa “lar / casa”?', ar: 'دَار',
+            opts: ['دَار (dār)', 'دُور (dūr)', 'دَا (dā)'], ans: 0,
+            hint: 'Repare se a vogal do meio é “a” longo (dār) ou “u” longo (dūr).',
+            explain: 'دَار (dār) = lar / casa (no plural vira دُور = dūr).'
+          }
         ]
       },
       {
-        id: 'u1-l3', emblem: 'ن', title: 'Barcos: ث, ن e ي',
-        intro: { ar: 'بِنْتٌ', tr: 'bint', pt: 'Menina / filha', tip: 'ن (1 ponto acima = n), ي (2 pontos abaixo = y/ī), ث (3 pontos acima = th).', spoken: 'Na rua no Egito e Levante, ثَ (th) costuma virar “t” ou “s” (ثَلَاثَة → talāta).' },
+        id: 'u1-l3', emblem: 'ب', title: 'Barcos I: ب e ت',
         steps: [
-          { type: 'mc', prompt: 'Qual barco tem 1 ponto EM CIMA (som “n”)?', ar: 'نـ', opts: ['بـ (Bāʾ)', 'تـ (Tāʾ)', 'نـ (Nūn)', 'يـ (Yāʾ)'], ans: 2, explain: '“N” na nuvem: نـ leva 1 ponto acima.' },
-          { type: 'mc', prompt: 'Como reconhecer يـ (Yāʾ) no meio da palavra?', ar: 'ـيـ', opts: ['2 pontos embaixo', '2 pontos em cima', '3 pontos em cima', 'Sem pontos'], ans: 0, explain: 'يـ sempre tem 2 pontos embaixo no início e no meio.' },
-          { type: 'mc', prompt: 'Como ثَلَاثَةٌ (três) costuma ser dito na fala urbana?', ar: 'ثَلَاثَةٌ', opts: ['talāta', 'malāta', 'balāta', 'zalāta'], ans: 0, explain: 'O ث suaviza para “t” na fala cotidiana do Egito e Levante.' },
-          { type: 'audio_mc', prompt: 'Ouça e identifique a palavra:', ar: 'بِنْتٌ', opts: ['بَيْتٌ (casa)', 'بِنْتٌ (menina)', 'يَدٌ (mão)', 'نُورٌ (luz)'], ans: 1, explain: 'بِنْتٌ (bint) = menina ou filha.' }
+          {
+            type: 'teach', tag: 'Família dos barcos', title: '1 ponto embaixo',
+            ar: 'ب', tr: 'b (Bāʾ)', pt: 'Som de “b” como em bola',
+            mnemonic: 'Imagine um barquinho. ب tem 1 ponto emBAIXO — “baixo” começa com B!',
+            spoken: 'Ao contrário das anteriores, ب dá a mão dos dois lados e conecta as palavras.',
+            cta: 'Praticar ب'
+          },
+          {
+            type: 'mc', prompt: 'Como reconhecer a letra Bāʾ (som de “b”)?', ar: 'ب',
+            opts: ['1 ponto embaixo', '2 pontos em cima', 'Sem nenhum ponto'], ans: 0,
+            hint: 'Lembre da associação: 1 ponto emBAIXO = B.',
+            explain: 'ب (Bāʾ) sempre tem exatamente 1 ponto embaixo.'
+          },
+          {
+            type: 'teach', tag: 'Palavra real', title: 'Usando ب + ا que você já sabe',
+            ar: 'بَاب', tr: 'bāb', pt: 'Porta',
+            breakdown: [
+              { ar: 'بَ', tr: 'ba', note: '1ª (liga à esq.)' },
+              { ar: 'ا', tr: 'ā', note: '2ª (não liga à esq.)' },
+              { ar: 'ب', tr: 'b', note: '3ª (fica sozinha)' }
+            ],
+            mnemonic: 'Veja como بَ estica a mão e gruda no ا! Depois o ا corta a ligação e o último ب aparece sozinho.',
+            cta: 'Aprender ت'
+          },
+          {
+            type: 'teach', tag: 'Mesmo barco, novos pontos', title: '2 pontos em cima',
+            ar: 'ت', tr: 't (Tāʾ)', pt: 'Som de “t” como em tatu',
+            mnemonic: 'É o MESMO barco de ب, só que os pontos subiram para cima: 2 pontos no TETO = T!',
+            cta: 'Comparar ب e ت'
+          },
+          {
+            type: 'mc', prompt: 'Qual destas duas letras é Tāʾ (som de “t”)?', ar: '؟',
+            opts: ['ب', 'ت'], ans: 1,
+            hint: '2 pontos no Teto = T.',
+            explain: 'ت tem 2 pontos em cima (Tāʾ = “t”); ب tem 1 ponto embaixo (Bāʾ = “b”).'
+          },
+          {
+            type: 'audio_mc', prompt: 'Ouça a palavra e escolha o significado:', ar: 'بَاب',
+            opts: ['Porta', 'Casa', 'Livro'], ans: 0,
+            hint: 'Começa e termina com o som de “b” (bāb).',
+            explain: 'بَاب (bāb) = porta.'
+          }
         ]
       },
       {
-        id: 'u1-l4', emblem: 'ح', title: 'Ganchos: ج, ح e خ',
-        intro: { ar: 'خُبْزٌ', tr: 'khubz', pt: 'Pão', tip: 'Mesmo desenho curvo: ج (ponto na barriga = j/g), ح (sem ponto = sopro quente), خ (ponto em cima = kh arranhado).', spoken: 'No Egito, ج soa “g” duro (gamīl). No Egito o pão comum é chamado عِيش (ʿēsh).' },
+        id: 'u1-l4', emblem: 'ن', title: 'Barcos II: ن e ي',
         steps: [
-          { type: 'mc', prompt: 'Qual letra faz o som de “sopro quente” sem nenhum ponto?', ar: 'ح', opts: ['ج (Jīm)', 'ح (Ḥāʾ)', 'خ (Khāʾ)', 'د (Dāl)'], ans: 1, explain: 'ح (Ḥāʾ) não leva ponto e sai da faringe como quem embaça um vidro.' },
-          { type: 'mc', prompt: 'No Egito, como se pronuncia جَمِيلٌ (bonito)?', ar: 'جَمِيلٌ', opts: ['gamīl', 'samīl', 'hamīl', 'kamīl'], ans: 0, explain: 'O sotaque egípcio pronuncia ج como “g” duro.' },
-          { type: 'audio_mc', prompt: 'Ouça e escolha o significado:', ar: 'خُبْزٌ', opts: ['Amor', 'Pão', 'Bonito', 'Ouro'], ans: 1, explain: 'خُبْزٌ (khubz) = pão.' },
-          { type: 'mc', prompt: 'Onde fica o ponto na letra خ (Khāʾ)?', ar: 'خـ', opts: ['Embaixo', 'Dentro da barriga', 'Em cima', 'Não tem ponto'], ans: 2, explain: 'خ tem 1 ponto em cima e soa como o “r” forte carioca.' }
+          {
+            type: 'teach', tag: 'Mais um barco', title: '1 ponto na nuvem',
+            ar: 'ن', tr: 'n (Nūn)', pt: 'Som de “n” como em nuvem',
+            mnemonic: 'Uma tigela mais funda com 1 ponto lá em cima: 1 ponto na NUVEM = N!',
+            cta: 'Reconhecer ن'
+          },
+          {
+            type: 'mc', prompt: 'Qual barco tem 1 ponto em cima (som de “n”)?', ar: '؟',
+            opts: ['ب', 'ت', 'ن'], ans: 2,
+            hint: '1 ponto na Nuvem = N.',
+            explain: 'ن (Nūn) tem 1 ponto em cima; ب tem 1 embaixo; ت tem 2 em cima.'
+          },
+          {
+            type: 'teach', tag: 'Vogal longa “i”', title: '2 pontos embaixo',
+            ar: 'ي', tr: 'y / ī (Yāʾ)', pt: 'Som de “i” longo ou “y”',
+            mnemonic: 'No início e meio da palavra, يـ vira o mesmo barco com 2 pontos embaixo. Compare: تـ (2 cima) × يـ (2 baixo).',
+            cta: 'Ver em palavra'
+          },
+          {
+            type: 'teach', tag: 'Palavra real', title: 'Sua palavra: casa',
+            ar: 'بَيْتٌ', tr: 'bayt', pt: 'Casa',
+            breakdown: [
+              { ar: 'بَ', tr: 'ba', note: '1 ponto baixo' },
+              { ar: 'يْ', tr: 'y', note: '2 pontos baixos' },
+              { ar: 'تٌ', tr: 't', note: '2 pontos altos' }
+            ],
+            mnemonic: 'Leia os pontos como um código: 1 baixo (b) + 2 baixos (y) + 2 altos (t) = bayt (casa)!',
+            spoken: 'Na conversa diária, بَيْت costuma soar quase como “bēt”.',
+            cta: 'Praticar بَيْتٌ'
+          },
+          {
+            type: 'audio_mc', prompt: 'Ouça a palavra e escolha o significado:', ar: 'بَيْتٌ',
+            opts: ['Casa', 'Porta', 'Lar (dār)'], ans: 0,
+            hint: 'Termina com som claro de “t” (bayt).',
+            explain: 'بَيْتٌ (bayt) = casa.'
+          },
+          {
+            type: 'teach', tag: 'Mais uma palavra', title: 'Só letras que você já conhece!',
+            ar: 'بِنْتٌ', tr: 'bint', pt: 'Menina / filha',
+            breakdown: [
+              { ar: 'بِ', tr: 'bi', note: '1 ponto baixo' },
+              { ar: 'نْ', tr: 'n', note: '1 ponto alto' },
+              { ar: 'تٌ', tr: 't', note: '2 pontos altos' }
+            ],
+            mnemonic: 'Repare no traço debaixo de بِ (dá som de “i”). Juntando: bi + n + t = bint (menina / filha)!',
+            cta: 'Montar بَيْتٌ'
+          },
+          {
+            type: 'tile', prompt: 'Monte بَيْتٌ (casa) da direita para a esquerda:', ar: 'بَيْتٌ',
+            tiles: ['بَ', 'يْ', 'تٌ', 'نْ'], answer: ['بَ', 'يْ', 'تٌ'],
+            hint: '1 ponto baixo (بَ) → 2 pontos baixos (يْ) → 2 pontos altos (تٌ).',
+            explain: 'بَ + يْ + تٌ = بَيْتٌ (bayt = casa).'
+          }
         ]
       },
       {
-        id: 'u1-l5', emblem: 'ش', title: 'Dentes: س e ش',
-        intro: { ar: 'شَمْسٌ', tr: 'shams', pt: 'Sol', tip: 'س (Sīn) tem 3 dentinhos sem ponto = “s”. ش (Shīn) tem 3 dentinhos e 3 pontos em cima = “sh/ch”.', spoken: 'شُكْرًا (shukran) e سَلَام (salām) são iguais em todo o mundo árabe.' },
+        id: 'u1-l5', emblem: 'ز', title: 'As 6 Teimosas: ذ e ز',
         steps: [
-          { type: 'mc', prompt: 'Qual é o som de ش (Shīn)?', ar: 'ش', opts: ['s leve', 'ch / sh (como chave)', 'k', 'r vibrado'], ans: 1, explain: 'ش com 3 pontos em cima sempre tem som de “ch/sh”.' },
-          { type: 'audio_mc', prompt: 'Ouça e identifique a palavra:', ar: 'شَمْسٌ', opts: ['سَلَامٌ (paz)', 'شَمْسٌ (sol)', 'دَرْسٌ (lição)', 'خُبْزٌ (pão)'], ans: 1, explain: 'شَمْسٌ (shams) = sol.' },
-          { type: 'mc', prompt: 'Quantos dentinhos têm س e ش?', ar: 'س · ش', opts: ['1 dentinho', '2 dentinhos', '3 dentinhos', '4 dentinhos'], ans: 2, explain: 'Ambas têm 3 dentinhos; só os 3 pontos separam ش de س.' },
-          { type: 'audio_mc', prompt: 'Ouça e escolha o significado:', ar: 'سَلَامٌ', opts: ['Sol', 'Paz', 'Noite', 'Casa'], ans: 1, explain: 'سَلَامٌ (salām) = paz.' }
+          {
+            type: 'teach', tag: 'Família completa', title: 'Você já sabia 4 das 6!',
+            ar: 'ذ · ز', tr: 'dh · z', pt: 'As duas irmãs com ponto',
+            mnemonic: 'Você já conhece ا د ر و — todas “teimosas” (não ligam à esquerda). Agora basta somar 1 ponto em cima: د vira ذ (“th” suave) e ر vira ز (“z” de zebra).',
+            spoken: 'Na fala de rua, ذ costuma soar como “d” ou “z”. Já ز sempre soa “z”.',
+            cta: 'Praticar ز'
+          },
+          {
+            type: 'mc', prompt: 'Qual letra é o “escorregador” com 1 ponto em cima (som de “z”)?', ar: '؟',
+            opts: ['ذ', 'ز', 'ر'], ans: 1,
+            hint: 'A letra ر desce abaixo da linha; colocando 1 ponto em cima vira “z”.',
+            explain: 'ز (Zāy) é ر + 1 ponto em cima e tem som de “z”.'
+          },
+          {
+            type: 'teach', tag: 'Entendendo os cortes', title: 'Por que as palavras se separam?',
+            ar: 'دَرْسٌ', tr: 'dars', pt: 'Lição / aula',
+            breakdown: [
+              { ar: 'دَ', tr: 'da', note: 'teimosa (corta)' },
+              { ar: 'رْ', tr: 'r', note: 'teimosa (corta)' },
+              { ar: 'سٌ', tr: 's', note: 'fica isolada' }
+            ],
+            mnemonic: 'As 6 teimosas são: ا د ذ ر ز و. Sempre que você ver um “corte” no meio de uma palavra árabe, a letra anterior é uma dessas 6!',
+            cta: 'Responder pergunta'
+          },
+          {
+            type: 'mc', prompt: 'Por que nenhuma letra se encosta na palavra دَرْسٌ (lição)?', ar: 'دَرْسٌ',
+            opts: ['Porque د e ر não ligam à esquerda', 'Porque é uma palavra estrangeira', 'Porque falta uma vogal'], ans: 0,
+            hint: 'Lembre que د e ر fazem parte das 6 letras teimosas.',
+            explain: 'د e ر nunca ligam para a esquerda, então cada letra seguinte começa solta.'
+          },
+          {
+            type: 'audio_mc', prompt: 'Ouça e escolha o significado:', ar: 'دَرْسٌ',
+            opts: ['Lição / aula', 'Casa', 'Porta'], ans: 0,
+            hint: 'Começa com “d” e tem um “r” no meio: dars.',
+            explain: 'دَرْسٌ (dars) = lição ou aula.'
+          }
         ]
       },
       {
-        id: 'u1-l6', emblem: 'ك', title: 'Primeiras Palavras',
-        intro: { ar: 'كِتَابٌ', tr: 'kitāb', pt: 'Livro', tip: 'Junte as letras já vistas para ler palavras reais da direita para a esquerda!', spoken: 'Pratique no modo “Construtor RTL” na aba Praticar para ver cada letra mudar de forma.' },
+        id: 'u1-l6', emblem: 'ش', title: 'Dentes: س e ش',
         steps: [
-          { type: 'audio_mc', prompt: 'Ouça e escolha a tradução:', ar: 'كِتَابٌ', opts: ['Casa', 'Livro', 'Pão', 'Menina'], ans: 1, explain: 'كِتَابٌ (kitāb) = livro.' },
-          { type: 'tile', prompt: 'Monte a palavra “casa” em árabe (RTL):', ar: 'بَيْتٌ', tiles: ['بَ', 'يْ', 'تٌ', 'دَ'], answer: ['بَ', 'يْ', 'تٌ'], explain: 'بَ + يْ + تٌ = بَيْتٌ (bayt = casa).' },
-          { type: 'mc', prompt: 'Quantas letras teimosas existem em كِتَابٌ?', ar: 'كِتَابٌ', opts: ['Nenhuma', '1 (o Alif ا)', '2 (ك e ب)', '3'], ans: 1, explain: 'Apenas ا é teimosa, por isso ب fica isolada no fim!' },
-          { type: 'input', prompt: 'Como se lê دَرْسٌ?', ar: 'دَرْسٌ', accept: ['dars', 'darsun'], placeholder: 'Ex: dars', explain: 'د + ر + س = dars (lição).' }
+          {
+            type: 'teach', tag: '3 dentinhos', title: 'Sem nenhum ponto',
+            ar: 'س', tr: 's (Sīn)', pt: 'Som de “s” como em sol',
+            mnemonic: 'س parece um pequeno serrote com 3 dentinhos e nenhum ponto: serrote começa com S!',
+            cta: 'Praticar س'
+          },
+          {
+            type: 'mc', prompt: 'Qual é o som de س (3 dentinhos sem ponto)?', ar: 'س',
+            opts: ['Som de “s”', 'Som de “b”', 'Som de “d”'], ans: 0,
+            hint: 'Serrote sem ponto = S.',
+            explain: 'س (Sīn) tem sempre som de “s” limpo.'
+          },
+          {
+            type: 'teach', tag: 'Mesmos dentinhos', title: 'Com 3 pontos em cima',
+            ar: 'ش', tr: 'sh (Shīn)', pt: 'Som de “ch / sh” como em chave',
+            mnemonic: 'Os MESMOS 3 dentinhos de س, agora com 3 gotinhas em cima — pense em chuveiro (SH)!',
+            cta: 'Ouvir س e ش'
+          },
+          {
+            type: 'audio_mc', prompt: 'Ouça a palavra e identifique se começa com “s” ou “sh”:', ar: 'شَمْسٌ',
+            opts: ['شَمْسٌ (shams — sol)', 'سَلَامٌ (salām — paz)', 'دَرْسٌ (dars — lição)'], ans: 0,
+            hint: 'Preste atenção no som inicial de “ch/sh” chiado.',
+            explain: 'شَمْسٌ (shams) = sol — começa com ش (sh).'
+          },
+          {
+            type: 'audio_mc', prompt: 'Agora ouça esta palavra muito comum:', ar: 'سَلَامٌ',
+            opts: ['Sol', 'Paz', 'Porta'], ans: 1,
+            hint: 'Começa com som suave de “s” (salām).',
+            explain: 'سَلَامٌ (salām) = paz.'
+          },
+          {
+            type: 'tile', prompt: 'Monte a palavra سَلَامٌ (paz) da direita para a esquerda:', ar: 'سَلَامٌ',
+            tiles: ['سَ', 'لَا', 'مٌ', 'شَ'], answer: ['سَ', 'لَا', 'مٌ'],
+            hint: 'Comece com سَ (“sa”), depois لَا (“lā”) e termine com مٌ (“m”).',
+            explain: 'سَ + لَا + مٌ = سَلَامٌ (salām = paz).'
+          }
         ]
       },
       {
-        id: 'u1-l7', emblem: '★', title: 'Revisão da Unidade 1',
-        intro: { ar: 'مُمْتَازٌ', tr: 'mumtāz', pt: 'Excelente!', tip: 'Você já domina 16 letras e leu suas primeiras palavras em árabe!', spoken: 'مُمْتَاز (mumtāz) é a palavra favorita dos professores árabes para elogiar.' },
+        id: 'u1-l7', emblem: 'ح', title: 'Ganchos: ح, خ e ج',
         steps: [
-          { type: 'mc', prompt: 'Qual par difere apenas por posição do ponto (baixo vs. cima)?', ar: 'ب · ن', opts: ['ب e ن', 'س e ش', 'ج e خ', 'د e ذ'], ans: 0, explain: 'ب tem 1 ponto embaixo e ن tem 1 ponto em cima.' },
-          { type: 'audio_mc', prompt: 'Ouça com atenção e escolha:', ar: 'جَمِيلٌ', opts: ['Pão', 'Bonito', 'Sol', 'Lição'], ans: 1, explain: 'جَمِيلٌ (jamīl / gamīl) = bonito.' },
-          { type: 'tile', prompt: 'Monte a expressão “paz” separada por sílabas:', ar: 'سَلَامٌ', tiles: ['سَ', 'لَا', 'مٌ', 'خُ'], answer: ['سَ', 'لَا', 'مٌ'], explain: 'سَ + لَا + مٌ = سَلَامٌ (salām).' },
-          { type: 'mc', prompt: 'Qual letra abaixo é teimosa?', ar: '؟', opts: ['ح', 'ش', 'ر', 'ت'], ans: 2, explain: 'ر (Rāʾ) é uma das 6 teimosas (ا د ذ ر ز و).' }
+          {
+            type: 'teach', tag: 'Sem ponto', title: 'O sopro quente',
+            ar: 'ح', tr: 'ḥ (Ḥāʾ)', pt: 'Sopro forte da garganta, como embaçar um vidro',
+            mnemonic: 'O gancho ح não tem nenhum ponto — está livre e limpo, só o ar quente saindo da faringe.',
+            cta: 'Conhecer خ'
+          },
+          {
+            type: 'teach', tag: '1 ponto em cima', title: 'Mesmo gancho, outro som',
+            ar: 'خ', tr: 'kh (Khāʾ)', pt: 'Como o “r” forte carioca de “carro”',
+            mnemonic: 'É o mesmo gancho de ح, mas ganhou 1 ponto em cima. Pense no “rr” arranhado de “carro” ou no “j” do espanhol.',
+            cta: 'Comparar ح e خ'
+          },
+          {
+            type: 'mc', prompt: 'Qual gancho NÃO leva ponto (sopro quente)?', ar: '؟',
+            opts: ['ح', 'خ'], ans: 0,
+            hint: 'Sem ponto = ar limpo (ḥ). Ponto em cima = som arranhado (kh).',
+            explain: 'ح (Ḥāʾ) não leva ponto; خ (Khāʾ) tem 1 ponto em cima.'
+          },
+          {
+            type: 'audio_mc', prompt: 'Ouça a palavra com خ e escolha o significado:', ar: 'خُبْزٌ',
+            opts: ['Pão', 'Sol', 'Casa'], ans: 0,
+            hint: 'Começa com o som arranhado “kh” (khubz).',
+            explain: 'خُبْزٌ (khubz) = pão.'
+          },
+          {
+            type: 'teach', tag: '1 ponto na barriga', title: 'O terceiro irmão',
+            ar: 'ج', tr: 'j (Jīm)', pt: 'Som de “j” (no Egito vira “g” duro)',
+            mnemonic: 'Com o ponto guardado dentro da barriga, o gancho vira ج — como em جَمِيلٌ (jamīl = bonito).',
+            spoken: 'No Egito, جَمِيلٌ soa “gamīl” (com “g” de gato).',
+            cta: 'Revisão final'
+          },
+          {
+            type: 'audio_mc', prompt: 'Ouça e escolha a tradução de جَمِيلٌ:', ar: 'جَمِيلٌ',
+            opts: ['Pão', 'Bonito', 'Lição'], ans: 1,
+            hint: 'É um elogio muito usado no dia a dia.',
+            explain: 'جَمِيلٌ (jamīl / gamīl) = bonito.'
+          },
+          {
+            type: 'mc', prompt: 'Revisão gentil: qual par difere só pelo ponto (embaixo × em cima)?', ar: 'ب · ن',
+            opts: ['ب e ن', 'س e ش', 'ج e خ'], ans: 0,
+            hint: '1 ponto emBaixo (B) × 1 ponto na Nuvem (N).',
+            explain: 'مُمْتَاز! Você fechou a Unidade 1 lendo palavras reais do zero.'
+          }
         ]
       }
     ]
@@ -163,7 +421,7 @@ window.UNITS = [
         ]
       },
       {
-        id: 'u2-l7', emblem: '★', title: 'Revisão das 28 Letras',
+        id: 'u2-l7', emblem: '★', emblemIcon: 'star', title: 'Revisão das 28 Letras',
         intro: { ar: 'عَرَبِيٌّ مُمْتَازٌ', tr: 'ʿarabī mumtāz', pt: 'Você completou o alfabeto!', tip: 'Use a aba Letras sempre que quiser ouvir qualquer uma das 28 letras ou treinar o traçado.', spoken: 'A partir daqui, tudo fica muito mais rápido!' },
         steps: [
           { type: 'mc', prompt: 'Quantas letras existem no alfabeto árabe?', ar: '٢٨', opts: ['26', '28', '30', '32'], ans: 1, explain: 'São 28 letras — e exatamente 6 delas são teimosas.' },
@@ -249,7 +507,7 @@ window.UNITS = [
         ]
       },
       {
-        id: 'u3-l7', emblem: '★', title: 'Leitura sem Harakat',
+        id: 'u3-l7', emblem: '★', emblemIcon: 'star', title: 'Leitura sem Harakat',
         intro: { ar: 'كتاب · مدرسة · قهوة', tr: 'kitāb · madrasa · qahwa', pt: 'Árabe como ele aparece na vida real!', tip: 'Seu cérebro usa as vogais longas (ا و ي), prefixos (مـ، الـ) e o contexto para preencher as vogais curtas.', spoken: 'Experimente “Raízes & Leitura sem Harakat” na aba Praticar para automatizar.' },
         steps: [
           { type: 'mc', prompt: 'Sem vogais, que palavra é كتاب?', ar: 'كتاب', opts: ['maktab (escritório)', 'kitāb (livro)', 'kātib (escritor)', 'kutub (livros)'], ans: 1, explain: 'O Alif entre ت e ب revela o molde CiCāC → kitāb!' },

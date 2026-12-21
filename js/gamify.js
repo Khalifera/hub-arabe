@@ -164,10 +164,13 @@ function renderPath() {
       const isDone = !!doneMap[l.id];
       const isCur = l.id === curId;
       const ox = NODE_OFFSETS[i % NODE_OFFSETS.length];
+      const embHtml = isDone
+        ? `<span class="node-star">${iconSvg('check', 'ico node-ico')}</span>`
+        : (l.emblemIcon ? iconSvg(l.emblemIcon, 'ico node-ico') : `<span class="ar node-emb">${l.emblem}</span>`);
       return `<div class="path-node-wrap" style="--ox:${ox}px">
         ${isCur ? '<div class="node-float">Começar</div>' : ''}
         <button type="button" class="path-node${isDone ? ' done' : ''}${isCur ? ' current' : ''}" onclick="openUnitLesson(${u.id}, ${i})" aria-label="${escAttr(u.title + ': ' + l.title)}">
-          ${isDone ? '<span class="node-star">★</span>' : `<span class="ar node-emb">${l.emblem}</span>`}
+          ${embHtml}
         </button>
         <span class="node-lbl" dir="ltr">${l.title.replace(/([\u0600-\u06FF\u064B-\u065F]+)/g, '<bdi class="ar-inline">$1</bdi>')}</span>
       </div>`;
@@ -186,7 +189,7 @@ function renderPath() {
         </div>
       </header>
       <div class="path-track">${nodes}</div>
-      <div class="unit-cult"><span class="ar ar-inline" style="color:var(--gold)">✦</span> ${u.cultureNote}</div>
+      <div class="unit-cult"><span class="cult-spark">${iconSvg('spark', 'ico ico-xs')}</span> <span>${u.cultureNote}</span></div>
     </article>`;
   }).join('');
 
@@ -245,7 +248,9 @@ let PLAYER = null;
 
 function launchPlayer({ title, steps, reward = 20, lessonId = null, isSprint = false, isMistakeReview = false }) {
   unlockAudioCtx();
-  PLAYER = { title, steps, reward, lessonId, isSprint, isMistakeReview, idx: 0, hearts: 3, ok: 0, totalQ: steps.filter(s => s.type !== 'intro').length, answered: false, lastOk: false, tiles: [] };
+  const list = (steps || []).map(s => ({ ...s }));
+  const totalQ = list.filter(s => s.type !== 'intro' && s.type !== 'teach').length;
+  PLAYER = { title, steps: list, reward, lessonId, isSprint, isMistakeReview, idx: 0, ok: 0, totalQ, answered: false, lastOk: false, tiles: [], hintShown: false };
   const ov = $('playerOverlay');
   if (ov) { ov.classList.remove('is-hidden'); ov.style.display = 'flex'; }
   document.body.style.overflow = 'hidden';
@@ -264,25 +269,44 @@ function closePlayer() {
   if (typeof renderProgressPage === 'function' && ACTIVE_TAB === 'progress') renderProgressPage();
 }
 
+function playerShowHint() {
+  if (!PLAYER || PLAYER.answered) return;
+  PLAYER.hintShown = true;
+  renderPlayer();
+}
+
+function renderBreakdownRtl(items) {
+  if (!items || !items.length) return '';
+  return `<div class="bd-wrap">
+    <div class="bd-head">${iconSvg('info', 'ico ico-xs')}<span>Leia da direita para a esquerda</span><span class="bd-arrow" aria-hidden="true">←</span></div>
+    <div class="bd-row" dir="rtl">${items.map((it, idx) => `
+      <div class="bd-card">
+        <span class="bd-step">${idx + 1}º</span>
+        <span class="ar ar-lg">${it.ar}</span>
+        <span class="tr">${it.tr || ''}</span>
+        ${it.note ? `<span class="bd-note">${it.note}</span>` : ''}
+      </div>`).join('')}</div>
+  </div>`;
+}
+
 function renderPlayer() {
   const ov = $('playerOverlay');
   if (!ov || !PLAYER) return;
 
-  if (PLAYER.hearts <= 0 || PLAYER.idx >= PLAYER.steps.length) {
-    const won = PLAYER.hearts > 0;
-    const earned = won ? PLAYER.reward : 5;
+  if (PLAYER.idx >= PLAYER.steps.length) {
+    const earned = PLAYER.reward;
     const st = awardXp(earned);
-    if (won && PLAYER.lessonId) markLessonDone(PLAYER.lessonId);
-    if (won && PLAYER.isSprint) { st.sprintsDone++; saveGamify(st); }
-    playChime(won);
+    if (PLAYER.lessonId) markLessonDone(PLAYER.lessonId);
+    if (PLAYER.isSprint) { st.sprintsDone++; saveGamify(st); }
+    playChime(true);
     ov.innerHTML = `<div class="player-shell">
       <div class="player-card sprint-done">
-        <div class="ar ar-xl" style="color:var(--gold)">${won ? 'أَحْسَنْتَ!' : 'مُحَاوَلَة طَيِّبَة!'}</div>
-        <h2>${won ? 'Lição concluída!' : 'Faltou pouco — tente de novo!'}</h2>
-        <p class="muted-txt">Acertos: <b>${PLAYER.ok}/${PLAYER.totalQ}</b> · Recompensa: <b>+${earned} XP</b></p>
+        <div class="ar ar-xl" style="color:var(--gold)">أَحْسَنْتَ!</div>
+        <h2>Lição concluída!</h2>
+        <p class="muted-txt">Você praticou no seu ritmo e revisou o que precisava. Recompensa: <b>+${earned} XP</b></p>
         <div class="hero-stats" style="max-width:420px;width:100%">
-          <div class="hero-stat"><span class="hs-lbl">XP Total</span><span class="hs-val">✦ ${st.xp}</span></div>
-          <div class="hero-stat"><span class="hs-lbl">Ofensiva</span><span class="hs-val">🔥 ${st.streak}</span></div>
+          <div class="hero-stat"><span class="hs-lbl">XP Total</span><span class="hs-val row" style="gap:6px;justify-content:center">${iconSvg('spark', 'ico ico-sm')}<span>${st.xp}</span></span></div>
+          <div class="hero-stat"><span class="hs-lbl">Ofensiva</span><span class="hs-val row" style="gap:6px;justify-content:center">${iconSvg('flame', 'ico ico-sm')}<span>${st.streak}</span></span></div>
         </div>
         <button type="button" class="bp" style="min-width:200px" onclick="closePlayer()">Continuar</button>
       </div>
@@ -291,57 +315,75 @@ function renderPlayer() {
   }
 
   const step = PLAYER.steps[PLAYER.idx];
-  const pct = Math.round((PLAYER.idx / PLAYER.steps.length) * 100);
-  const hearts = [0, 1, 2].map(i => `<span class="${i < PLAYER.hearts ? 'ht-on' : 'ht-off'}" aria-hidden="true">♥</span>`).join('');
+  const pct = Math.round((PLAYER.idx / Math.max(1, PLAYER.steps.length)) * 100);
+  const stepNum = Math.min(PLAYER.idx + 1, PLAYER.steps.length);
+  const hasArAudio = step.ar && /[\u0621-\u064A]/.test(step.ar);
+  const retryPill = step._retried ? '<span class="pill pill-retry">Revisão desta lição</span>' : '';
+  const hintHtml = (!PLAYER.answered && step.hint)
+    ? (PLAYER.hintShown
+      ? `<div class="hint-box">${iconSvg('info', 'ico ico-sm')}<span><b>Dica:</b> ${step.hint}</span></div>`
+      : `<div class="row" style="justify-content:center"><button type="button" class="hint-toggle" onclick="playerShowHint()">${iconSvg('info', 'ico ico-xs')}<span>Preciso de uma dica</span></button></div>`)
+    : '';
   let body = '';
 
-  if (step.type === 'intro') {
+  if (step.type === 'intro' || step.type === 'teach') {
+    const label = step.tag || (step.type === 'teach' ? 'Aprenda agora' : 'Novo conceito');
+    const mnemonic = step.mnemonic || step.tip || '';
     body = `<div class="player-card">
-      <span class="pill">Novo conceito · ${PLAYER.title}</span>
-      <div class="word-stage" style="margin-top:8px">
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
+        <span class="pill pill-teach">${label}</span>
+        <span class="q-src">${step.title || PLAYER.title}</span>
+      </div>
+      <div class="word-stage" style="margin-top:4px">
         <div class="stage-hero">
           <div class="ar ar-xl">${step.ar}</div>
-          <div class="tr">${step.tr}</div>
-          <div class="stage-pt">${step.pt}</div>
-          ${step.ar && /[\u0621-\u064A]/.test(step.ar) ? `<div style="margin-top:6px">${audioPair(step.ar)}</div>` : ''}
+          ${step.tr ? `<div class="tr">${step.tr}</div>` : ''}
+          ${step.pt ? `<div class="stage-pt">${step.pt}</div>` : ''}
+          ${hasArAudio ? `<div style="margin-top:6px">${audioPair(step.ar)}</div>` : ''}
         </div>
       </div>
-      <div class="concept-box">${step.tip}</div>
+      ${step.breakdown ? renderBreakdownRtl(step.breakdown) : ''}
+      ${mnemonic ? `<div class="concept-box"><b>Como lembrar:</b> ${mnemonic}</div>` : ''}
       ${step.spoken ? `<div class="spoke-box"><span class="spoke-hd">Na conversação</span><span>${step.spoken}</span></div>` : ''}
-      <button type="button" class="bp" style="width:100%;padding:12px" onclick="playerNext()">Entendi — praticar</button>
+      <button type="button" class="bp" style="width:100%;padding:12px" onclick="playerNext()">${step.cta || 'Entendi — continuar'}</button>
     </div>`;
   } else if (step.type === 'mc' || step.type === 'audio_mc') {
     const isListen = step.type === 'audio_mc';
     body = `<div class="player-card">
-      <div class="row" style="justify-content:space-between"><span class="pill">${isListen ? '🎧 Escute e escolha' : 'Escolha a resposta'}</span><span class="q-src">${PLAYER.title}</span></div>
-      <h2 class="player-q">${step.prompt}</h2>
-      <div class="word-stage">
-        <div class="stage-hero">
-          ${!isListen && step.ar && step.ar !== '؟' ? `<div class="ar ar-xl">${step.ar}</div>` : ''}
-          ${step.ar && /[\u0621-\u064A]/.test(step.ar) ? audioPair(step.ar) : ''}
-        </div>
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
+        <div class="row" style="gap:6px"><span class="pill">${isListen ? `${iconSvg('headphones', 'ico ico-xs')}<span>Escute e escolha</span>` : 'Escolha a resposta'}</span>${retryPill}</div>
+        <span class="q-src">${PLAYER.title}</span>
       </div>
+      <h2 class="player-q">${step.prompt}</h2>
+      ${step.ar && step.ar !== '؟' ? `<div class="word-stage">
+        <div class="stage-hero">
+          ${!isListen ? `<div class="ar ar-xl">${step.ar}</div>` : ''}
+          ${hasArAudio ? audioPair(step.ar) : ''}
+        </div>
+      </div>` : ''}
       <div class="choice-grid" id="plOpts">${step.opts.map((o, i) => `
         <button type="button" class="choice-btn" ${PLAYER.answered ? 'disabled' : ''} onclick="playerCheckMC(${i})">
           <span class="${/[\u0600-\u06FF]/.test(o) ? 'ar ar-md' : ''}">${o}</span>
         </button>`).join('')}</div>
+      ${hintHtml}
     </div>`;
   } else if (step.type === 'tile') {
     const slot = PLAYER.tiles.length
       ? PLAYER.tiles.map((t, i) => `<button type="button" class="word-tile used" onclick="playerUnpickTile(${i})"><span class="ar ar-md">${t}</span></button>`).join('')
-      : '<span class="muted-txt" style="font-size:13px">Toque nas peças abaixo para montar (da direita para a esquerda)</span>';
+      : '<span class="muted-txt" style="font-size:13px">Toque nas peças abaixo para montar (← da direita para a esquerda)</span>';
     const bank = step.tiles.map((t, i) => {
       const used = PLAYER.tiles.includes(t);
       return `<button type="button" class="word-tile${used ? ' ghost' : ''}" ${used || PLAYER.answered ? 'disabled' : ''} onclick="playerPickTile(${i})"><span class="ar ar-md">${t}</span></button>`;
     }).join('');
     body = `<div class="player-card">
-      <span class="pill">Monte a frase</span>
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><div class="row" style="gap:6px"><span class="pill">Monte a palavra (RTL)</span>${retryPill}</div><span class="q-src">${PLAYER.title}</span></div>
       <h2 class="player-q">${step.prompt}</h2>
       <div class="word-stage">
-        <div style="text-align:center">${audioPair(step.ar)}</div>
+        ${hasArAudio ? `<div style="text-align:center">${audioPair(step.ar)}</div>` : ''}
         <div class="tile-slot" dir="rtl">${slot}</div>
         <div class="tile-bank" dir="rtl">${bank}</div>
       </div>
+      ${hintHtml}
       <div class="row" style="justify-content:center">
         <button type="button" class="bp" ${PLAYER.tiles.length && !PLAYER.answered ? '' : 'disabled'} onclick="playerCheckTiles()">Verificar</button>
         <button type="button" class="bs" ${PLAYER.answered ? 'disabled' : ''} onclick="PLAYER.tiles=[];renderPlayer()">Limpar</button>
@@ -349,14 +391,15 @@ function renderPlayer() {
     </div>`;
   } else if (step.type === 'input') {
     body = `<div class="player-card">
-      <span class="pill">Digite a resposta</span>
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><div class="row" style="gap:6px"><span class="pill">Digite a resposta</span>${retryPill}</div><span class="q-src">${PLAYER.title}</span></div>
       <h2 class="player-q">${step.prompt}</h2>
       <div class="word-stage">
         <div class="stage-hero">
           <div class="ar ar-xl">${step.ar}</div>
-          ${audioPair(step.ar)}
+          ${hasArAudio ? audioPair(step.ar) : ''}
         </div>
       </div>
+      ${hintHtml}
       <div class="row">
         <input id="plInput" type="text" placeholder="${step.placeholder || ''}" ${PLAYER.answered ? 'disabled' : ''} onkeydown="if(event.key==='Enter'){event.preventDefault();playerCheckInput();}"/>
         <button type="button" class="bp" ${PLAYER.answered ? 'disabled' : ''} onclick="playerCheckInput()">Verificar</button>
@@ -368,9 +411,11 @@ function renderPlayer() {
   if (PLAYER.answered) {
     fb = `<div class="player-fb ${PLAYER.lastOk ? 'ok' : 'er'}">
       <div class="player-fb-inner">
-        <div>
-          <div class="fb-title">${PLAYER.lastOk ? 'مُمْتَاز! (Excelente!)' : 'Quase! Anotamos na Revisão de Erros:'}</div>
+        <div class="col" style="gap:4px">
+          <div class="fb-title">${PLAYER.lastOk ? 'مُمْتَاز! Muito bem!' : 'Quase lá — vamos ver o motivo:'}</div>
           <div class="fb-desc">${step.explain || ''}</div>
+          ${!PLAYER.lastOk && !step._retried ? '<div class="fb-requeue">Colocamos este passo no fim da lição para você tentar de novo sem perder progresso.</div>' : ''}
+          ${!PLAYER.lastOk && hasArAudio ? `<div style="margin-top:4px">${audioBtn(step.ar, 'Ouvir de novo')}</div>` : ''}
         </div>
         <button type="button" class="bp" onclick="playerNext()">Continuar</button>
       </div>
@@ -379,16 +424,16 @@ function renderPlayer() {
 
   ov.innerHTML = `<div class="player-shell">
     <div class="player-top">
-      <button type="button" class="icon-btn" aria-label="Fechar lição" onclick="closePlayer()"><svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <button type="button" class="icon-btn" aria-label="Fechar lição" onclick="closePlayer()">${iconSvg('x')}</button>
       <div class="sprint-bar"><div class="sprint-fill" style="width:${pct}%"></div></div>
-      <div class="hearts" aria-label="${PLAYER.hearts} vidas">${hearts}</div>
+      <div class="step-counter" aria-label="Progresso da lição">${stepNum} / ${PLAYER.steps.length}</div>
     </div>
     <div class="player-body">${body}</div>
     ${fb}
   </div>`;
 
-  // Auto-tocar áudio ao entrar em intro ou audio_mc
-  if (!PLAYER.answered && (step.type === 'audio_mc' || step.type === 'intro') && step.ar && step.ar !== '؟') {
+  // Auto-tocar áudio ao entrar em teach/intro ou audio_mc
+  if (!PLAYER.answered && (step.type === 'audio_mc' || step.type === 'intro' || step.type === 'teach') && hasArAudio) {
     setTimeout(() => { if (PLAYER && !PLAYER.answered) speakAr(step.ar); }, 180);
   }
 }
@@ -402,9 +447,9 @@ function recordPlayerResult(step, ok) {
     if (PLAYER.isMistakeReview && typeof clearMistake === 'function') clearMistake(step);
     if (step._letter && typeof bumpLetterMastery === 'function') bumpLetterMastery(step._letter, 1);
   } else {
-    PLAYER.hearts--;
     playChime(false);
-    if (!PLAYER.isMistakeReview && typeof recordMistake === 'function') recordMistake(step);
+    if (!PLAYER.isMistakeReview && !step._retried && typeof recordMistake === 'function') recordMistake(step);
+    if (!step._retried) PLAYER.steps.push({ ...step, _retried: true });
   }
 }
 
@@ -452,5 +497,6 @@ function playerNext() {
   PLAYER.idx++;
   PLAYER.answered = false;
   PLAYER.tiles = [];
+  PLAYER.hintShown = false;
   renderPlayer();
 }

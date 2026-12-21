@@ -203,32 +203,32 @@ function renderPracticeHub() {
     </div>
     <div class="phub-grid">
       <button type="button" class="phub-card" onclick="startMistakesReview()">
-        <div class="phub-top"><span class="phub-ico" aria-hidden="true">🎯</span>${mistakes ? `<span class="badge-stub">${mistakes} pendentes</span>` : '<span class="pill">Em dia</span>'}</div>
+        <div class="phub-top"><span class="phub-ico">${iconSvg('target')}</span>${mistakes ? `<span class="badge-stub">${mistakes} pendentes</span>` : '<span class="pill">Em dia</span>'}</div>
         <h3>Revisão de Erros</h3>
         <p>Refaça exatamente as questões que você errou até zerar a fila.</p>
       </button>
       <button type="button" class="phub-card" onclick="startListeningDrill()">
-        <div class="phub-top"><span class="phub-ico" aria-hidden="true">🎧</span><span class="pill">Áudio real</span></div>
+        <div class="phub-top"><span class="phub-ico">${iconSvg('headphones')}</span><span class="pill">Áudio real</span></div>
         <h3>Treino Auditivo</h3>
         <p>Ouça palavras e frases em velocidade normal e devagar (0.7×).</p>
       </button>
       <button type="button" class="phub-card" onclick="startMatchMadness()">
-        <div class="phub-top"><span class="phub-ico" aria-hidden="true">⚡</span><span class="pill">60s · +20 XP</span></div>
+        <div class="phub-top"><span class="phub-ico">${iconSvg('bolt')}</span><span class="pill">60s · +20 XP</span></div>
         <h3>Pares Relâmpago</h3>
         <p>Combine palavras árabes com suas traduções antes do tempo acabar.</p>
       </button>
       <button type="button" class="phub-card" onclick="openStoriesList()">
-        <div class="phub-top"><span class="phub-ico" aria-hidden="true">📚</span><span class="pill">3 histórias</span></div>
+        <div class="phub-top"><span class="phub-ico">${iconSvg('book')}</span><span class="pill">3 histórias</span></div>
         <h3>Mini-Histórias</h3>
         <p>Diálogos interativos com áudio linha a linha e perguntas no meio.</p>
       </button>
       <button type="button" class="phub-card" onclick="openPracticeTool('draw')">
-        <div class="phub-top"><span class="phub-ico" aria-hidden="true">✍️</span><span class="pill">RTL</span></div>
+        <div class="phub-top"><span class="phub-ico">${iconSvg('pen')}</span><span class="pill">RTL</span></div>
         <h3>Caligrafia &amp; Construtor</h3>
         <p>Desenhe as 28 letras sobre o guia ou monte palavras com 4 formas.</p>
       </button>
       <button type="button" class="phub-card" onclick="openPracticeTool('roots')">
-        <div class="phub-top"><span class="phub-ico" aria-hidden="true">🌳</span><span class="pill">6 raízes</span></div>
+        <div class="phub-top"><span class="phub-ico">${iconSvg('root')}</span><span class="pill">6 raízes</span></div>
         <h3>Raízes &amp; Sem Harakat</h3>
         <p>Explore famílias de 3 letras e treine leitura sem vogais curtas.</p>
       </button>
@@ -240,7 +240,7 @@ function startMistakesReview() {
   const list = loadMistakes();
   if (!list.length) {
     const sub = $('practiceSubStage');
-    if (sub) sub.innerHTML = `<div class="empty-box"><span style="font-size:28px" aria-hidden="true">✨</span><b>Zero erros pendentes!</b><p class="muted-txt">Quando você errar uma questão nas lições ou treinos, ela aparece automaticamente aqui.</p><button type="button" class="ba" onclick="startListeningDrill()">Fazer Treino Auditivo</button></div>`;
+    if (sub) sub.innerHTML = `<div class="empty-box"><span class="phub-ico">${iconSvg('spark')}</span><b>Zero erros pendentes!</b><p class="muted-txt">Quando você errar uma questão nas lições ou treinos, ela aparece automaticamente aqui.</p><button type="button" class="ba" onclick="startListeningDrill()">Fazer Treino Auditivo</button></div>`;
     return;
   }
   launchPlayer({ title: 'Revisão de Erros', reward: 15, steps: shuffle(list).slice(0, 6), isMistakeReview: true });
@@ -303,7 +303,7 @@ function renderMatchBoard() {
   const st = MATCH_STATE;
   sub.innerHTML = `<div class="sprint-box">
     <div class="card-hd">
-      <div><h3>⚡ Pares Relâmpago</h3><span class="muted-txt" style="font-size:12.5px">Clique em uma palavra árabe e no seu significado.</span></div>
+      <div><h3 class="row" style="gap:6px">${iconSvg('bolt', 'ico ico-sm')}<span>Pares Relâmpago</span></h3><span class="muted-txt" style="font-size:12.5px">Clique em uma palavra árabe e no seu significado.</span></div>
       <div class="row">
         <span class="hud-pill xp" id="mmTime">${st.secs}s</span>
         <span class="pill">${st.matched.size}/${st.pairs.length}</span>
@@ -411,7 +411,7 @@ function renderStoryStep() {
           <div class="col" style="gap:6px;margin-top:8px">${item.q.opts.map((o, i) => `<button type="button" class="choice-btn" style="min-height:46px;padding:10px" onclick="answerStoryQ(${i})">${o}</button>`).join('')}</div>
         </div>`;
       }
-      return `<div class="spoke-box"><span class="spoke-hd">Compreensão</span><span>✓ ${item.q.explain}</span></div>`;
+      return `<div class="spoke-box"><span class="spoke-hd">Compreensão</span><span class="row" style="gap:6px">${iconSvg('check', 'ico ico-sm')}<span>${item.q.explain}</span></span></div>`;
     }
     const isYou = item.who === 'Você';
     return `<div class="story-line${isYou ? ' me' : ''}">

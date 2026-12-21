@@ -222,12 +222,12 @@ function answerQuiz(idx, btn) {
     LAB_STATE.quizOk++;
     LAB_STATE.quizStreak++;
     btn.classList.add('ok');
-    if (msg) { msg.className = 'sim-msg ok'; msg.textContent = `✓ Correto! ${cur.target.name} (${cur.target.sound}) — ex.: ${cur.target.ex.ar} (${cur.target.ex.pt}).`; }
+    if (msg) { msg.className = 'sim-msg ok'; msg.innerHTML = `<span class="row" style="gap:6px">${iconSvg('check', 'ico ico-sm')}<span>Correto! ${cur.target.name} (${cur.target.sound}) — ex.: ${cur.target.ex.ar} (${cur.target.ex.pt}).</span></span>`; }
   } else {
     LAB_STATE.quizStreak = 0;
     btn.classList.add('er');
     cur.opts.forEach((o, i) => { if (o.id === cur.target.id && btns[i]) btns[i].classList.add('ok'); });
-    if (msg) { msg.className = 'sim-msg er'; msg.textContent = `✗ Era ${cur.target.name} (${cur.target.ar} — ${cur.target.sound}).`; }
+    if (msg) { msg.className = 'sim-msg er'; msg.innerHTML = `<span class="row" style="gap:6px">${iconSvg('x', 'ico ico-sm')}<span>Era ${cur.target.name} (${cur.target.ar} — ${cur.target.sound}).</span></span>`; }
   }
   updLabScore();
   updateQuizCrit();
@@ -299,7 +299,7 @@ function updateReadingCard() {
       </div>
       ${LAB_STATE.readShowSpoken ? `<div class="spoke-box"><span class="spoke-hd">Na conversação (dia a dia)</span><span>${item.spoken}</span></div>` : ''}
       <div class="row" style="justify-content:center">
-        <button type="button" class="${isM ? 'bs' : 'bp'}" onclick="toggleReadMastered('${escAttr(item.plain)}')">${isM ? '✓ Dominada (desmarcar)' : 'Marcar como Dominada'}</button>
+        <button type="button" class="${isM ? 'bs' : 'bp'}" onclick="toggleReadMastered('${escAttr(item.plain)}')">${isM ? `<span class="row" style="gap:5px">${iconSvg('check', 'ico ico-xs')}<span>Dominada (desmarcar)</span></span>` : 'Marcar como Dominada'}</button>
         <button type="button" class="ba" onclick="stepReading(1)">Próxima →</button>
       </div>
     </div>`;

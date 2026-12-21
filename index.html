@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="theme-color" id="metaTheme" content="#0d1518"/>
-<title>Hub de Árabe — v3.0</title>
+<title>Hub de Árabe — v4.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -20,8 +20,8 @@
     <span class="brand-name">Hub de Árabe</span>
   </div>
   <div class="row" style="gap:6px">
-    <span class="hud-pill streak" aria-label="Ofensiva diária"><span aria-hidden="true">🔥</span><b class="js-streak">0</b></span>
-    <span class="hud-pill xp" aria-label="XP total"><span aria-hidden="true">✦</span><b class="js-xp">0</b></span>
+    <span class="hud-pill streak" aria-label="Ofensiva diária"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><b class="js-streak">0</b></span>
+    <span class="hud-pill xp" aria-label="XP total"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="1"/><rect x="5.5" y="5.5" width="13" height="13" rx="1" transform="rotate(45 12 12)"/></svg><b class="js-xp">0</b></span>
     <button class="icon-btn" type="button" onclick="togTheme()" aria-label="Alternar tema"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
   </div>
 </header>
@@ -143,15 +143,15 @@
       <div id="progressContent" class="col" style="gap:18px"></div>
     </section>
 
-    <footer>Hub de Árabe v3.0 · Base MSA (Fusha) + notas de fala + áudio neural árabe (ar-SA-HamedNeural).</footer>
+    <footer>Hub de Árabe v4.0 · Base MSA (Fusha) + notas de fala + áudio neural árabe (ar-SA-HamedNeural).</footer>
   </main>
 
   <!-- Painel Lateral Direito (Desktop) -->
   <aside class="duo-aside" aria-label="Resumo diário">
     <div class="aside-card">
       <div class="aside-hud">
-        <span class="hud-pill streak"><span aria-hidden="true">🔥</span><b class="js-streak">0</b> dias</span>
-        <span class="hud-pill xp"><span aria-hidden="true">✦</span><b class="js-xp">0</b> XP</span>
+        <span class="hud-pill streak"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><b class="js-streak">0</b> dias</span>
+        <span class="hud-pill xp"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="1"/><rect x="5.5" y="5.5" width="13" height="13" rx="1" transform="rotate(45 12 12)"/></svg><b class="js-xp">0</b> XP</span>
       </div>
       <div class="col" style="gap:6px">
         <div class="card-hd"><span class="hs-lbl">Meta diária</span><span id="dailyGoalTxt" class="meta-count">0 / 50 XP</span></div>

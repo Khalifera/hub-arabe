@@ -51,7 +51,10 @@ AR_PROVERBS.forEach(p => add(p.ar));
 AR_ROOTS.forEach(r => r.words.forEach(w => add(w.ar)));
 UNITS.forEach(u => u.lessons.forEach(l => {
   if (l.intro) add(l.intro.ar);
-  (l.steps || []).forEach(s => { if (s.ar && s.ar !== '؟') add(s.ar); });
+  (l.steps || []).forEach(s => {
+    if (s.ar && s.ar !== '؟') add(s.ar);
+    (s.breakdown || []).forEach(b => { if (b.ar) add(b.ar); });
+  });
 }));
 AR_STORIES.forEach(st => st.lines.forEach(ln => { if (ln.ar) add(ln.ar); }));
 console.log(JSON.stringify([...out]));
