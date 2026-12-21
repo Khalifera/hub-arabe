@@ -140,6 +140,7 @@ function updHud(pulse = false) {
       ? '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span>Som</span>'
       : '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><span>Mudo</span>';
   }
+  if (typeof renderDailyQuestsAside === 'function') renderDailyQuestsAside();
 }
 
 // ==================== TRILHA PRINCIPAL (3 SEÇÕES / 18 UNIDADES / 216 LIÇÕES) ====================
@@ -267,34 +268,114 @@ function openUnitLesson(unitId, lIdx) {
 }
 
 function startQuickSprint() {
+  const srsSteps = [];
+  if (typeof getDueSrsItems === 'function') {
+    for (const item of getDueSrsItems(4)) {
+      if (item.meta && item.meta.type && item.meta.prompt) srsSteps.push({ ...item.meta });
+    }
+  }
   const allSteps = [];
   UNITS.forEach(u => u.lessons.forEach(l => {
-    (l.steps || []).forEach(s => allSteps.push(s));
+    (l.steps || []).forEach(s => { if (s.type !== 'teach' && s.type !== 'intro') allSteps.push(s); });
   }));
-  launchPlayer({ title: 'Sessão Rápida', reward: 25, steps: shuffle(allSteps).slice(0, 6), isSprint: true });
+  const pool = [...srsSteps, ...shuffle(allSteps)].slice(0, 8);
+  launchPlayer({ title: srsSteps.length ? 'Sessão Rápida (Revisão SRS)' : 'Sessão Rápida', shortTitle: 'Sessão Rápida', reward: 25, steps: pool, isSprint: true, isDrill: true });
 }
 
-// ==================== PLAYER INTERATIVO (TELA FOCADA ESTILO DUOLINGO) ====================
+// ==================== PLAYER INTERATIVO v6.0 ====================
 let PLAYER = null;
+let SILENT_UNTIL = 0;
 
-function launchPlayer({ title, shortTitle = '', steps, reward = 20, lessonId = null, isSprint = false, isMistakeReview = false }) {
+function isSilentMode() {
+  return Date.now() < SILENT_UNTIL;
+}
+
+function pauseAudio15Min() {
+  SILENT_UNTIL = Date.now() + 15 * 60 * 1000;
+  stopCurAudio();
+  if (PLAYER) {
+    const step = PLAYER.steps[PLAYER.idx];
+    // Se as opções forem puramente árabes (sem PT), pula sem penalidade; senão converte em leitura visual
+    if (step && step.type === 'audio_mc') {
+      const optsAllAr = (step.opts || []).every(o => /[\u0621-\u064A]/.test(o) && !/[a-zA-ZÀ-ú]/.test(o));
+      if (optsAllAr) { playerNext(); return; }
+    }
+    renderPlayer();
+  }
+}
+
+function resumeAudioNow() {
+  SILENT_UNTIL = 0;
+  if (PLAYER) renderPlayer();
+}
+
+function togglePlayerReview() {
+  if (!PLAYER) return;
+  PLAYER.showReview = !PLAYER.showReview;
+  renderPlayer();
+}
+
+function launchPlayer({ title, shortTitle = '', steps, reward = 20, lessonId = null, isSprint = false, isMistakeReview = false, isDrill = false }) {
   unlockAudioCtx();
   const list = (steps || []).map(s => {
     const copy = { ...s };
-    if ((copy.type === 'mc' || copy.type === 'audio_mc') && Array.isArray(copy.opts) && copy.opts.length > 1) {
+    if ((copy.type === 'mc' || copy.type === 'audio_mc' || copy.type === 'spot_letter' || copy.type === 'blank') && Array.isArray(copy.opts) && copy.opts.length > 1) {
       const correctTxt = copy.opts[copy.ans];
       const shuf = shuffle(copy.opts);
       copy.opts = shuf;
       copy.ans = shuf.indexOf(correctTxt);
     }
+    if (copy.type === 'pairs' && Array.isArray(copy.pairs)) {
+      copy._arOrder = shuffle(copy.pairs.map((p, idx) => ({ ...p, idx })));
+      copy._ptOrder = shuffle(copy.pairs.map((p, idx) => ({ ...p, idx })));
+    }
     return copy;
   });
   const totalQ = list.filter(s => s.type !== 'intro' && s.type !== 'teach').length;
-  PLAYER = { title, shortTitle: shortTitle || title, steps: list, reward, lessonId, isSprint, isMistakeReview, idx: 0, ok: 0, totalQ, answered: false, lastOk: false, tiles: [], hintShown: false };
+  PLAYER = {
+    title, shortTitle: shortTitle || title, steps: list, reward, lessonId, isSprint, isMistakeReview, isDrill,
+    idx: 0, ok: 0, totalQ, firstTryOk: 0, firstTryTotal: 0, combo: 0, maxCombo: 0,
+    answered: false, lastOk: false, tiles: [], hintShown: false,
+    pairSelAr: null, pairSelPt: null, pairMatched: [], pairMiss: false,
+    history: [], showReview: false, _finished: false
+  };
   const ov = $('playerOverlay');
   if (ov) { ov.classList.remove('is-hidden'); ov.style.display = 'flex'; }
   document.body.style.overflow = 'hidden';
   renderPlayer();
+}
+
+function handlePlayerKeydown(e) {
+  if (!PLAYER || e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = (e.target && e.target.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  const step = PLAYER.steps[PLAYER.idx];
+  if (!step) {
+    if (e.key === 'Enter') { e.preventDefault(); closePlayer(); }
+    return;
+  }
+  const k = e.key.toLowerCase();
+  if (k === 'enter') {
+    if (PLAYER.answered || step.type === 'intro' || step.type === 'teach') {
+      e.preventDefault();
+      playerNext();
+    }
+    return;
+  }
+  if ((k === 'r' || k === 's') && step.ar && /[\u0621-\u064A]/.test(step.ar)) {
+    e.preventDefault();
+    speakAr(step.ar, null, k === 's');
+    return;
+  }
+  if (!PLAYER.answered && ['1', '2', '3', '4'].includes(k)) {
+    if (step.type === 'mc' || step.type === 'audio_mc' || step.type === 'spot_letter' || step.type === 'blank') {
+      const idx = Number(k) - 1;
+      if (step.opts && idx < step.opts.length) {
+        e.preventDefault();
+        playerCheckMC(idx);
+      }
+    }
+  }
 }
 
 function closePlayer() {
@@ -307,6 +388,7 @@ function closePlayer() {
   if (typeof renderLettersHub === 'function' && ACTIVE_TAB === 'letters') renderLettersHub();
   if (typeof renderPracticeHub === 'function' && ACTIVE_TAB === 'practice') renderPracticeHub();
   if (typeof renderProgressPage === 'function' && ACTIVE_TAB === 'progress') renderProgressPage();
+  if (typeof renderDailyQuestsAside === 'function') renderDailyQuestsAside();
 }
 
 function playerShowHint() {
@@ -334,20 +416,43 @@ function renderPlayer() {
   if (!ov || !PLAYER) return;
 
   if (PLAYER.idx >= PLAYER.steps.length) {
-    const earned = PLAYER.reward;
-    const st = awardXp(earned);
-    if (PLAYER.lessonId) markLessonDone(PLAYER.lessonId);
-    if (PLAYER.isSprint) { st.sprintsDone++; saveGamify(st); }
-    playChime(true);
+    if (!PLAYER._finished) {
+      PLAYER._finished = true;
+      const earned = PLAYER.reward;
+      const st = awardXp(earned);
+      if (PLAYER.lessonId) markLessonDone(PLAYER.lessonId);
+      if (PLAYER.isSprint) { st.sprintsDone++; saveGamify(st); }
+      if (typeof bumpQuestProgress === 'function') {
+        bumpQuestProgress({
+          lessons: PLAYER.lessonId ? 1 : 0,
+          combo: PLAYER.maxCombo,
+          drills: PLAYER.isDrill ? 1 : 0
+        });
+      }
+      playChime(true);
+    }
+    const stNow = loadGamify();
+    const acc = PLAYER.firstTryTotal ? Math.round((PLAYER.firstTryOk / PLAYER.firstTryTotal) * 100) : 100;
+    const reviewHtml = PLAYER.showReview && PLAYER.history.length
+      ? `<div class="review-list">${PLAYER.history.map(h => `
+          <div class="review-item ${h.ok ? 'ok' : 'er'}">
+            <div class="card-hd"><b>${h.prompt}</b><span class="meta-count">${h.ok ? 'Acerto' : 'Revisado'}</span></div>
+            ${h.ar && h.ar !== '؟' ? `<span class="ar ar-md">${h.ar}</span>` : ''}
+            ${h.explain ? `<span class="muted-txt" style="font-size:12px">${h.explain}</span>` : ''}
+          </div>`).join('')}</div>`
+      : '';
     ov.innerHTML = `<div class="player-shell">
       <div class="player-card sprint-done">
         <div class="ar ar-xl" style="color:var(--gold)">أَحْسَنْتَ!</div>
         <h2>Lição concluída!</h2>
-        <p class="muted-txt">Você praticou no seu ritmo e revisou o que precisava. Recompensa: <b>+${earned} XP</b></p>
-        <div class="hero-stats" style="max-width:420px;width:100%">
-          <div class="hero-stat"><span class="hs-lbl">XP Total</span><span class="hs-val row" style="gap:6px;justify-content:center">${iconSvg('spark', 'ico ico-sm')}<span>${st.xp}</span></span></div>
-          <div class="hero-stat"><span class="hs-lbl">Ofensiva</span><span class="hs-val row" style="gap:6px;justify-content:center">${iconSvg('flame', 'ico ico-sm')}<span>${st.streak}</span></span></div>
+        <p class="muted-txt">Recompensa: <b>+${PLAYER.reward} XP</b> · Atalho: <b>Enter</b> para continuar.</p>
+        <div class="hero-stats" style="max-width:480px;width:100%">
+          <div class="hero-stat"><span class="hs-lbl">Precisão</span><span class="hs-val">${acc}%</span></div>
+          <div class="hero-stat"><span class="hs-lbl">Melhor Combo</span><span class="hs-val">${PLAYER.maxCombo}</span></div>
+          <div class="hero-stat"><span class="hs-lbl">XP Total</span><span class="hs-val row" style="gap:5px;justify-content:center">${iconSvg('spark', 'ico ico-sm')}<span>${stNow.xp}</span></span></div>
         </div>
+        ${PLAYER.history.length ? `<button type="button" class="bs" onclick="togglePlayerReview()">${PLAYER.showReview ? 'Ocultar revisão' : 'Rever respostas'}</button>` : ''}
+        ${reviewHtml}
         <button type="button" class="bp" style="min-width:200px" onclick="closePlayer()">Continuar</button>
       </div>
     </div>`;
@@ -358,6 +463,13 @@ function renderPlayer() {
   const pct = Math.round((PLAYER.idx / Math.max(1, PLAYER.steps.length)) * 100);
   const stepNum = Math.min(PLAYER.idx + 1, PLAYER.steps.length);
   const hasArAudio = step.ar && /[\u0621-\u064A]/.test(step.ar);
+  const silent = isSilentMode();
+  const comboHtml = PLAYER.combo >= 2
+    ? `<span class="combo-pill${PLAYER.combo >= 5 ? ' gold' : ''}">${PLAYER.combo} seguidas</span>`
+    : '';
+  const silentBanner = silent
+    ? `<div class="silent-banner"><span>Modo sem áudio ativo (15 min)</span><button type="button" class="silent-btn" onclick="resumeAudioNow()">Reativar</button></div>`
+    : '';
   const retryPill = step._retried ? '<span class="pill pill-retry">Revisão desta lição</span>' : '';
   const hintHtml = (!PLAYER.answered && step.hint)
     ? (PLAYER.hintShown
@@ -379,7 +491,7 @@ function renderPlayer() {
           <div class="ar ar-xl">${step.ar}</div>
           ${step.tr ? `<div class="tr">${step.tr}</div>` : ''}
           ${step.pt ? `<div class="stage-pt">${step.pt}</div>` : ''}
-          ${hasArAudio ? `<div style="margin-top:6px">${audioPair(step.ar)}</div>` : ''}
+          ${hasArAudio && !silent ? `<div style="margin-top:6px">${audioPair(step.ar)}</div>` : ''}
         </div>
       </div>
       ${step.breakdown ? renderBreakdownRtl(step.breakdown) : ''}
@@ -389,39 +501,111 @@ function renderPlayer() {
     </div>`;
   } else if (step.type === 'mc' || step.type === 'audio_mc') {
     const isListen = step.type === 'audio_mc';
+    const showVisualFallback = isListen && silent;
     body = `<div class="player-card">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
-        <div class="row" style="gap:6px"><span class="pill">${isListen ? `${iconSvg('headphones', 'ico ico-xs')}<span>Escute e escolha</span>` : 'Escolha a resposta'}</span>${retryPill}</div>
+        <div class="row" style="gap:6px"><span class="pill">${isListen && !silent ? `${iconSvg('headphones', 'ico ico-xs')}<span>Escute e escolha</span>` : 'Escolha a resposta'}</span>${retryPill}</div>
         <span class="q-src">${PLAYER.shortTitle || PLAYER.title}</span>
       </div>
-      <h2 class="player-q">${step.prompt}</h2>
+      ${silentBanner}
+      <h2 class="player-q">${showVisualFallback ? 'Modo sem áudio — identifique a escrita abaixo:' : step.prompt}</h2>
       ${step.ar && step.ar !== '؟' ? `<div class="word-stage">
         <div class="stage-hero">
-          ${!isListen ? `<div class="ar ar-xl">${step.ar}</div>` : ''}
-          ${hasArAudio ? audioPair(step.ar) : ''}
+          ${(!isListen || showVisualFallback) ? `<div class="ar ar-xl">${step.ar}</div>` : ''}
+          ${hasArAudio && !silent ? audioPair(step.ar) : ''}
         </div>
       </div>` : ''}
       <div class="choice-grid" id="plOpts">${step.opts.map((o, i) => `
-        <button type="button" class="choice-btn" ${PLAYER.answered ? 'disabled' : ''} onclick="playerCheckMC(${i})">
-          <span class="${/[\u0600-\u06FF]/.test(o) ? 'ar ar-md' : ''}">${o}</span>
+        <button type="button" class="choice-btn keyed" ${PLAYER.answered ? 'disabled' : ''} onclick="playerCheckMC(${i})">
+          <span class="keycap" aria-hidden="true">${i + 1}</span>
+          <span class="opt-txt ${/[\u0600-\u06FF]/.test(o) ? 'ar ar-md' : ''}">${o}</span>
+        </button>`).join('')}</div>
+      <div class="row" style="justify-content:center;gap:12px;flex-wrap:wrap">
+        ${hintHtml}
+        ${isListen && !silent && !PLAYER.answered ? `<button type="button" class="silent-btn" onclick="pauseAudio15Min()">Não posso ouvir agora</button>` : ''}
+      </div>
+    </div>`;
+  } else if (step.type === 'spot_letter') {
+    body = `<div class="player-card">
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
+        <div class="row" style="gap:6px"><span class="pill pill-teach">Caça à letra</span>${retryPill}</div>
+        <span class="q-src">${PLAYER.shortTitle || PLAYER.title}</span>
+      </div>
+      <h2 class="player-q">${step.prompt}</h2>
+      <div class="word-stage">
+        <div class="stage-hero">
+          <div class="ar spot-word" dir="rtl">${step.spotBefore || ''}<mark class="spot-hl">${step.spotMark || ''}</mark>${step.spotAfter || ''}</div>
+          ${hasArAudio && !silent ? audioPair(step.ar) : ''}
+        </div>
+      </div>
+      <div class="choice-grid" id="plOpts">${step.opts.map((o, i) => `
+        <button type="button" class="choice-btn keyed" ${PLAYER.answered ? 'disabled' : ''} onclick="playerCheckMC(${i})">
+          <span class="keycap" aria-hidden="true">${i + 1}</span>
+          <span class="opt-txt ar ar-md">${o}</span>
         </button>`).join('')}</div>
       ${hintHtml}
     </div>`;
-  } else if (step.type === 'tile') {
-    const slot = PLAYER.tiles.length
-      ? PLAYER.tiles.map((t, i) => `<button type="button" class="word-tile used" onclick="playerUnpickTile(${i})"><span class="ar ar-md">${t}</span></button>`).join('')
-      : '<span class="muted-txt" style="font-size:13px">Toque nas peças abaixo para montar (← da direita para a esquerda)</span>';
-    const bank = step.tiles.map((t, i) => {
-      const used = PLAYER.tiles.includes(t);
-      return `<button type="button" class="word-tile${used ? ' ghost' : ''}" ${used || PLAYER.answered ? 'disabled' : ''} onclick="playerPickTile(${i})"><span class="ar ar-md">${t}</span></button>`;
-    }).join('');
+  } else if (step.type === 'blank') {
     body = `<div class="player-card">
-      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><div class="row" style="gap:6px"><span class="pill">Monte a palavra (RTL)</span>${retryPill}</div><span class="q-src">${PLAYER.shortTitle || PLAYER.title}</span></div>
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
+        <div class="row" style="gap:6px"><span class="pill pill-teach">Complete a lacuna</span>${retryPill}</div>
+        <span class="q-src">${PLAYER.shortTitle || PLAYER.title}</span>
+      </div>
       <h2 class="player-q">${step.prompt}</h2>
       <div class="word-stage">
-        ${hasArAudio ? `<div style="text-align:center">${audioPair(step.ar)}</div>` : ''}
-        <div class="tile-slot" dir="rtl">${slot}</div>
-        <div class="tile-bank" dir="rtl">${bank}</div>
+        <div class="blank-sentence ar" dir="rtl">
+          ${step.pre ? `<span>${step.pre}</span>` : ''}
+          <span class="blank-slot" aria-label="lacuna">؟</span>
+          ${step.post ? `<span>${step.post}</span>` : ''}
+        </div>
+      </div>
+      <div class="choice-grid" id="plOpts">${step.opts.map((o, i) => `
+        <button type="button" class="choice-btn keyed" ${PLAYER.answered ? 'disabled' : ''} onclick="playerCheckMC(${i})">
+          <span class="keycap" aria-hidden="true">${i + 1}</span>
+          <span class="opt-txt ${/[\u0600-\u06FF]/.test(o) ? 'ar ar-md' : ''}">${o}</span>
+        </button>`).join('')}</div>
+      ${hintHtml}
+    </div>`;
+  } else if (step.type === 'pairs') {
+    const arList = step._arOrder || step.pairs.map((p, idx) => ({ ...p, idx }));
+    const ptList = step._ptOrder || step.pairs.map((p, idx) => ({ ...p, idx }));
+    const matchedSet = new Set(PLAYER.pairMatched);
+    body = `<div class="player-card">
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
+        <div class="row" style="gap:6px"><span class="pill pill-teach">Combine os pares</span>${retryPill}</div>
+        <span class="q-src">${PLAYER.pairMatched.length}/${step.pairs.length} pares</span>
+      </div>
+      <h2 class="player-q">${step.prompt}</h2>
+      <div class="pair-grid">
+        <div class="col" style="gap:8px">${ptList.map(p => {
+          const isM = matchedSet.has(p.idx);
+          const isS = PLAYER.pairSelPt === p.idx;
+          return `<button type="button" class="choice-btn pair-btn${isM ? ' ok' : ''}${isS ? ' sel' : ''}${isS && PLAYER.pairMiss ? ' miss' : ''}" ${isM || PLAYER.answered ? 'disabled' : ''} onclick="playerPickPair('pt',${p.idx})"><b>${p.label}</b></button>`;
+        }).join('')}</div>
+        <div class="col" style="gap:8px">${arList.map(p => {
+          const isM = matchedSet.has(p.idx);
+          const isS = PLAYER.pairSelAr === p.idx;
+          return `<button type="button" class="choice-btn pair-btn${isM ? ' ok' : ''}${isS ? ' sel' : ''}${isS && PLAYER.pairMiss ? ' miss' : ''}" ${isM || PLAYER.answered ? 'disabled' : ''} onclick="playerPickPair('ar',${p.idx})"><span class="ar ar-md">${p.ar}</span></button>`;
+        }).join('')}</div>
+      </div>
+    </div>`;
+  } else if (step.type === 'tile' || step.type === 'word_bank') {
+    const isWB = step.type === 'word_bank';
+    const dir = step.dir || (isWB ? 'ltr' : 'rtl');
+    const slot = PLAYER.tiles.length
+      ? PLAYER.tiles.map((t, i) => `<button type="button" class="word-tile used" onclick="playerUnpickTile(${i})"><span class="${/[\u0600-\u06FF]/.test(t) ? 'ar ar-md' : ''}">${t}</span></button>`).join('')
+      : `<span class="muted-txt" style="font-size:13px">${dir === 'rtl' ? 'Toque nas peças abaixo (← da direita para a esquerda)' : 'Toque nas palavras abaixo para montar a tradução'}</span>`;
+    const bank = step.tiles.map((t, i) => {
+      const used = PLAYER.tiles.includes(t);
+      return `<button type="button" class="word-tile${used ? ' ghost' : ''}" ${used || PLAYER.answered ? 'disabled' : ''} onclick="playerPickTile(${i})"><span class="${/[\u0600-\u06FF]/.test(t) ? 'ar ar-md' : ''}">${t}</span></button>`;
+    }).join('');
+    body = `<div class="player-card">
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><div class="row" style="gap:6px"><span class="pill">${isWB ? 'Banco de palavras' : 'Monte a palavra (RTL)'}</span>${retryPill}</div><span class="q-src">${PLAYER.shortTitle || PLAYER.title}</span></div>
+      <h2 class="player-q">${step.prompt}</h2>
+      <div class="word-stage">
+        ${isWB && step.ar ? `<div class="stage-hero"><div class="ar ar-xl">${step.ar}</div>${hasArAudio && !silent ? audioPair(step.ar) : ''}</div>` : (hasArAudio && !silent ? `<div style="text-align:center">${audioPair(step.ar)}</div>` : '')}
+        <div class="tile-slot" dir="${dir}">${slot}</div>
+        <div class="tile-bank" dir="${dir}">${bank}</div>
       </div>
       ${hintHtml}
       <div class="row" style="justify-content:center">
@@ -436,7 +620,7 @@ function renderPlayer() {
       <div class="word-stage">
         <div class="stage-hero">
           <div class="ar ar-xl">${step.ar}</div>
-          ${hasArAudio ? audioPair(step.ar) : ''}
+          ${hasArAudio && !silent ? audioPair(step.ar) : ''}
         </div>
       </div>
       ${hintHtml}
@@ -452,10 +636,10 @@ function renderPlayer() {
     fb = `<div class="player-fb ${PLAYER.lastOk ? 'ok' : 'er'}">
       <div class="player-fb-inner">
         <div class="col" style="gap:4px">
-          <div class="fb-title">${PLAYER.lastOk ? 'مُمْتَاز! Muito bem!' : 'Quase lá — vamos ver o motivo:'}</div>
+          <div class="fb-title">${PLAYER.lastOk ? (PLAYER.combo >= 5 ? `مُمْتَاز! ${PLAYER.combo} seguidas!` : 'مُمْتَاز! Muito bem!') : 'Quase lá — vamos ver o motivo:'}</div>
           <div class="fb-desc">${step.explain || ''}</div>
           ${!PLAYER.lastOk && !step._retried ? '<div class="fb-requeue">Colocamos este passo no fim da lição para você tentar de novo sem perder progresso.</div>' : ''}
-          ${!PLAYER.lastOk && hasArAudio ? `<div style="margin-top:4px">${audioBtn(step.ar, 'Ouvir de novo')}</div>` : ''}
+          ${!PLAYER.lastOk && hasArAudio && !silent ? `<div style="margin-top:4px">${audioBtn(step.ar, 'Ouvir de novo')}</div>` : ''}
         </div>
         <button type="button" class="bp" onclick="playerNext()">Continuar</button>
       </div>
@@ -466,31 +650,76 @@ function renderPlayer() {
     <div class="player-top">
       <button type="button" class="icon-btn" aria-label="Fechar lição" onclick="closePlayer()">${iconSvg('x')}</button>
       <div class="sprint-bar"><div class="sprint-fill" style="width:${pct}%"></div></div>
+      ${comboHtml}
       <div class="step-counter" aria-label="Progresso da lição">${stepNum} / ${PLAYER.steps.length}</div>
     </div>
     <div class="player-body">${body}</div>
     ${fb}
   </div>`;
 
-  // Auto-tocar áudio ao entrar em teach/intro ou audio_mc
-  if (!PLAYER.answered && (step.type === 'audio_mc' || step.type === 'intro' || step.type === 'teach') && hasArAudio) {
-    setTimeout(() => { if (PLAYER && !PLAYER.answered) speakAr(step.ar); }, 180);
+  // Auto-tocar áudio ao entrar em teach/intro ou audio_mc (se não estiver em modo silencioso)
+  if (!PLAYER.answered && !silent && (step.type === 'audio_mc' || step.type === 'intro' || step.type === 'teach') && hasArAudio) {
+    setTimeout(() => { if (PLAYER && !PLAYER.answered && !isSilentMode()) speakAr(step.ar); }, 180);
   }
 }
 
 function recordPlayerResult(step, ok) {
   PLAYER.answered = true;
   PLAYER.lastOk = ok;
+  if (!step._retried) {
+    PLAYER.firstTryTotal++;
+    if (ok) PLAYER.firstTryOk++;
+    PLAYER.history.push({ prompt: step.prompt, ar: step.ar || '', ok, explain: step.explain || '' });
+  }
+  if (typeof recordSrs === 'function' && step.ar && step.ar !== '؟') {
+    const meta = (step.type === 'mc' || step.type === 'audio_mc' || step.type === 'spot_letter' || step.type === 'blank') ? step : null;
+    recordSrs(`${step.type}|${step.ar}`, ok, meta);
+  }
   if (ok) {
     PLAYER.ok++;
+    PLAYER.combo++;
+    if (PLAYER.combo > PLAYER.maxCombo) PLAYER.maxCombo = PLAYER.combo;
     playChime(true);
     if (PLAYER.isMistakeReview && typeof clearMistake === 'function') clearMistake(step);
     if (step._letter && typeof bumpLetterMastery === 'function') bumpLetterMastery(step._letter, 1);
   } else {
+    PLAYER.combo = 0;
     playChime(false);
     if (!PLAYER.isMistakeReview && !step._retried && typeof recordMistake === 'function') recordMistake(step);
     if (!step._retried) PLAYER.steps.push({ ...step, _retried: true });
   }
+}
+
+function playerPickPair(side, idx) {
+  if (!PLAYER || PLAYER.answered) return;
+  const step = PLAYER.steps[PLAYER.idx];
+  if (!step || step.type !== 'pairs') return;
+  PLAYER.pairMiss = false;
+  if (side === 'ar') {
+    PLAYER.pairSelAr = idx;
+    const item = step.pairs[idx];
+    if (item && !isSilentMode()) speakAr(item.audioAr || item.ar);
+  } else {
+    PLAYER.pairSelPt = idx;
+  }
+  if (PLAYER.pairSelAr !== null && PLAYER.pairSelPt !== null) {
+    if (PLAYER.pairSelAr === PLAYER.pairSelPt) {
+      if (!PLAYER.pairMatched.includes(idx)) PLAYER.pairMatched.push(idx);
+      playChime(true);
+      PLAYER.pairSelAr = null;
+      PLAYER.pairSelPt = null;
+      if (PLAYER.pairMatched.length >= step.pairs.length) {
+        recordPlayerResult(step, true);
+      }
+    } else {
+      PLAYER.pairMiss = true;
+      PLAYER.combo = 0;
+      playChime(false);
+      PLAYER.pairSelAr = null;
+      PLAYER.pairSelPt = null;
+    }
+  }
+  renderPlayer();
 }
 
 function playerCheckMC(i) {
@@ -538,5 +767,9 @@ function playerNext() {
   PLAYER.answered = false;
   PLAYER.tiles = [];
   PLAYER.hintShown = false;
+  PLAYER.pairSelAr = null;
+  PLAYER.pairSelPt = null;
+  PLAYER.pairMatched = [];
+  PLAYER.pairMiss = false;
   renderPlayer();
 }

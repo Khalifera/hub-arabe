@@ -208,7 +208,56 @@ function renderLettersHub() {
       </div>
     </div>
 
-    <div class="script-grid" dir="rtl">${tiles}</div>`;
+    <div class="script-grid" dir="rtl">${tiles}</div>
+
+    <div class="doc-block" style="margin-top:8px">
+      <div class="card-hd"><h3>5 Formas da Hamza (pausa glotal)</h3><span class="pill">Categoria 2/6</span></div>
+      <div class="char-sec-grid" dir="rtl">${[
+        { ch: 'ء', tr: 'ʾ (solta)', ex: 'مَاءٌ' },
+        { ch: 'أ', tr: 'ʾa / ʾu', ex: 'أَبٌ' },
+        { ch: 'إ', tr: 'ʾi', ex: 'إِلَى' },
+        { ch: 'ؤ', tr: 'ʾ sobre و', ex: 'مَاذَا' },
+        { ch: 'ئ', tr: 'ʾ sobre ي', ex: 'عَائِلَةٌ' }
+      ].map(x => `<button type="button" class="char-sec-tile" onclick="speakAr('${escAttr(x.ex)}')" aria-label="Hamza ${x.ch}"><span class="ar ar-lg">${x.ch}</span><span class="st-name">${x.tr}</span></button>`).join('')}</div>
+    </div>
+
+    <div class="doc-block">
+      <div class="card-hd"><h3>Ligaduras &amp; Sinais Finais</h3><span class="pill">Categoria 3/6</span></div>
+      <div class="char-sec-grid" dir="rtl">${[
+        { ch: 'لا', tr: 'lā (não)', ex: 'لا' },
+        { ch: 'ة', tr: '-a / -at', ex: 'مَدِينَةٌ' },
+        { ch: 'ى', tr: 'ā final', ex: 'عَلَى' }
+      ].map(x => `<button type="button" class="char-sec-tile" onclick="speakAr('${escAttr(x.ex)}')"><span class="ar ar-lg">${x.ch}</span><span class="st-name">${x.tr}</span></button>`).join('')}</div>
+    </div>
+
+    <div class="doc-block">
+      <div class="card-hd"><h3>Vogais Curtas (Harakat)</h3><span class="pill">Categoria 4/6</span></div>
+      <div class="char-sec-grid" dir="rtl">${[
+        { ch: 'بَ', tr: 'Fatḥa (a)', ex: 'بَا' },
+        { ch: 'بِ', tr: 'Kasra (i)', ex: 'بِي' },
+        { ch: 'بُ', tr: 'Ḍamma (u)', ex: 'بُو' }
+      ].map(x => `<button type="button" class="char-sec-tile" onclick="speakAr('${escAttr(x.ex)}')"><span class="ar ar-lg">${x.ch}</span><span class="st-name">${x.tr}</span></button>`).join('')}</div>
+    </div>
+
+    <div class="doc-block">
+      <div class="card-hd"><h3>Sinais Extras</h3><span class="pill">Categoria 5/6</span></div>
+      <div class="char-sec-grid" dir="rtl">${[
+        { ch: 'بْ', tr: 'Sukūn (pausa)', ex: 'مَكْتَبٌ' },
+        { ch: 'بّ', tr: 'Shadda (dobra)', ex: 'مُعَلِّمٌ' },
+        { ch: 'بًا', tr: '-an', ex: 'شُكْرًا' },
+        { ch: 'بٍ', tr: '-in', ex: 'بَيْتٌ' },
+        { ch: 'بٌ', tr: '-un', ex: 'كِتَابٌ' },
+        { ch: 'آ', tr: 'Madda (ā)', ex: 'آ' }
+      ].map(x => `<button type="button" class="char-sec-tile" onclick="speakAr('${escAttr(x.ex)}')"><span class="ar ar-lg">${x.ch}</span><span class="st-name">${x.tr}</span></button>`).join('')}</div>
+    </div>
+
+    <div class="doc-block">
+      <div class="card-hd"><h3>Dígitos Orientais (٠–٩)</h3><span class="pill">Categoria 6/6</span></div>
+      <div class="char-sec-grid" dir="ltr">${[
+        ['٠', '0', 'صِفْرٌ'], ['١', '1', 'وَاحِدٌ'], ['٢', '2', 'اِثْنَانِ'], ['٣', '3', 'ثَلَاثَةٌ'], ['٤', '4', 'أَرْبَعَةٌ'],
+        ['٥', '5', 'خَمْسَةٌ'], ['٦', '6', 'سِتَّةٌ'], ['٧', '7', 'سَبْعَةٌ'], ['٨', '8', 'ثَمَانِيَةٌ'], ['٩', '9', 'تِسْعَةٌ']
+      ].map(([d, n, w]) => `<button type="button" class="char-sec-tile" onclick="speakAr('${w}')"><span class="ar ar-lg">${d}</span><span class="st-name">${n}</span></button>`).join('')}</div>
+    </div>`;
 }
 
 function selectScriptLetter(i) {
@@ -250,7 +299,7 @@ function startLettersDrill() {
       _letter: target.ar
     };
   });
-  launchPlayer({ title: 'Treino de Letras', reward: 15, steps });
+  launchPlayer({ title: 'Treino de Letras', reward: 15, steps, isDrill: true });
 }
 
 // ==================== CENTRAL DE PRÁTICA (FORA DA TRILHA) ====================
@@ -323,7 +372,7 @@ function startMistakesReview() {
     if (sub) sub.innerHTML = `<div class="empty-box"><span class="phub-ico">${iconSvg('spark')}</span><b>Zero erros pendentes!</b><p class="muted-txt">Quando você errar uma questão nas lições ou treinos, ela aparece automaticamente aqui.</p><button type="button" class="ba" onclick="startListeningDrill()">Fazer Treino Auditivo</button></div>`;
     return;
   }
-  launchPlayer({ title: 'Revisão de Erros', reward: 15, steps: shuffle(list).slice(0, 6), isMistakeReview: true });
+  launchPlayer({ title: 'Revisão de Erros', reward: 15, steps: shuffle(list).slice(0, 6), isMistakeReview: true, isDrill: true });
 }
 
 function startListeningDrill() {
@@ -340,7 +389,7 @@ function startListeningDrill() {
       explain: `${item.ar} (${item.tr}) = ${item.pt}. ${item.spoken}`
     };
   });
-  launchPlayer({ title: 'Treino Auditivo', reward: 20, steps });
+  launchPlayer({ title: 'Treino Auditivo', reward: 20, steps, isDrill: true });
 }
 
 function startMinimalPairsDrill() {
@@ -362,7 +411,7 @@ function startMinimalPairsDrill() {
     ans: p.ans,
     explain: p.explain
   }));
-  launchPlayer({ title: 'Contraste de Sons', shortTitle: 'Contraste de Sons', reward: 20, steps });
+  launchPlayer({ title: 'Contraste de Sons', shortTitle: 'Contraste de Sons', reward: 20, steps, isDrill: true });
 }
 
 function startDictationDrill() {
@@ -389,7 +438,7 @@ function startDictationDrill() {
     hint: item.hint,
     explain: item.explain
   }));
-  launchPlayer({ title: 'Ditado & Escrita', shortTitle: 'Ditado & Escrita', reward: 20, steps });
+  launchPlayer({ title: 'Ditado & Escrita', shortTitle: 'Ditado & Escrita', reward: 20, steps, isDrill: true });
 }
 
 function startDialectQuiz() {
@@ -410,7 +459,7 @@ function startDialectQuiz() {
     ans: item.ans,
     explain: item.explain
   }));
-  launchPlayer({ title: 'Desafio dos Dialetos', shortTitle: 'MSA × Rua', reward: 20, steps });
+  launchPlayer({ title: 'Desafio dos Dialetos', shortTitle: 'MSA × Rua', reward: 20, steps, isDrill: true });
 }
 
 // ==================== PARES RELÂMPAGO (MATCH MADNESS 60s) ====================

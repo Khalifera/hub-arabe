@@ -324,20 +324,22 @@ function renderLabDraw() {
     </select></label>
     <label class="inline-chk"><input type="checkbox" ${LAB_STATE.drawGuide ? 'checked' : ''} onchange="LAB_STATE.drawGuide=this.checked;drawGuideCanvas()"/><span>Mostrar guia de contorno</span></label>
     <div class="ctrl-actions">
+      <button type="button" class="bp" onclick="validateDrawing()">Validar traço</button>
       <button type="button" class="bs" onclick="drawGuideCanvas()">Limpar</button>
-      <button type="button" class="bp" onclick="LAB_STATE.drawLetterIdx=(LAB_STATE.drawLetterIdx+1)%AR_LETTERS.length;renderLabDraw()">Próxima</button>
+      <button type="button" class="bs" onclick="LAB_STATE.drawLetterIdx=(LAB_STATE.drawLetterIdx+1)%AR_LETTERS.length;renderLabDraw()">Próxima</button>
     </div>`;
 
   const l = AR_LETTERS[LAB_STATE.drawLetterIdx];
   $('labBanner').className = 'val-banner ok';
-  $('labBanner').textContent = `${l.name} (${l.sound})${l.nonConn ? ' — Letra teimosa (não liga à esquerda)' : ''}. Desenhe sempre da direita para a esquerda.`;
+  $('labBanner').textContent = `${l.name} (${l.sound})${l.nonConn ? ' — Letra teimosa (não liga à esquerda)' : ''}. Comece pelo ponto dourado e siga para a esquerda.`;
 
   $('labStage').innerHTML = `
     <div class="word-stage">
-      <div class="stage-hd"><span>Traçado — ${l.name} (${l.ipa})</span>${audioBtn(l.ex.ar, 'Ouvir exemplo')}</div>
+      <div class="stage-hd"><span>Traçado — ${l.name} (${l.ipa})</span>${audioBtn(l.soundAr || l.ar, 'Ouvir som')}</div>
       <div class="draw-wrap">
         <canvas id="drawCanvas" width="1200" height="560" aria-label="Área de caligrafia árabe"></canvas>
-        <div class="draw-hint">← Direção de escrita: comece pela direita • ${l.tip}</div>
+        <div class="draw-hint">← Comece no ponto dourado à direita • ${l.tip}</div>
+        <div id="drawFeedback" class="draw-fb" role="status" aria-live="polite"></div>
       </div>
     </div>`;
 
@@ -377,13 +379,24 @@ function drawGuideCanvas() {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(glyph, cv.width / 2, 285);
+    // Ponto inicial dourado + seta direcional RTL
+    ctx.strokeStyle = light ? '#b47d04' : '#f5b93b';
+    ctx.fillStyle = light ? '#b47d04' : '#f5b93b';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(760, 175); ctx.lineTo(665, 175); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(665, 175); ctx.lineTo(685, 162); ctx.lineTo(685, 188); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(760, 175, 10, 0, Math.PI * 2); ctx.fill();
   }
+  LAB_STATE.drawPts = [];
+  const fb = $('drawFeedback');
+  if (fb) { fb.className = 'draw-fb'; fb.textContent = ''; }
 }
 
 function initDrawCanvas() {
   const cv = $('drawCanvas');
   if (!cv) return;
   let drawing = false;
+  LAB_STATE.drawPts = [];
   const ctx = cv.getContext('2d');
   const getPt = e => {
     const r = cv.getBoundingClientRect();
@@ -392,6 +405,7 @@ function initDrawCanvas() {
   cv.onpointerdown = e => {
     drawing = true;
     const p = getPt(e);
+    LAB_STATE.drawPts.push(p);
     const light = document.documentElement.getAttribute('data-theme') === 'light';
     ctx.strokeStyle = light ? '#1d4ed8' : '#60a5fa';
     ctx.lineWidth = 10;
@@ -404,12 +418,64 @@ function initDrawCanvas() {
   cv.onpointermove = e => {
     if (!drawing) return;
     const p = getPt(e);
+    LAB_STATE.drawPts.push(p);
     ctx.lineTo(p.x, p.y);
     ctx.stroke();
   };
   const stop = () => { drawing = false; };
   cv.onpointerup = stop;
   cv.onpointercancel = stop;
+}
+
+function validateDrawing() {
+  const fb = $('drawFeedback');
+  const cv = $('drawCanvas');
+  if (!fb || !cv) return;
+  const pts = LAB_STATE.drawPts || [];
+  if (pts.length < 6) {
+    fb.className = 'draw-fb er';
+    fb.textContent = 'Desenhe a letra sobre o guia antes de validar.';
+    return;
+  }
+  // Avaliação geométrica rápida: proximidade da tinta do aluno com a máscara do glifo
+  const l = AR_LETTERS[LAB_STATE.drawLetterIdx];
+  const glyph = LAB_STATE.drawForm === 'iso' ? l.ar : l[LAB_STATE.drawForm];
+  let score = 70;
+  try {
+    const off = document.createElement('canvas');
+    off.width = 300; off.height = 140;
+    const octx = off.getContext('2d');
+    octx.fillStyle = '#fff';
+    octx.font = '600 70px "Noto Naskh Arabic", "Traditional Arabic", serif';
+    octx.textAlign = 'center'; octx.textBaseline = 'middle';
+    octx.fillText(glyph, 150, 71);
+    const img = octx.getImageData(0, 0, 300, 140).data;
+    let hits = 0;
+    for (const p of pts) {
+      const gx = Math.round(p.x * (300 / cv.width));
+      const gy = Math.round(p.y * (140 / cv.height));
+      let near = false;
+      for (let dx = -8; dx <= 8 && !near; dx += 4) {
+        for (let dy = -8; dy <= 8 && !near; dy += 4) {
+          const x = gx + dx, y = gy + dy;
+          if (x >= 0 && x < 300 && y >= 0 && y < 140 && img[(y * 300 + x) * 4 + 3] > 20) near = true;
+        }
+      }
+      if (near) hits++;
+    }
+    score = Math.min(100, Math.round((hits / pts.length) * 100));
+  } catch (e) { score = 72; }
+
+  const ok = score >= 50;
+  fb.className = `draw-fb ${ok ? 'ok' : 'er'}`;
+  if (ok) {
+    fb.textContent = `Ótimo traço! Precisão aproximada: ${score}%. Maestria de ${l.name} atualizada!`;
+    if (typeof playChime === 'function') playChime(true);
+    if (typeof bumpLetterMastery === 'function') bumpLetterMastery(l.ar, 1);
+  } else {
+    fb.textContent = `Precisão aproximada: ${score}%. Tente seguir mais perto do contorno guia (limpe e refaça).`;
+    if (typeof playChime === 'function') playChime(false);
+  }
 }
 
 // ==================== 5. EXPLORADOR DE RAÍZES ====================

@@ -396,3 +396,44 @@ footer{font-size:12px;color:var(--mt);padding-top:20px;text-align:center;border-
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 .is-hidden{display:none!important}
+
+/* ==================== v6.0: NOVOS EXERCÍCIOS, COMBOS, ATALHOS, SRS, MISSÕES & 6 CATEGORIAS ==================== */
+.combo-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--ac-bg);border:1px solid var(--ac);color:var(--ac-tx);white-space:nowrap}
+.combo-pill.gold{background:var(--gold-bg);border-color:var(--gold);color:var(--gold-tx)}
+.keycap{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;font-family:var(--font-mono);font-size:11px;font-weight:700;background:var(--p2);border:1px solid var(--bd2);color:var(--mt);flex-shrink:0}
+.choice-btn.keyed{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:12px 14px}
+.choice-btn.keyed .opt-txt{flex:1;text-align:center}
+.spot-word{font-size:44px;line-height:1.5;letter-spacing:0;color:var(--tx)}
+.spot-hl{background:var(--gold-bg);color:var(--gold-tx);border-bottom:3px solid var(--gold);border-radius:6px;padding:0 3px}
+.blank-sentence{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font-size:34px;line-height:1.6}
+.blank-slot{display:inline-flex;align-items:center;justify-content:center;min-width:68px;height:44px;border-radius:var(--r-sm);border:2px dashed var(--gold);background:var(--gold-bg);color:var(--gold-tx);font-size:20px;padding:0 10px}
+.pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.pair-btn{min-height:54px;justify-content:center}
+.pair-btn.sel{border-color:var(--gold);background:var(--gold-bg);color:var(--tx)}
+.pair-btn.miss{border-color:var(--dg);background:var(--dg-bg)}
+.silent-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:var(--r-sm);background:var(--gold-bg);border:1px solid var(--gold-bd);color:var(--gold-tx);font-size:12.5px;font-weight:700}
+.silent-btn{display:inline-flex;align-items:center;gap:5px;border:none;background:transparent;color:var(--mt);font-size:12px;font-weight:700;cursor:pointer;padding:4px 8px;border-radius:var(--r-sm)}
+.silent-btn:hover{color:var(--tx);background:var(--p2)}
+.review-list{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;max-height:280px;overflow-y:auto;padding-right:4px}
+.review-item{padding:10px 12px;border-radius:var(--r-md);border:1px solid var(--bd);background:var(--bg);display:flex;flex-direction:column;gap:3px;font-size:13px}
+.review-item.ok{border-left:3px solid var(--ok)}
+.review-item.er{border-left:3px solid var(--dg)}
+.quest-row{display:flex;flex-direction:column;gap:4px}
+.quest-row .q-lbl{font-size:12.5px;font-weight:700;color:var(--tx2);display:inline-flex;align-items:center;gap:5px}
+.quest-row.done .q-lbl{color:var(--ok-tx)}
+.q-chk{color:var(--ok-tx);display:inline-flex}
+.pbar-sm{height:7px}
+.srs-note{display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:var(--r-sm);background:var(--p3);border:1px solid var(--bd);font-size:12px;color:var(--ac-tx);font-weight:700;margin-top:4px}
+.char-sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.char-sec-tile{background:var(--p1);border:1px solid var(--bd);border-bottom:3px solid var(--bd2);border-radius:var(--r-md);padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:var(--tx);transition:border-color 140ms var(--ease-out),transform 100ms var(--ease-out)}
+.char-sec-tile:hover{border-color:var(--ac)}
+.char-sec-tile:active{transform:translateY(2px)}
+.draw-fb{font-size:13px;font-weight:700;padding:8px 12px;border-radius:var(--r-sm);text-align:center;min-height:18px}
+.draw-fb.ok{background:var(--ok-bg);color:var(--ok-tx);border:1px solid var(--ok)}
+.draw-fb.er{background:var(--dg-bg);color:var(--dg-tx);border:1px solid var(--dg)}
+@media(max-width:600px){
+  .pair-grid{gap:7px}
+  .spot-word{font-size:36px}
+  .blank-sentence{font-size:28px}
+  .char-sec-grid{grid-template-columns:repeat(auto-fill,minmax(68px,1fr))}
+}

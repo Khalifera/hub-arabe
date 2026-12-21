@@ -108,7 +108,9 @@ function togTheme() {
     if (e.key === 'Escape') {
       if (PLAYER) closePlayer();
       closeUnitGuide();
+      return;
     }
+    if (PLAYER && typeof handlePlayerKeydown === 'function') handlePlayerKeydown(e);
   });
   updHud();
   setTab('path');
