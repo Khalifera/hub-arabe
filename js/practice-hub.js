@@ -85,6 +85,68 @@ const AR_STORIES = [
       { who: 'Karim', ar: 'مُمْتَازٌ! إِنْ شَاءَ اللهُ غَدًا نَشْرَبُ شَايًا.', tr: 'mumtāz! in shāʾa llāh ghadan nashrabu shāyan.', pt: 'Excelente! Se Deus quiser, amanhã bebemos chá.' },
       { q: { prompt: 'Quando eles vão beber chá?', opts: ['Hoje', 'Amanhã', 'Ontem'], ans: 1, explain: 'غَدًا (ghadan / na fala: bukrā) = amanhã.' } }
     ]
+  },
+  {
+    id: 'hotel',
+    title: 'Check-in no Hotel',
+    ar: 'فِي الْفُنْدُقِ',
+    level: 'Nível 2',
+    desc: 'Peça um quarto, pergunte se é grande e combine o preço.',
+    lines: [
+      { who: 'Recepção', ar: 'مَسَاءُ الْخَيْرِ! أَهْلًا وَسَهْلًا.', tr: 'masāʾu l-khayr! ahlan wa sahlan.', pt: 'Boa noite! Seja bem-vindo.' },
+      { who: 'Você', ar: 'مَسَاءُ النُّورِ! أُرِيدُ غُرْفَةً مِنْ فَضْلِكَ.', tr: 'masāʾu n-nūr! urīdu ghurfatan min faḍlik.', pt: 'Boa noite! Quero um quarto, por favor.' },
+      { q: { prompt: 'O que você pediu na recepção?', opts: ['Um quarto', 'A conta', 'Um táxi'], ans: 0, explain: 'غُرْفَةٌ (ghurfa) = quarto.' } },
+      { who: 'Recepção', ar: 'عِنْدَنَا غُرْفَةٌ كَبِيرَةٌ وَجَمِيلَةٌ.', tr: 'ʿindanā ghurfatun kabīratun wa jamīla.', pt: 'Temos um quarto grande e bonito.' },
+      { who: 'Você', ar: 'مُمْتَازٌ! بِكَمِ الْغُرْفَةُ؟', tr: 'mumtāz! bi-kami l-ghurfa?', pt: 'Excelente! Quanto custa o quarto?' },
+      { who: 'Recepção', ar: 'بِمِائَةٍ.', tr: 'bi-miʾa.', pt: 'Por cem (١٠٠).' },
+      { q: { prompt: 'Qual é o valor do quarto?', opts: ['50', '100', '20'], ans: 1, explain: 'مِائَة (miʾa / miyya) = 100.' } }
+    ]
+  },
+  {
+    id: 'taxi',
+    title: 'A Caminho do Aeroporto',
+    ar: 'إِلَى الْمَطَارِ',
+    level: 'Nível 2',
+    desc: 'Pergunte direções, confirme o destino e agradeça ao motorista.',
+    lines: [
+      { who: 'Você', ar: 'مِنْ فَضْلِكَ، أُرِيدُ الذَّهَابَ إِلَى الْمَطَارِ.', tr: 'min faḍlik, urīdu dh-dhahāba ilā l-maṭār.', pt: 'Por favor, quero ir para o aeroporto.' },
+      { who: 'Motorista', ar: 'طَيِّبْ! هَلْ أَنْتَ مِنَ الْبَرَازِيلِ؟', tr: 'ṭayyib! hal anta mina l-barāzīl?', pt: 'Tudo bem! Você é do Brasil?' },
+      { q: { prompt: 'Para onde você pediu para ir?', opts: ['Ao hotel', 'Ao aeroporto', 'À escola'], ans: 1, explain: 'الْمَطَار (al-maṭār) = o aeroporto.' } },
+      { who: 'Você', ar: 'نَعَمْ! أَنَا مِنَ الْبَرَازِيلِ.', tr: 'naʿam! anā mina l-barāzīl.', pt: 'Sim! Eu sou do Brasil.' },
+      { who: 'Motorista', ar: 'مَرْحَبًا بِكَ فِي مِصْرَ!', tr: 'marḥaban bika fī miṣr!', pt: 'Bem-vindo ao Egito!' },
+      { who: 'Você', ar: 'شُكْرًا! مَعَ السَّلَامَةِ.', tr: 'shukran! maʿa s-salāma.', pt: 'Obrigado! Tchau.' },
+      { q: { prompt: 'Em qual país essa conversa acontece?', opts: ['Marrocos', 'Líbano', 'Egito'], ans: 2, explain: 'مِصْر (miṣr / maṣr) = Egito.' } }
+    ]
+  },
+  {
+    id: 'family',
+    title: 'Almoço em Família',
+    ar: 'عَلَى الْمَائِدَةِ',
+    level: 'Nível 2',
+    desc: 'Apresente sua família e pratique expressões calorosas à mesa.',
+    lines: [
+      { who: 'Hóspede', ar: 'السَّلَامُ عَلَيْكُمْ! كَيْفَ حَالُكَ؟', tr: 'as-salāmu ʿalaykum! kayfa ḥāluka?', pt: 'A paz esteja com você! Como vai?' },
+      { who: 'Você', ar: 'وَعَلَيْكُمُ السَّلَامُ! هٰذَا أَبِي وَهٰذِهِ أُمِّي.', tr: 'wa ʿalaykumu s-salām! hādhā abī wa hādhihi ummī.', pt: 'E com você a paz! Este é meu pai e esta é minha mãe.' },
+      { q: { prompt: 'Quem foi apresentado?', opts: ['Pai e mãe', 'Irmão e irmã', 'Professor e amigo'], ans: 0, explain: 'أَبِي = meu pai · أُمِّي = minha mãe.' } },
+      { who: 'Mãe', ar: 'تَفَضَّلْ! هُنَا خُبْزٌ وَشَايٌ بِالنَّعْنَاعِ.', tr: 'tafaḍḍal! hunā khubzun wa shāyun bi-n-naʿnāʿ.', pt: 'Fique à vontade! Aqui há pão e chá com hortelã.' },
+      { who: 'Hóspede', ar: 'شُكْرًا! الطَّعَامُ جَيِّدٌ جِدًّا.', tr: 'shukran! aṭ-ṭaʿāmu jayyidun jiddan.', pt: 'Obrigado! A comida está muito boa.' },
+      { q: { prompt: 'Qual bebida foi oferecida?', opts: ['Café', 'Água', 'Chá com hortelã'], ans: 2, explain: 'شَاي بِالنَّعْنَاع = chá com hortelã.' } }
+    ]
+  },
+  {
+    id: 'bookshop',
+    title: 'Na Livraria de Amã',
+    ar: 'فِي الْمَكْتَبَةِ',
+    level: 'Nível 3',
+    desc: 'Fale sobre estudar árabe, livros novos e pratique o plural quebrado.',
+    lines: [
+      { who: 'Livreiro', ar: 'أَهْلًا! مَاذَا تُرِيدُ الْيَوْمَ؟', tr: 'ahlan! mādhā turīdu l-yawm?', pt: 'Olá! O que você procura hoje?' },
+      { who: 'Você', ar: 'أَدْرُسُ الْعَرَبِيَّةَ وَأُرِيدُ كِتَابًا جَدِيدًا.', tr: 'adrusu l-ʿarabiyyata wa urīdu kitāban jadīdan.', pt: 'Estudo árabe e quero um livro novo.' },
+      { q: { prompt: 'O que você está procurando?', opts: ['Um livro novo', 'Um quarto', 'Uma xícara'], ans: 0, explain: 'كِتَابٌ جَدِيدٌ = um livro novo.' } },
+      { who: 'Livreiro', ar: 'هُنَا كُتُبٌ جَدِيدَةٌ وَمُمْتَازَةٌ.', tr: 'hunā kutubun jadīdatun wa mumtāza.', pt: 'Aqui há livros novos e excelentes.' },
+      { who: 'Você', ar: 'هٰذَا رَخِيصٌ وَجَمِيلٌ! شُكْرًا.', tr: 'hādhā rakhīṣun wa jamīl! shukran.', pt: 'Este é barato e bonito! Obrigado.' },
+      { q: { prompt: 'Por que o adjetivo está no feminino em كُتُبٌ جَدِيدَةٌ?', opts: ['Plural de objetos usa feminino singular', 'Porque livro é feminino'], ans: 0, explain: 'Regra de ouro: plurais não humanos concordam no feminino singular!' } }
+    ]
   }
 ];
 
@@ -221,9 +283,24 @@ function renderPracticeHub() {
         <p>Combine palavras árabes com suas traduções antes do tempo acabar.</p>
       </button>
       <button type="button" class="phub-card" onclick="openStoriesList()">
-        <div class="phub-top"><span class="phub-ico">${iconSvg('book')}</span><span class="pill">3 histórias</span></div>
+        <div class="phub-top"><span class="phub-ico">${iconSvg('book')}</span><span class="pill">${AR_STORIES.length} histórias</span></div>
         <h3>Mini-Histórias</h3>
         <p>Diálogos interativos com áudio linha a linha e perguntas no meio.</p>
+      </button>
+      <button type="button" class="phub-card" onclick="startMinimalPairsDrill()">
+        <div class="phub-top"><span class="phub-ico">${iconSvg('wave')}</span><span class="pill">8 pares · +20 XP</span></div>
+        <h3>Contraste de Sons</h3>
+        <p>Afine o ouvido com pares difíceis (enfáticas, garganta e vogais).</p>
+      </button>
+      <button type="button" class="phub-card" onclick="startDictationDrill()">
+        <div class="phub-top"><span class="phub-ico">${iconSvg('keyboard')}</span><span class="pill">6 ditados · +20 XP</span></div>
+        <h3>Ditado &amp; Escrita</h3>
+        <p>Escute a palavra (normal ou 0.7×) e digite a transliteração.</p>
+      </button>
+      <button type="button" class="phub-card" onclick="startDialectQuiz()">
+        <div class="phub-top"><span class="phub-ico">${iconSvg('globe')}</span><span class="pill">MSA × Rua</span></div>
+        <h3>Desafio dos Dialetos</h3>
+        <p>Compare o árabe formal com a fala real do Egito, Levante e Golfo.</p>
       </button>
       <button type="button" class="phub-card" onclick="openPracticeTool('draw')">
         <div class="phub-top"><span class="phub-ico">${iconSvg('pen')}</span><span class="pill">RTL</span></div>
@@ -264,6 +341,76 @@ function startListeningDrill() {
     };
   });
   launchPlayer({ title: 'Treino Auditivo', reward: 20, steps });
+}
+
+function startMinimalPairsDrill() {
+  const pairs = [
+    { ar: 'سَا', opts: ['سَا', 'صَا'], ans: 0, explain: 'سَا (sā leve) × صَا (ṣā enfático).' },
+    { ar: 'صَا', opts: ['سَا', 'صَا'], ans: 1, explain: 'صَا (ṣā enfático, língua recuada).' },
+    { ar: 'دَا', opts: ['دَا', 'ضَا'], ans: 0, explain: 'دَا (dā leve) × ضَا (ḍā enfático).' },
+    { ar: 'طَا', opts: ['تَا', 'طَا'], ans: 1, explain: 'طَا (ṭā enfático) × تَا (tā leve).' },
+    { ar: 'حَا', opts: ['حَا', 'هَا'], ans: 0, explain: 'حَا (sopro da garganta) × هَا (sopro leve).' },
+    { ar: 'غَا', opts: ['عَا', 'غَا'], ans: 1, explain: 'غَا (r francês) × عَا (faringe tensa).' },
+    { ar: 'دُور', opts: ['دَار', 'دُور'], ans: 1, explain: 'دُور (dūr — lares) × دَار (dār — lar).' },
+    { ar: 'بِنْتٌ', opts: ['بَيْتٌ', 'بِنْتٌ'], ans: 1, explain: 'بِنْتٌ (bint — menina) × بَيْتٌ (bayt — casa).' }
+  ];
+  const steps = shuffle(pairs).map(p => ({
+    type: 'audio_mc',
+    prompt: 'Ouça com atenção (use 0.7× se quiser) e escolha o som exato:',
+    ar: p.ar,
+    opts: p.opts,
+    ans: p.ans,
+    explain: p.explain
+  }));
+  launchPlayer({ title: 'Contraste de Sons', shortTitle: 'Contraste de Sons', reward: 20, steps });
+}
+
+function startDictationDrill() {
+  const bank = [
+    { ar: 'كِتَابٌ', accept: ['kitab', 'kitaab', 'kitabun'], hint: 'Significa “livro”.', explain: 'كِتَابٌ (kitāb) = livro.' },
+    { ar: 'بَيْتٌ', accept: ['bayt', 'bet', 'baytun'], hint: 'Significa “casa”.', explain: 'بَيْتٌ (bayt / bēt) = casa.' },
+    { ar: 'قَهْوَةٌ', accept: ['qahwa', 'ahwa', 'gahwa'], hint: 'Bebida famosa vinda do Iêmen.', explain: 'قَهْوَةٌ (qahwa / ʾahwa) = café.' },
+    { ar: 'شُكْرًا', accept: ['shukran', 'xukran'], hint: 'Expressão de gratidão.', explain: 'شُكْرًا (shukran) = obrigado(a).' },
+    { ar: 'سَلَامٌ', accept: ['salam', 'salaam', 'salamun'], hint: 'Significa “paz”.', explain: 'سَلَامٌ (salām) = paz.' },
+    { ar: 'مَدْرَسَةٌ', accept: ['madrasa', 'madrasah'], hint: 'Lugar das lições (escola).', explain: 'مَدْرَسَةٌ (madrasa) = escola.' },
+    { ar: 'مَكْتَبٌ', accept: ['maktab', 'maktabun'], hint: 'Escritório / mesa.', explain: 'مَكْتَبٌ (maktab) = escritório.' },
+    { ar: 'شَمْسٌ', accept: ['shams', 'xams', 'shamsun'], hint: 'Significa “sol”.', explain: 'شَمْسٌ (shams) = sol.' },
+    { ar: 'خُبْزٌ', accept: ['khubz', 'khubzun'], hint: 'Significa “pão”.', explain: 'خُبْزٌ (khubz) = pão.' },
+    { ar: 'دَرْسٌ', accept: ['dars', 'darsun'], hint: 'Significa “lição”.', explain: 'دَرْسٌ (dars) = lição.' },
+    { ar: 'فُنْدُقٌ', accept: ['funduq', 'fundu'], hint: 'Onde você faz check-in.', explain: 'فُنْدُقٌ (funduq) = hotel.' },
+    { ar: 'سُوقٌ', accept: ['suq', 'souq', 'sook'], hint: 'Mercado tradicional.', explain: 'سُوقٌ (sūq) = mercado.' }
+  ];
+  const steps = shuffle(bank).slice(0, 6).map(item => ({
+    type: 'input',
+    prompt: 'Ouça e digite a transliteração simples da palavra:',
+    ar: item.ar,
+    accept: item.accept,
+    placeholder: 'Ex: salam',
+    hint: item.hint,
+    explain: item.explain
+  }));
+  launchPlayer({ title: 'Ditado & Escrita', shortTitle: 'Ditado & Escrita', reward: 20, steps });
+}
+
+function startDialectQuiz() {
+  const bank = [
+    { prompt: 'No Egito, como as pessoas costumam perguntar “Como você está?”', ar: 'كَيْفَ حَالُكَ؟', opts: ['izzayyak?', 'shū?', 'baddī'], ans: 0, explain: 'MSA: كَيْفَ حَالُكَ؟ · Egito: izzayyak? · Levante: kīfak?' },
+    { prompt: 'No Levante (Líbano/Síria/Jordânia), o que significa “baddī”?', ar: 'أُرِيدُ', opts: ['Eu quero', 'Onde?', 'Bom dia'], ans: 0, explain: 'MSA: أُرِيدُ · Levante: baddī · Egito: ʿāyiz.' },
+    { prompt: 'No Egito e Levante urbano, como costuma soar قَهْوَةٌ?', ar: 'قَهْوَةٌ', opts: ['ʾahwa', 'sahwa', 'lahwa'], ans: 0, explain: 'O ق vira pausa glotal urbana: ʾahwa!' },
+    { prompt: 'No Golfo, qual palavra equivale a “bom / ótimo”?', ar: 'جَيِّدٌ', opts: ['zēn', 'bukrā', 'wēn'], ans: 0, explain: 'Egito: kuwayyis · Levante: mnīḥ · Golfo: zēn.' },
+    { prompt: 'Tanto no Egito quanto no Levante, o que significa “bukrā”?', ar: 'غَدًا', opts: ['Amanhã', 'Ontem', 'Hoje'], ans: 0, explain: 'MSA: غَدًا (ghadan) · Fala cotidiana: بُكْرَا (bukrā).' },
+    { prompt: 'No Levante, como se pergunta “O quê?”', ar: 'مَاذَا؟', opts: ['shū?', 'fēn?', 'māy'], ans: 0, explain: 'Levante: shū? · Egito: ēh?' },
+    { prompt: 'Em quase todo o Egito e Levante, “fēn?” / “wēn?” significa:', ar: 'أَيْنَ؟', opts: ['Onde?', 'Quanto?', 'Quem?'], ans: 0, explain: 'MSA: أَيْنَ؟ (ayna?) · Egito: fēn? · Levante: wēn?' }
+  ];
+  const steps = shuffle(bank).slice(0, 6).map(item => ({
+    type: 'mc',
+    prompt: item.prompt,
+    ar: item.ar,
+    opts: item.opts,
+    ans: item.ans,
+    explain: item.explain
+  }));
+  launchPlayer({ title: 'Desafio dos Dialetos', shortTitle: 'MSA × Rua', reward: 20, steps });
 }
 
 // ==================== PARES RELÂMPAGO (MATCH MADNESS 60s) ====================

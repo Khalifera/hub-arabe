@@ -52,6 +52,7 @@ AR_LETTERS.forEach(l => {
 AR_VOCAB.forEach(v => { add(v.ar); });
 AR_COGNATES.forEach(c => add(c.ar));
 AR_PROVERBS.forEach(p => add(p.ar));
+if (typeof AR_DIALECT_MAP !== 'undefined') AR_DIALECT_MAP.forEach(d => add(d.msa));
 AR_ROOTS.forEach(r => r.words.forEach(w => add(w.ar)));
 UNITS.forEach(u => u.lessons.forEach(l => {
   if (l.intro) add(l.intro.ar);
