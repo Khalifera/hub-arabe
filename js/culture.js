@@ -56,14 +56,13 @@ const AR_CULTURE_CARDS = [
 ];
 
 const AR_DIALECT_MAP = [
-  { pt: 'Como você está?', msa: 'كَيْفَ حَالُكَ؟', eg: 'إِزَّيَّك؟ (izzayyak?)', lev: 'كِيفَك؟ (kīfak?)', gulf: 'شْلُونَك؟ (shlōnak?)' },
-  { pt: 'Eu quero', msa: 'أُرِيدُ', eg: 'عَايِز (ʿāyiz)', lev: 'بَدِّي (baddī)', gulf: 'أَبِي / أَبْغَى (abī)' },
-  { pt: 'Onde?', msa: 'أَيْنَ؟', eg: 'فَيْن؟ (fēn?)', lev: 'وَيْن؟ (wēn?)', gulf: 'وَيْن؟ (wēn?)' },
-  { pt: 'O quê?', msa: 'مَاذَا؟', eg: 'إِيه؟ (ēh?)', lev: 'شُو؟ (shū?)', gulf: 'وِش / شْنُو؟ (wish?)' },
-  { pt: 'Bom / ótimo', msa: 'جَيِّدٌ', eg: 'كُوَيِّس (kuwayyis)', lev: 'مْنِيح (mnīḥ)', gulf: 'زَيْن (zēn)' },
-  { pt: 'Amanhã', msa: 'غَدًا', eg: 'بُكْرَا (bukrā)', lev: 'بُكْرَا (bukrā)', gulf: 'بَاچِر (bāchir)' },
-  { pt: 'Água', msa: 'مَاءٌ', eg: 'مَيَّة (mayya)', lev: 'مَي (may)', gulf: 'مَاي (māy)' },
-  { pt: 'Café', msa: 'قَهْوَةٌ', eg: 'أَهْوَة (ʾahwa)', lev: 'أَهْوَة (ʾahwa)', gulf: 'گَهْوَة (gahwa)' }
+  { pt: 'Como estás? / Tudo bem?', msa: 'كيف حالك؟', trMsa: 'kayfa haluk?', eg: 'إزيك؟', trEg: 'izzayyak?', lev: 'كيفك؟', trLev: 'kifak?', gulf: 'شلونك؟', trGulf: 'shlonak?' },
+  { pt: 'Eu quero', msa: 'أريد', trMsa: 'urid', eg: 'عايز / عايزة', trEg: 'ayiz / ayza', lev: 'بدي', trLev: 'baddi', gulf: 'أبي / أبا', trGulf: 'abi / aba' },
+  { pt: 'Onde?', msa: 'أين؟', trMsa: 'ayna?', eg: 'فين؟', trEg: 'fen?', lev: 'وين؟', trLev: 'wen?', gulf: 'وين؟', trGulf: 'wen?' },
+  { pt: 'O quê?', msa: 'ماذا؟', trMsa: 'madha?', eg: 'إيه؟', trEg: 'eh?', lev: 'شو؟', trLev: 'shu?', gulf: 'شنهو؟ / إيش؟', trGulf: 'shinhu? / esh?' },
+  { pt: 'Bom / Ótimo', msa: 'جيد / ممتاز', trMsa: 'jayyid / mumtaz', eg: 'كويس', trEg: 'kuwayyis', lev: 'منيح', trLev: 'mnih', gulf: 'زين', trGulf: 'zen' },
+  { pt: 'Amanhã', msa: 'غدا', trMsa: 'ghadan', eg: 'بكرة', trEg: 'bukra', lev: 'بكرا', trLev: 'bukra', gulf: 'باجر', trGulf: 'bachir' },
+  { pt: 'Café', msa: 'قهوة', trMsa: 'qahwa', eg: 'قهوة', trEg: 'ahwa', lev: 'قهوة', trLev: 'ahwe', gulf: 'قهوة', trGulf: 'gahwa' }
 ];
 
 function getDailyProverb() {
@@ -91,28 +90,50 @@ function renderCultureTab() {
       </div>
     </div>
 
-    <div class="doc-block">
-      <div class="card-hd">
-        <h3>Mapa Comparativo de Dialetos (MSA × Rua)</h3>
-        <span class="pill">${AR_DIALECT_MAP.length} expressões</span>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Português</th><th class="th-ar-lg">MSA (Fusha)</th><th>Egípcio</th><th>Levantino</th><th>Golfo</th><th>Áudio</th></tr></thead>
-          <tbody>
-            ${AR_DIALECT_MAP.map(d => `
-              <tr>
-                <td><b>${d.pt}</b></td>
-                <td class="td-ar-lg">${d.msa}</td>
-                <td>${d.eg}</td>
-                <td>${d.lev}</td>
-                <td>${d.gulf}</td>
-                <td>${audioBtn(d.msa, '')}</td>
-              </tr>`).join('')}
-          </tbody>
-        </table>
-      </div>
-    </div>
+              <div class="doc-block">
+            <div class="card-hd">
+              <h3>Mapa Comparativo de Dialetos (MSA × Rua)</h3>
+              <span class="pill">${AR_DIALECT_MAP.length} expressões</span>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Português</th>
+                    <th class="th-ar-lg">MSA (Fusha)</th>
+                    <th>Egípcio</th>
+                    <th>Levantino</th>
+                    <th>Golfo</th>
+                    <th>Áudio</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${AR_DIALECT_MAP.map(d => `
+                    <tr>
+                      <td><b>${d.pt}</b></td>
+                      <td class="td-ar-lg">
+                        <span class="ar">${d.msa}</span>
+                        <div class="tr">${d.trMsa}</div>
+                      </td>
+                      <td>
+                        <span class="ar">${d.eg}</span>
+                        <div class="tr">${d.trEg}</div>
+                      </td>
+                      <td>
+                        <span class="ar">${d.lev}</span>
+                        <div class="tr">${d.trLev}</div>
+                      </td>
+                      <td>
+                        <span class="ar">${d.gulf}</span>
+                        <div class="tr">${d.trGulf}</div>
+                      </td>
+                      <td>${audioBtn(d.msa, '')}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
 
     <div class="doc-block">
       <div class="card-hd">
