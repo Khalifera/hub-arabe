@@ -176,7 +176,7 @@ function renderPath() {
     const sTotal = sUnits.reduce((a, u) => a + u.lessons.length, 0);
     const sDone = sUnits.reduce((a, u) => a + u.lessons.filter(l => doneMap[l.id]).length, 0);
     const isOn = s.id === activeSec;
-    return `<button type="button" role="tab" aria-selected="${isOn}" class="sec-tab${isOn ? ' on' : ''}" onclick="setActiveSection(${s.id})">
+    return `<button type="button" role="tab" aria-selected="${isOn}" data-sec="${s.id}" class="sec-tab${isOn ? ' on' : ''}" onclick="setActiveSection(${s.id})">
       <span class="sec-tab-top"><b>${s.tag}</b><span class="meta-count">${sDone}/${sTotal}</span></span>
       <span class="sec-tab-sub">${s.title.split(':')[0]}</span>
     </button>`;
@@ -191,16 +191,21 @@ function renderPath() {
       const embHtml = isDone
         ? `<span class="node-star">${iconSvg('check', 'ico node-ico')}</span>`
         : (l.emblemIcon ? iconSvg(l.emblemIcon, 'ico node-ico') : `<span class="ar node-emb">${l.emblem}</span>`);
-      return `<div class="path-node-wrap" style="--ox:${ox}px">
-        ${isCur ? '<div class="node-float">Começar</div>' : ''}
-        <button type="button" class="path-node${isDone ? ' done' : ''}${isCur ? ' current' : ''}" onclick="openUnitLesson(${u.id}, ${i})" aria-label="${escAttr(u.title + ': ' + l.title)}">
+      const btnHtml = `<button type="button" class="path-node${isDone ? ' done' : ''}${isCur ? ' current' : ''}" onclick="openUnitLesson(${u.id}, ${i})" aria-label="${escAttr(u.title + ': ' + l.title)}">
           ${embHtml}
-        </button>
+        </button>`;
+      const nodeHtml = isCur
+        ? `<div class="node-cur-ring"><svg class="node-rub-star" viewBox="0 0 92 92" fill="none" aria-hidden="true"><rect x="19" y="19" width="54" height="54" rx="5" stroke="currentColor" stroke-width="1.35" stroke-opacity="0.72"/><rect x="19" y="19" width="54" height="54" rx="5" transform="rotate(45 46 46)" stroke="currentColor" stroke-width="1.35" stroke-opacity="0.52"/></svg>${btnHtml}</div>`
+        : btnHtml;
+      return `<div class="path-node-wrap${isCur ? ' is-cur' : ''}" style="--ox:${ox}px">
+        ${isCur ? '<div class="node-float">Começar</div>' : ''}
+        ${nodeHtml}
         <span class="node-lbl" dir="ltr">${l.title.replace(/([\u0600-\u06FF\u064B-\u065F]+)/g, '<bdi class="ar-inline">$1</bdi>')}</span>
       </div>`;
     }).join('');
 
     return `<article class="unit-card ${u.cls}">
+      <div class="zellij-strip" aria-hidden="true"></div>
       <header class="unit-hd">
         <div>
           <div class="unit-tag">${u.tag} · ${uDone}/${u.lessons.length} lições</div>
@@ -219,13 +224,22 @@ function renderPath() {
 
   pc.innerHTML = `
     <div class="path-hero">
-      <div class="path-hero-top">
-        <div>
+      <div class="path-hero-arch-row">
+        <div class="hero-arch" aria-hidden="true">
+          <svg viewBox="0 0 84 96" fill="none">
+            <path d="M12 94 V47 C12 24 27 12 42 5 C57 12 72 24 72 47 V94" stroke="var(--gold)" stroke-width="1.7" fill="var(--ac-bg)"/>
+            <path d="M18 94 V48 C18 28 30 18 42 12 C54 18 66 28 66 48 V94" stroke="var(--gold)" stroke-width="0.9" stroke-opacity="0.52"/>
+            <line x1="5" y1="94" x2="79" y2="94" stroke="var(--gold)" stroke-width="1.3"/>
+            <circle cx="42" cy="19" r="2" fill="var(--gold)" fill-opacity="0.72"/>
+          </svg>
+          <span class="hero-arch-glyph ar">ب</span>
+        </div>
+        <div class="hero-copy">
           <div class="ar ar-lg hero-ar">أَهْلًا وَسَهْلًا!</div>
           <h2>Sua trilha de árabe</h2>
-          <p class="muted-txt">18 unidades em 3 seções progressivas (216 lições) — do zero absoluto até diálogos reais.</p>
+          <p class="muted-txt">18 unidades em 3 seções progressivas (216 lições) — do traço inicial da escrita até diálogos reais.</p>
+          <button type="button" class="bp bp-hero" onclick="startQuickSprint()">Sessão rápida (+25 XP)</button>
         </div>
-        <button type="button" class="bp bp-hero" onclick="startQuickSprint()">Sessão rápida (+25 XP)</button>
       </div>
     </div>
     ${secTabsHtml}
