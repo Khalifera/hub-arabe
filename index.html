@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" id="metaTheme" content="#0e0f12"/>
+<title>Hub de Árabe — v1.0 (MSA + Fala)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<a href="#mainContent" class="skip-link">Pular para o conteúdo principal</a>
+<div id="navBd" class="nav-bd" aria-hidden="true" onclick="togNav(false)"></div>
+
+<!-- Slide-over Module Drawer -->
+<aside id="sideNav" aria-label="Navegação de módulos" aria-hidden="true">
+  <div class="drawer-hd">
+    <div class="brand">
+      <span class="brand-mark ar" aria-hidden="true">ع</span>
+      <span class="brand-name">Hub de Árabe</span>
+    </div>
+    <button class="icon-btn" type="button" aria-label="Fechar menu" onclick="togNav(false)">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="nav-label">Módulos</div>
+  <div id="modList"></div>
+
+  <div class="side-foot">
+    <div class="nav-label">Atalhos</div>
+    <button class="var-quick var-quick-primary" type="button" onclick="openLab('builder')">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>Laboratório de Árabe</span>
+    </button>
+    <button class="var-quick" type="button" onclick="openTool('alpha')">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Tabela do Alfabeto (28)</span>
+    </button>
+    <button class="var-quick" type="button" onclick="openTool('vocab')">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Vocabulário MSA + Fala</span>
+    </button>
+  </div>
+</aside>
+
+<main id="mainContent">
+  <!-- Slim Sticky Top Bar -->
+  <header class="bar">
+    <div class="bar-left">
+      <button id="navTrigger" class="nav-trigger" type="button" aria-label="Escolher módulo" aria-expanded="false" aria-controls="sideNav" onclick="togNav(true)">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span id="modTag">MÓDULO 1</span>
+      </button>
+      <span class="bar-sep" aria-hidden="true">/</span>
+      <h1 id="modHeading" class="bar-heading">O Alfabeto e as 4 Formas</h1>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Áreas do Hub">
+      <button class="tb on" type="button" role="tab" aria-selected="true" aria-controls="vStudy" id="tStudy" onclick="setTab('study')">Teoria</button>
+      <button class="tb" type="button" role="tab" aria-selected="false" aria-controls="vLab" id="tLab" onclick="setTab('lab')">Laboratório</button>
+      <button class="tb" type="button" role="tab" aria-selected="false" aria-controls="vTools" id="tTools" onclick="setTab('tools')">Ferramentas</button>
+    </div>
+
+    <div class="bar-util">
+      <button class="ghost-btn" type="button" onclick="openLab('builder')" title="Abrir Laboratório de Árabe">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Lab</span>
+      </button>
+      <button class="icon-btn" type="button" id="btnTheme" onclick="togTheme()" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span id="themeLbl" class="sr-only">Claro</span>
+      </button>
+      <button class="icon-btn" type="button" onclick="window.print()" aria-label="Imprimir em PDF" title="Imprimir / PDF">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- ==================== TEORIA ==================== -->
+    <section id="vStudy" class="study-wrap" role="tabpanel" aria-labelledby="tStudy">
+      <div class="lesson-rail" id="lessonBar" aria-label="Lições do módulo"></div>
+
+      <div class="study-doc">
+        <div class="study-head">
+          <h2 id="lTitle">1. Direção RTL, as 4 Formas e as 6 "Teimosas"</h2>
+          <div class="subtabs" role="tablist" aria-label="Seções da lição">
+            <button class="st on" type="button" role="tab" aria-selected="true" aria-controls="sp_concept" id="st_concept" data-sp="concept" onclick="setStudyPane('concept')">Conceito</button>
+            <button class="st" type="button" role="tab" aria-selected="false" aria-controls="sp_rules" id="st_rules" data-sp="rules" onclick="setStudyPane('rules')">Regras &amp; Formas</button>
+            <button class="st" type="button" role="tab" aria-selected="false" aria-controls="sp_example" id="st_example" data-sp="example" onclick="setStudyPane('example')">Exemplo Guiado</button>
+            <button class="st" type="button" role="tab" aria-selected="false" aria-controls="sp_practice" id="st_practice" data-sp="practice" onclick="setStudyPane('practice')">Praticar</button>
+          </div>
+        </div>
+
+        <div id="sp_concept" class="study-pane on" role="tabpanel" aria-labelledby="st_concept">
+          <div id="lVisual" class="word-stage"></div>
+          <div class="lb" id="lBody"></div>
+          <div id="lSpoken" class="spoke-box"></div>
+          <div class="trap">
+            <svg class="ico trap-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div><strong class="trap-lbl">Pegadinha clássica:</strong> <span id="tTxt"></span></div>
+          </div>
+        </div>
+
+        <div id="sp_rules" class="study-pane" role="tabpanel" aria-labelledby="st_rules">
+          <div class="doc-block">
+            <h3>Regras &amp; Estruturas</h3>
+            <div class="eq-list" id="fBox"></div>
+          </div>
+          <div class="doc-block">
+            <h3>Roteiro de Estudo</h3>
+            <ol id="sList"></ol>
+          </div>
+        </div>
+
+        <div id="sp_example" class="study-pane" role="tabpanel" aria-labelledby="st_example">
+          <div class="doc-block">
+            <div class="card-hd">
+              <h3>Desafio Guiado</h3>
+              <button class="bs" type="button" id="btnExTog" onclick="togExSol()">Mostrar / Ocultar</button>
+            </div>
+            <div id="exEn" class="ex-en"></div>
+            <div id="exVisual" class="word-stage"></div>
+            <div id="exNav" class="ex-nav">
+              <span id="exStepLbl" class="ex-step-badge">Início (0/3)</span>
+              <div class="row">
+                <button class="bs" type="button" id="exPrev" onclick="stepEx(-1)">Anterior</button>
+                <button class="bp" type="button" id="exNext" onclick="stepEx(1)">Próximo passo</button>
+                <button class="bs" type="button" onclick="setExStep(EX_MAX)">Ver tudo</button>
+              </div>
+            </div>
+            <div id="exSol" class="exb"></div>
+          </div>
+        </div>
+
+        <div id="sp_practice" class="study-pane" role="tabpanel" aria-labelledby="st_practice"></div>
+      </div>
+    </section>
+
+    <!-- ==================== LABORATÓRIO ==================== -->
+    <section id="vLab" class="gen-wrap is-hidden" role="tabpanel" aria-labelledby="tLab">
+      <div class="wb">
+        <aside class="wb-side" aria-label="Controles do laboratório">
+          <div class="insp-top">
+            <h3 id="labTitle">Laboratório</h3>
+            <span id="labScore" class="score-pill">0/0</span>
+          </div>
+          <label>
+            <span>Modo de Treino</span>
+            <select id="labMode" onchange="setLabMode(this.value)">
+              <option value="builder">Construtor de Palavras (4 Formas)</option>
+              <option value="quiz">Quiz de Alfabeto &amp; Formas</option>
+              <option value="reading">Leitura com/sem Harakat</option>
+              <option value="draw">Caderno de Caligrafia (RTL)</option>
+              <option value="roots">Explorador de Raízes (3 Letras)</option>
+            </select>
+          </label>
+          <div id="labCtrls" class="ctrls"></div>
+        </aside>
+
+        <div class="wb-main">
+          <div id="labBanner" class="val-banner ok" role="status" aria-live="polite"></div>
+          <div id="labStage" class="col"></div>
+          <div id="labCrit"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FERRAMENTAS ==================== -->
+    <section id="vTools" class="tools-wrap is-hidden" role="tabpanel" aria-labelledby="tTools">
+      <div class="tools-nav">
+        <div class="tools-title">Referência &amp; Ferramentas</div>
+        <div class="subtabs" role="tablist" aria-label="Seções de ferramentas">
+          <button class="st on" type="button" role="tab" aria-selected="true" aria-controls="tAlpha" id="bAlpha" onclick="setScope('alpha')">Alfabeto 28</button>
+          <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tVocab" id="bVocab" onclick="setScope('vocab')">Vocabulário</button>
+          <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tHarak" id="bHarak" onclick="setScope('harak')">Harakat &amp; Sinais</button>
+          <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tAnlz" id="bAnlz" onclick="setScope('anlz')">Analisador</button>
+          <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tChk" id="bChk" onclick="setScope('chk')">Checklist (<span id="mProg">0%</span>)</button>
+        </div>
+      </div>
+
+      <div id="tAlpha" class="col" role="tabpanel" aria-labelledby="bAlpha">
+        <div class="tip-grid">
+          <div class="tip-box"><b>Direção RTL:</b> o árabe se lê e escreve sempre da <b>direita para a esquerda</b>.</div>
+          <div class="tip-box"><b>6 Teimosas:</b> <span class="ar ar-inline">ا د ذ ر ز و</span> conectam só à <b>direita</b> — nunca à esquerda.</div>
+          <div class="tip-box"><b>Solares × Lunares:</b> nas 14 letras solares, o <span class="ar ar-inline">ل</span> de <span class="ar ar-inline">الـ</span> se assimila (<span class="ar ar-inline">الشَّمْس</span> = ash-shams).</div>
+        </div>
+        <div class="doc-block">
+          <div class="card-hd">
+            <h3>As 28 Letras do Alfabeto Árabe</h3>
+            <span class="meta-count" id="alphaCount">28 de 28 letras</span>
+          </div>
+          <div class="ctrl-grid vars-filter">
+            <label><span>Buscar</span><input id="alphaSearch" type="search" autocomplete="off" placeholder="Ex: baa, ain, gutural, د, teimosa…" oninput="renderAlphaTable()"/></label>
+            <label><span>Filtro</span><select id="alphaFlt" onchange="renderAlphaTable()">
+              <option value="all">Todas (28)</option>
+              <option value="nonconn">6 Teimosas (não ligam à esq.)</option>
+              <option value="sun">14 Letras Solares</option>
+              <option value="moon">14 Letras Lunares</option>
+              <option value="enfatica">Enfáticas (ص ض ط ظ)</option>
+              <option value="gutural">Guturais / Garganta</option>
+            </select></label>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nome</th>
+                  <th class="th-ar">Isolada</th>
+                  <th class="th-ar">Inicial</th>
+                  <th class="th-ar">Medial</th>
+                  <th class="th-ar">Final</th>
+                  <th>Som / Dica</th>
+                  <th>Áudio</th>
+                </tr>
+              </thead>
+              <tbody id="alphaTbl"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="tVocab" class="col is-hidden" role="tabpanel" aria-labelledby="bVocab">
+        <div class="doc-block">
+          <div class="card-hd">
+            <h3>Vocabulário Essencial (MSA + Nota de Conversação)</h3>
+            <div class="row">
+              <label class="inline-chk"><input id="vocabHarak" type="checkbox" checked onchange="renderVocabTable()"/><span>Mostrar Harakat</span></label>
+              <span class="meta-count" id="vocabCount">0 palavras</span>
+            </div>
+          </div>
+          <div class="ctrl-grid vars-filter">
+            <label><span>Buscar</span><input id="vocabSearch" type="search" autocomplete="off" placeholder="Ex: água, obrigado, marhaba, كتاب…" oninput="renderVocabTable()"/></label>
+            <label><span>Categoria</span><select id="vocabCat" onchange="renderVocabTable()">
+              <option value="all">Todas</option>
+              <option value="cumprimentos">Cumprimentos &amp; Cortesia</option>
+              <option value="pessoas">Pessoas &amp; Pronomes</option>
+              <option value="lugares">Casa &amp; Lugares</option>
+              <option value="comida">Café &amp; Comida</option>
+              <option value="verbos">Verbos Essenciais</option>
+              <option value="adjetivos">Adjetivos &amp; Perguntas</option>
+              <option value="numeros">Números (0–10+)</option>
+            </select></label>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="th-ar-lg">Árabe (MSA)</th>
+                  <th>Transliteração</th>
+                  <th>Português</th>
+                  <th>Na Conversação</th>
+                  <th>Áudio</th>
+                </tr>
+              </thead>
+              <tbody id="vocabTbl"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="tHarak" class="col is-hidden" role="tabpanel" aria-labelledby="bHarak">
+        <div class="doc-block">
+          <h3>Harakat (Vogais Curtas) &amp; Sinais Ortográficos</h3>
+          <div id="harakGrid" class="g3"></div>
+        </div>
+      </div>
+
+      <div id="tAnlz" class="col is-hidden" role="tabpanel" aria-labelledby="bAnlz">
+        <div class="doc-block">
+          <h3>Analisador de Palavras Árabes (RTL)</h3>
+          <p class="muted-txt">Cole ou clique em um exemplo para separar cada letra, descobrir sua forma contextual real e ler a transliteração.</p>
+          <div class="row">
+            <input id="anlzInput" class="ar-input" type="text" dir="rtl" value="كِتَابٌ" placeholder="اكتب كلمة عربية..." oninput="runAnalyzer()"/>
+            <button class="bp" type="button" onclick="runAnalyzer()">Analisar</button>
+          </div>
+          <div class="row" id="anlzPresets"></div>
+          <div id="anlzOut" class="col"></div>
+        </div>
+      </div>
+
+      <div id="tChk" class="col is-hidden" role="tabpanel" aria-labelledby="bChk">
+        <div class="doc-block">
+          <div class="card-hd">
+            <h3>Checklist de Progresso</h3>
+            <div class="row"><span id="pTxt" class="ok">0%</span><button class="bs" type="button" onclick="openResetDlg()">Resetar</button></div>
+          </div>
+          <div class="pbar"><div id="pFill" class="pfill"></div></div>
+          <ul id="chkBox"></ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>Hub de Árabe v1.0 • Base MSA (Fusha) com notas práticas de conversação (Levantino / Egípcio). Áudio via síntese do navegador (ar-SA).</footer>
+  </div>
+</main>
+
+<dialog id="dlgReset" class="dlg" aria-labelledby="dlgResetTitle">
+  <h4 id="dlgResetTitle">Resetar progresso do Checklist?</h4>
+  <p>Isso vai desmarcar todos os 12 marcos concluídos salvos neste navegador.</p>
+  <div class="row dlg-actions">
+    <button class="bs" type="button" onclick="closeResetDlg()">Cancelar</button>
+    <button class="btn-dg" type="button" onclick="confirmRstChk()">Confirmar</button>
+  </div>
+</dialog>
+
+<script src="js/data-alphabet.js"></script>
+<script src="js/core.js"></script>
+<script src="js/lessons-mod1.js"></script>
+<script src="js/lessons-mod2.js"></script>
+<script src="js/lessons-mod3.js"></script>
+<script src="js/lessons-mod4.js"></script>
+<script src="js/practice.js"></script>
+<script src="js/lab.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
