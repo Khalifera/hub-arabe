@@ -142,8 +142,8 @@ function updHud(pulse = false) {
   }
 }
 
-// ==================== TRILHA PRINCIPAL (3 SEÇÕES / 18 UNIDADES / 108 LIÇÕES) ====================
-const NODE_OFFSETS = [0, 52, 76, 26, -42, -72, -16];
+// ==================== TRILHA PRINCIPAL (3 SEÇÕES / 18 UNIDADES / 216 LIÇÕES) ====================
+const NODE_OFFSETS = [0, 48, 72, 48, 0, -48, -72, -48];
 let ACTIVE_SECTION = null;
 
 function setActiveSection(secId) {
@@ -222,7 +222,7 @@ function renderPath() {
         <div>
           <div class="ar ar-lg hero-ar">أَهْلًا وَسَهْلًا!</div>
           <h2>Sua trilha de árabe</h2>
-          <p class="muted-txt">18 unidades em 3 seções progressivas (108 lições) — do zero absoluto até diálogos reais.</p>
+          <p class="muted-txt">18 unidades em 3 seções progressivas (216 lições) — do zero absoluto até diálogos reais.</p>
         </div>
         <button type="button" class="bp bp-hero" onclick="startQuickSprint()">Sessão rápida (+25 XP)</button>
       </div>
