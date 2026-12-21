@@ -52,7 +52,7 @@ window.UNITS.push(
       ]},
       { id: 'u7-l12', emblemIcon: 'star', emblem: '★', title: 'Revisão da Unidade 7', steps: [
         { type: 'audio_mc', prompt: 'Ouça:', ar: 'جَيِّدٌ', opts: ['Bom', 'Pequeno'], ans: 0, hint: 'jayyid.', explain: 'جَيِّدٌ = bom.' },
-        { type: 'mc', prompt: 'Qual letra marca a maioria das palavras femininas?', ar: '؟', opts: ['ة (tāʾ marbūṭa)', 'ر'], ans: 0, hint: 'Ex.: مَدِينَة, غُرْفَة, قَهْوَة.', explain: 'Unidade 7 concluída!' }
+        { type: 'mc', prompt: 'Qual letra marca a maioria das palavras femininas?', ar: '؟', opts: ['ة', 'ر'], ans: 0, hint: 'Ex.: مَدِينَة, غُرْفَة, قَهْوَة.', explain: 'ة (tāʾ marbūṭa) marca feminino — Unidade 7 concluída!' }
       ]}
     ]
   },
@@ -202,7 +202,7 @@ window.UNITS.push(
         { type: 'audio_mc', prompt: 'Ouça:', ar: 'كَيْفَ حَالُكَ؟', opts: ['Como você está?', 'Onde fica?'], ans: 0, hint: 'kayfa ḥāluka?', explain: 'Levante: kīfak? · Egito: izzayyak?' }
       ]},
       { id: 'u10-l9', emblem: 'لا', title: 'نَعَمْ (sim) e لَا (não)', steps: [
-        { type: 'mc', prompt: 'Qual significa “não”?', ar: 'لا', opts: ['لَا (lā)', 'نَعَمْ (naʿam)'], ans: 0, hint: 'Ligadura Lām + Alif.', explain: 'لَا = não · نَعَمْ = sim.' }
+        { type: 'mc', prompt: 'Qual palavra significa “não”?', ar: '؟', opts: ['لَا', 'نَعَمْ'], ans: 0, hint: 'Ligadura Lām + Alif.', explain: 'لَا (lā) = não · نَعَمْ (naʿam) = sim.' }
       ]},
       { id: 'u10-l10', emblem: 'س', title: 'مَعَ السَّلَامَةِ (tchau)', steps: [
         { type: 'audio_mc', prompt: 'Ouça:', ar: 'مَعَ السَّلَامَةِ', opts: ['Tchau', 'Bom dia'], ans: 0, hint: '“Vá com paz”.', explain: 'مَعَ السَّلَامَةِ = tchau.' }

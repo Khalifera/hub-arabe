@@ -61,7 +61,7 @@ window.UNITS.push(
     guideHtml: `<div class="concept-box"><b>Moldes:</b> <span class="ar ar-inline">مَـ...</span> = lugar · <span class="ar ar-inline">CāCiC</span> = agente.</div>`,
     lessons: [
       { id: 'u14-l1', emblemIcon: 'root', emblem: 'ك', title: 'ك-ت-ب: verbo e livro', steps: [
-        { type: 'mc', prompt: 'O que têm em comum كَتَبَ e كِتَابٌ?', ar: 'كِتَابٌ', opts: ['Raiz ك-ت-ب (escrever)', 'São lugares'], ans: 0, hint: 'As 3 consoantes ك ت ب.', explain: 'Ambas nascem da ideia de escrever.' }
+        { type: 'mc', prompt: 'O que têm em comum كَتَبَ e كِتَابٌ?', ar: 'كِتَابٌ', opts: ['A ideia de escrever', 'São nomes de lugares'], ans: 0, hint: 'As 3 consoantes ك ت ب.', explain: 'Ambas nascem da raiz ك-ت-ب (escrever).' }
       ]},
       { id: 'u14-l2', emblemIcon: 'root', emblem: 'ك', title: 'ك-ت-ب: كَاتِبٌ e مَكْتَبَةٌ', steps: [
         { type: 'teach', tag: 'Família completa', title: 'Biblioteca / livraria', ar: 'مَكْتَبَةٌ', tr: 'maktaba', pt: 'Biblioteca / livraria', cta: 'Praticar' },
@@ -83,16 +83,16 @@ window.UNITS.push(
         { type: 'audio_mc', prompt: 'Ouça:', ar: 'مَعْلُومَاتٌ', opts: ['Informações', 'Bebidas'], ans: 0, hint: 'Raiz ع-ل-م.', explain: 'مَعْلُومَاتٌ = informações.' }
       ]},
       { id: 'u14-l8', emblemIcon: 'root', emblem: 'ش', title: 'ش-ر-ب: bebida', steps: [
-        { type: 'mc', prompt: 'Qual raiz gera شَرِبَ e شَرَابٌ?', ar: 'شَرَابٌ', opts: ['ش-ر-ب (beber)', 'س-ل-م (paz)'], ans: 0, hint: 'Olhe as 3 consoantes.', explain: 'ش-ر-ب = beber.' }
+        { type: 'mc', prompt: 'Qual raiz gera شَرِبَ e شَرَابٌ?', ar: 'شَرَابٌ', opts: ['ش-ر-ب', 'س-ل-م'], ans: 0, hint: 'Olhe as 3 consoantes.', explain: 'ش-ر-ب = beber.' }
       ]},
       { id: 'u14-l9', emblemIcon: 'root', emblem: 'ع', title: 'ع-م-ل: trabalho e oficina', steps: [
         { type: 'mc', prompt: 'O que é مَعْمَلٌ?', ar: 'مَعْمَلٌ', opts: ['Laboratório / oficina', 'Biblioteca'], ans: 0, hint: 'مَـ (lugar) + ع-م-ل.', explain: 'Lugar onde se faz.' }
       ]},
       { id: 'u14-l10', emblem: 'م', title: 'Molde de lugar (مَـ)', steps: [
-        { type: 'mc', prompt: 'Qual prefixo costuma indicar “lugar”?', ar: 'مَكْتَبٌ', opts: ['مَـ (ma-)', 'أَـ (a-)'], ans: 0, hint: 'Veja مَكْتَب e مَدْرَسَة.', explain: 'مَـ indica lugar.' }
+        { type: 'mc', prompt: 'Qual prefixo costuma indicar “lugar”?', ar: 'مَكْتَبٌ', opts: ['مَـ', 'أَـ'], ans: 0, hint: 'Veja مَكْتَب e مَدْرَسَة.', explain: 'مَـ (ma-) indica lugar.' }
       ]},
       { id: 'u14-l11', emblem: 'ك', title: 'Molde de agente (CāCiC)', steps: [
-        { type: 'mc', prompt: 'Qual molde indica quem pratica a ação?', ar: 'كَاتِبٌ', opts: ['CāCiC (كَاتِبٌ)', 'maCCaC (مَكْتَبٌ)'], ans: 0, hint: 'Alif após a 1ª letra.', explain: 'Você agora decodifica palavras inéditas!' }
+        { type: 'mc', prompt: 'Qual molde indica quem pratica a ação?', ar: 'كَاتِبٌ', opts: ['CāCiC', 'maCCaC'], ans: 0, hint: 'Alif após a 1ª letra (ex.: كَاتِبٌ).', explain: 'CāCiC (como كَاتِبٌ) = quem faz a ação.' }
       ]},
       { id: 'u14-l12', emblemIcon: 'star', emblem: '★', title: 'Revisão da Unidade 14', steps: [
         { type: 'mc', prompt: 'Qual palavra NÃO é da raiz ك-ت-ب?', ar: '؟', opts: ['مَطْعَمٌ', 'مَكْتَبٌ', 'كَاتِبٌ'], ans: 0, hint: 'Procure ك ت ب.', explain: 'مَطْعَمٌ vem de ط-ع-م (comida).' }
@@ -171,7 +171,7 @@ window.UNITS.push(
         { type: 'audio_mc', prompt: 'Ouça:', ar: 'ذَهَبَ', opts: ['Ele foi', 'Ele estudou'], ans: 0, hint: 'dhahaba.', explain: 'ذَهَبَ = ele foi.' }
       ]},
       { id: 'u16-l5', emblem: 'ر', title: 'Na fala: رَاح (foi)', steps: [
-        { type: 'mc', prompt: 'Qual verbo significa “ir” na conversa cotidiana?', ar: 'رَاح', opts: ['رَاح (rāḥ)', 'كَتَب (katab)'], ans: 0, hint: 'Egito e Levante.', explain: 'رَاح (rāḥ) = ir.' }
+        { type: 'mc', prompt: 'Qual verbo significa “ir” na conversa cotidiana?', ar: '؟', opts: ['رَاح', 'كَتَب'], ans: 0, hint: 'Egito e Levante.', explain: 'رَاح (rāḥ) = ir · كَتَب (katab) = escrever.' }
       ]},
       { id: 'u16-l6', emblemIcon: 'clock', emblem: 'أ', title: 'Ontem + passado', steps: [
         { type: 'tile', prompt: 'Monte “Ontem eu estudei”:', ar: 'أَمْسِ', tiles: ['أَمْسِ', 'دَرَسْتُ', 'غَدًا'], answer: ['أَمْسِ', 'دَرَسْتُ'], hint: 'Comece com أَمْسِ.', explain: 'أَمْسِ دَرَسْتُ!' }
@@ -186,7 +186,7 @@ window.UNITS.push(
         { type: 'mc', prompt: 'Perguntar “Você bebeu café?” (mulher):', ar: '؟', opts: ['هَلْ شَرِبْتِ قَهْوَةً؟', 'هَلْ شَرِبْتُ قَهْوَةً؟'], ans: 0, hint: 'Kasra em ـتِ.', explain: 'هَلْ شَرِبْتِ قَهْوَةً؟' }
       ]},
       { id: 'u16-l10', emblem: 'أ', title: 'Presente × Passado', steps: [
-        { type: 'mc', prompt: 'Qual marca “eu” no passado?', ar: '؟', opts: ['ـتُ (fim)', 'أَـ (início)'], ans: 0, hint: 'Passado vai no fim.', explain: 'أَـ = presente · ـتُ = passado.' }
+        { type: 'mc', prompt: 'Qual marca “eu” no passado?', ar: '؟', opts: ['Sufixo ـتُ no fim', 'Prefixo أَـ no início'], ans: 0, hint: 'Passado vai no final da palavra.', explain: 'أَـ (início) = presente · ـتُ (fim) = passado.' }
       ]},
       { id: 'u16-l11', emblem: 'س', title: 'Narrando seu dia', steps: [
         { type: 'mc', prompt: 'Traduza: ذَهَبْتُ إِلَى السُّوقِ', ar: 'السُّوقِ', opts: ['Fui ao mercado', 'Estou no café'], ans: 0, hint: 'ذَهَبْتُ = fui.', explain: 'Fui ao mercado!' }

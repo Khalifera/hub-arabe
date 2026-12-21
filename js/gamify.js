@@ -254,10 +254,16 @@ function openUnitLesson(unitId, lIdx) {
   if (!u) return;
   const l = u.lessons[lIdx];
   if (!l) return;
-  const steps = [];
-  if (l.intro) steps.push({ type: 'intro', ...l.intro, title: l.title });
-  (l.steps || []).forEach(s => steps.push(s));
-  launchPlayer({ title: `${u.tag}: ${l.title}`, lessonId: l.id, reward: 20, steps });
+  const steps = typeof buildLessonSteps === 'function'
+    ? buildLessonSteps(u, l, lIdx)
+    : [...(l.intro ? [{ type: 'intro', ...l.intro, title: l.title }] : []), ...(l.steps || [])];
+  launchPlayer({
+    title: `${u.tag}: ${l.title}`,
+    shortTitle: `${u.tag} · Lição ${lIdx + 1}`,
+    lessonId: l.id,
+    reward: 20,
+    steps
+  });
 }
 
 function startQuickSprint() {
@@ -271,11 +277,20 @@ function startQuickSprint() {
 // ==================== PLAYER INTERATIVO (TELA FOCADA ESTILO DUOLINGO) ====================
 let PLAYER = null;
 
-function launchPlayer({ title, steps, reward = 20, lessonId = null, isSprint = false, isMistakeReview = false }) {
+function launchPlayer({ title, shortTitle = '', steps, reward = 20, lessonId = null, isSprint = false, isMistakeReview = false }) {
   unlockAudioCtx();
-  const list = (steps || []).map(s => ({ ...s }));
+  const list = (steps || []).map(s => {
+    const copy = { ...s };
+    if ((copy.type === 'mc' || copy.type === 'audio_mc') && Array.isArray(copy.opts) && copy.opts.length > 1) {
+      const correctTxt = copy.opts[copy.ans];
+      const shuf = shuffle(copy.opts);
+      copy.opts = shuf;
+      copy.ans = shuf.indexOf(correctTxt);
+    }
+    return copy;
+  });
   const totalQ = list.filter(s => s.type !== 'intro' && s.type !== 'teach').length;
-  PLAYER = { title, steps: list, reward, lessonId, isSprint, isMistakeReview, idx: 0, ok: 0, totalQ, answered: false, lastOk: false, tiles: [], hintShown: false };
+  PLAYER = { title, shortTitle: shortTitle || title, steps: list, reward, lessonId, isSprint, isMistakeReview, idx: 0, ok: 0, totalQ, answered: false, lastOk: false, tiles: [], hintShown: false };
   const ov = $('playerOverlay');
   if (ov) { ov.classList.remove('is-hidden'); ov.style.display = 'flex'; }
   document.body.style.overflow = 'hidden';
@@ -377,7 +392,7 @@ function renderPlayer() {
     body = `<div class="player-card">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
         <div class="row" style="gap:6px"><span class="pill">${isListen ? `${iconSvg('headphones', 'ico ico-xs')}<span>Escute e escolha</span>` : 'Escolha a resposta'}</span>${retryPill}</div>
-        <span class="q-src">${PLAYER.title}</span>
+        <span class="q-src">${PLAYER.shortTitle || PLAYER.title}</span>
       </div>
       <h2 class="player-q">${step.prompt}</h2>
       ${step.ar && step.ar !== '؟' ? `<div class="word-stage">
@@ -401,7 +416,7 @@ function renderPlayer() {
       return `<button type="button" class="word-tile${used ? ' ghost' : ''}" ${used || PLAYER.answered ? 'disabled' : ''} onclick="playerPickTile(${i})"><span class="ar ar-md">${t}</span></button>`;
     }).join('');
     body = `<div class="player-card">
-      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><div class="row" style="gap:6px"><span class="pill">Monte a palavra (RTL)</span>${retryPill}</div><span class="q-src">${PLAYER.title}</span></div>
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><div class="row" style="gap:6px"><span class="pill">Monte a palavra (RTL)</span>${retryPill}</div><span class="q-src">${PLAYER.shortTitle || PLAYER.title}</span></div>
       <h2 class="player-q">${step.prompt}</h2>
       <div class="word-stage">
         ${hasArAudio ? `<div style="text-align:center">${audioPair(step.ar)}</div>` : ''}
@@ -416,7 +431,7 @@ function renderPlayer() {
     </div>`;
   } else if (step.type === 'input') {
     body = `<div class="player-card">
-      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><div class="row" style="gap:6px"><span class="pill">Digite a resposta</span>${retryPill}</div><span class="q-src">${PLAYER.title}</span></div>
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><div class="row" style="gap:6px"><span class="pill">Digite a resposta</span>${retryPill}</div><span class="q-src">${PLAYER.shortTitle || PLAYER.title}</span></div>
       <h2 class="player-q">${step.prompt}</h2>
       <div class="word-stage">
         <div class="stage-hero">

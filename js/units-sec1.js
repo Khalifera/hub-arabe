@@ -40,40 +40,55 @@ window.UNITS = [
       {
         id: 'u1-l1', emblem: 'د', title: 'Direção RTL e o som د',
         steps: [
-          { type: 'teach', tag: '1ª letra', title: 'Começando do zero', ar: 'د', tr: 'd (Dāl)', pt: 'Som de “d” como em dado', mnemonic: 'O árabe se lê ← da direita para a esquerda. د parece um pequeno bumerangue aberto para a esquerda: curva de “dado”.', spoken: 'Ela é “teimosa”: pode ligar pela direita, mas nunca dá a mão para a esquerda.', cta: 'Praticar د' },
-          { type: 'mc', prompt: 'Em qual direção lemos uma palavra em árabe?', ar: 'د', opts: ['Da direita para a esquerda', 'Da esquerda para a direita'], ans: 0, hint: 'Lembre da seta ← no cartão anterior.', explain: 'Todo texto árabe vai da direita para a esquerda (RTL).' },
-          { type: 'mc', prompt: 'A letra د se conecta com a letra seguinte à esquerda?', ar: 'د', opts: ['Não, é teimosa', 'Sim, sempre'], ans: 0, hint: 'Ela prefere ficar separada do lado esquerdo.', explain: 'د nunca liga à esquerda — deixa um pequeno espaço.' }
+          { type: 'teach', tag: '1ª letra', title: 'Começando do zero', ar: 'د', tr: 'd (Dāl)', pt: 'Som de “d” como em dado', mnemonic: 'O árabe se lê ← da direita para a esquerda. د parece um pequeno bumerangue aberto para a esquerda: curva de “dado”.', spoken: 'Ela é “teimosa”: pode ligar pela direita, mas nunca dá a mão para a esquerda.', cta: 'Praticar' },
+          { type: 'mc', prompt: 'Em qual direção lemos uma palavra em árabe?', ar: '؟', opts: ['Da direita para a esquerda', 'Da esquerda para a direita'], ans: 0, hint: 'Lembre da seta ← no cartão anterior.', explain: 'Todo texto árabe vai da direita para a esquerda (RTL).' },
+          { type: 'mc', prompt: 'A letra Dāl (som “d”) se conecta com a letra seguinte à esquerda?', ar: 'د', opts: ['Não, é teimosa', 'Sim, sempre'], ans: 0, hint: 'Ela prefere ficar separada do lado esquerdo.', explain: 'د nunca liga à esquerda — deixa um pequeno espaço.' },
+          { type: 'audio_mc', prompt: 'Ouça o som apresentado e escolha a letra correspondente:', ar: 'د', opts: ['د', 'ا', 'ر'], ans: 0, hint: 'Procure o pequeno bumerangue sentado na linha.', explain: 'د (Dāl) tem som de “d” seco, como em dado.' },
+          { type: 'mc', prompt: 'Qual som corresponde à letra abaixo?', ar: 'د', opts: ['Som de “d” (dado)', 'Som de “a” longo', 'Som de “b” (bola)'], ans: 0, hint: 'É a primeira consoante que você viu hoje.', explain: 'د = som de “d” (Dāl).' },
+          { type: 'mc', prompt: 'Qual imagem mental ajuda a lembrar do desenho de Dāl?', ar: '؟', opts: ['Pequeno bumerangue aberto para a esquerda', 'Traço reto em pé igual ao número 1'], ans: 0, hint: 'Pense numa curva baixa apoiada na linha.', explain: 'د lembra um bumerangue sentado na linha.' },
+          { type: 'mc', prompt: 'Por que existem pequenos espaços no meio de algumas palavras árabes?', ar: '؟', opts: ['Porque letras teimosas não ligam à esquerda', 'Por erro de digitação'], ans: 0, hint: 'Lembre do comportamento de Dāl.', explain: 'Letras teimosas sempre criam um corte visual à esquerda.' },
+          { type: 'mc', prompt: 'Em uma linha de texto árabe, qual lado você lê primeiro?', ar: '؟', opts: ['O lado direito', 'O lado esquerdo'], ans: 0, hint: 'O inverso do português.', explain: 'Começamos sempre pela direita (RTL).' },
+          { type: 'mc', prompt: 'Quantos pontos em cima ou embaixo tem a letra Dāl?', ar: 'د', opts: ['Nenhum ponto', '1 ponto embaixo', '2 pontos em cima'], ans: 0, hint: 'Observe bem o desenho acima.', explain: 'د (Dāl) não leva nenhum ponto.' },
+          { type: 'input', prompt: 'Digite a letra do nosso alfabeto que representa o som de د:', ar: 'د', accept: ['d', 'da', 'dal'], placeholder: 'Ex: d', hint: 'Como em “dado”.', explain: 'د (Dāl) equivale ao som de “d”!' }
         ]
       },
       {
         id: 'u1-l2', emblem: 'د', title: 'Treino auditivo: د',
         steps: [
-          { type: 'audio_mc', prompt: 'Ouça o som da letra e confirme qual é:', ar: 'دَا', opts: ['د (som d)', 'ا (som ā)'], ans: 0, hint: 'Ouça a consoante “d” no início.', explain: 'د (Dāl) tem som de “d” seco, como em dado.' },
-          { type: 'mc', prompt: 'Qual descrição combina com د (Dāl)?', ar: 'د', opts: ['Bumerangue sentado na linha', 'Traço reto em pé'], ans: 0, hint: 'Observe o formato angular de د.', explain: 'د é o pequeno bumerangue sentado na linha.' }
+          { type: 'teach', tag: 'Reforço sonoro', title: 'Memorizando som e forma', ar: 'دَا', tr: 'dā', pt: 'Som aberto de Dāl', mnemonic: 'Para treinar o ouvido sem confundir, ouça a sílaba aberta “dā” e associe ao pequeno bumerangue sentado na linha.', cta: 'Ouvir e praticar' },
+          { type: 'audio_mc', prompt: 'Ouça o som da letra e escolha qual é:', ar: 'دَا', opts: ['د', 'ا'], ans: 0, hint: 'Ouça a consoante “d” no início.', explain: 'د (Dāl) tem som de “d” seco, como em dado.' },
+          { type: 'mc', prompt: 'Qual descrição combina com a letra abaixo?', ar: 'د', opts: ['Bumerangue sentado na linha', 'Traço reto em pé'], ans: 0, hint: 'Observe o formato angular.', explain: 'د é o pequeno bumerangue sentado na linha.' },
+          { type: 'mc', prompt: 'A letra abaixo se liga à letra da direita ou da esquerda?', ar: 'د', opts: ['Apenas à direita', 'Apenas à esquerda'], ans: 0, hint: 'Ela é uma letra teimosa.', explain: 'د pode ligar à direita, mas nunca à esquerda.' },
+          { type: 'audio_mc', prompt: 'Escute novamente (tente também 0.7×) e aponte a letra correta:', ar: 'د', opts: ['د', 'ل', 'م'], ans: 0, hint: 'Letra baixa, curva para a esquerda, sem haste alta.', explain: 'د (Dāl) — som de “d”.' },
+          { type: 'mc', prompt: 'Qual é o nome tradicional desta letra?', ar: 'د', opts: ['Dāl', 'Alif', 'Bāʾ'], ans: 0, hint: 'O nome começa com o próprio som dela.', explain: 'Dāl (د)!' },
+          { type: 'mc', prompt: 'Qual é a direção correta ao ler várias letras árabes seguidas?', ar: '؟', opts: ['Direita → Esquerda', 'Esquerda → Direita'], ans: 0, hint: 'RTL (Right-to-Left).', explain: 'Todo texto árabe segue da direita para a esquerda.' },
+          { type: 'mc', prompt: 'Na fala cotidiana, o som de د costuma mudar para “dj” (como em “dia”)?', ar: 'د', opts: ['Não, é sempre “d” seco', 'Sim, vira “dj”'], ans: 0, hint: 'Som limpo como em “dado”.', explain: 'No árabe, د é sempre “d” seco.' },
+          { type: 'mc', prompt: 'Qual letra abaixo é exatamente o bumerangue sem ponto?', ar: '؟', opts: ['د', 'ب', 'ت'], ans: 0, hint: 'Sem nenhum ponto em cima ou embaixo.', explain: 'د (Dāl) não tem ponto.' },
+          { type: 'input', prompt: 'Escreva o som curto de Dāl (1 letra):', ar: 'د', accept: ['d', 'da'], placeholder: 'Ex: d', hint: 'Mesma consoante inicial de “dado”.', explain: 'د = “d”!' }
         ]
       },
       {
         id: 'u1-l3', emblem: 'ا', title: 'O traço longo ا e دَا',
         steps: [
-          { type: 'teach', tag: '2ª letra', title: 'Sua primeira vogal longa', ar: 'ا', tr: 'ā (Alif)', pt: 'Som de “a” longo', mnemonic: 'ا (Alif) é um traço reto em pé, igual ao número 1. Assim como د, ela não liga à esquerda.', cta: 'Praticar ا' },
-          { type: 'mc', prompt: 'Qual destes símbolos é ا (Alif)?', ar: '؟', opts: ['د', 'ا'], ans: 1, hint: 'Procure o traço reto em pé.', explain: 'ا (Alif) alonga o som “a”.' },
-          { type: 'teach', tag: 'Combinando (RTL)', title: 'Sua primeira sílaba', ar: 'دَا', tr: 'dā', pt: 'Som: “dá”', breakdown: [{ ar: 'د', tr: 'd', note: '1ª (direita)' }, { ar: 'ا', tr: 'ā', note: '2ª (esquerda)' }], mnemonic: 'Comece pela direita: د (“d”) + ا (“ā”) = دَا (dā).', cta: 'Ouvir دَا' },
-          { type: 'audio_mc', prompt: 'Ouça e escolha a sílaba correspondente:', ar: 'دَا', opts: ['دَا (dā)', 'ا (ā)'], ans: 0, hint: 'Ouça o “d” antes do “ā”.', explain: 'دَا lê-se “dā”.' }
+          { type: 'teach', tag: '2ª letra', title: 'Sua primeira vogal longa', ar: 'ا', tr: 'ā (Alif)', pt: 'Som de “a” longo', mnemonic: 'ا (Alif) é um traço reto em pé, igual ao número 1. Assim como د, ela não liga à esquerda.', cta: 'Praticar' },
+          { type: 'mc', prompt: 'Qual destes símbolos é Alif (som de “a” longo)?', ar: '؟', opts: ['د', 'ا'], ans: 1, hint: 'Procure o traço reto em pé.', explain: 'ا (Alif) alonga o som “a”.' },
+          { type: 'teach', tag: 'Combinando (RTL)', title: 'Sua primeira sílaba', ar: 'دَا', tr: 'dā', pt: 'Som: “dá”', breakdown: [{ ar: 'د', tr: 'd', note: '1ª (direita)' }, { ar: 'ا', tr: 'ā', note: '2ª (esquerda)' }], mnemonic: 'Comece pela direita: د (“d”) + ا (“ā”) = دَا (dā).', cta: 'Ouvir e praticar' },
+          { type: 'audio_mc', prompt: 'Ouça e escolha a sílaba correspondente:', ar: 'دَا', opts: ['دَا', 'ا'], ans: 0, hint: 'Ouça se há o som “d” antes da vogal aberta.', explain: 'دَا lê-se “dā”.' }
         ]
       },
       {
         id: 'u1-l4', emblem: 'ا', title: 'Contraste: د × ا',
         steps: [
-          { type: 'audio_mc', prompt: 'Ouça: é apenas vogal ا (ā) ou sílaba دَا (dā)?', ar: 'ا', opts: ['ا (ā)', 'دَا (dā)'], ans: 0, hint: 'Note se há consoante no começo.', explain: 'ا (Alif) é o som aberto “ā”.' },
-          { type: 'tile', prompt: 'Monte دَا da direita para a esquerda:', ar: 'دَا', tiles: ['د', 'ا'], answer: ['د', 'ا'], hint: 'Comece por د (direita) e depois ا.', explain: 'د + ا = دَا (dā).' }
+          { type: 'audio_mc', prompt: 'Ouça com atenção e escolha o que foi dito:', ar: 'ا', opts: ['ا', 'دَا'], ans: 0, hint: 'Note se há consoante no começo.', explain: 'ا (Alif) é o som aberto “ā”.' },
+          { type: 'tile', prompt: 'Monte a sílaba “dā” da direita para a esquerda:', ar: 'دَا', tiles: ['د', 'ا'], answer: ['د', 'ا'], hint: 'Comece pela consoante (direita) e depois a vogal longa.', explain: 'د + ا = دَا (dā).' }
         ]
       },
       {
         id: 'u1-l5', emblem: 'ر', title: 'O som ر e a palavra دَار',
         steps: [
-          { type: 'teach', tag: 'Nova letra', title: 'Escorregador abaixo da linha', ar: 'ر', tr: 'r (Rāʾ)', pt: 'Som de “r” vibrante de “caro”', mnemonic: 'Diferente de د (que senta na linha), ر desce abaixo dela como um escorregador. Também não liga à esquerda.', cta: 'Praticar ر' },
-          { type: 'mc', prompt: 'Qual letra abaixo é ر (Rāʾ)?', ar: '؟', opts: ['د', 'ا', 'ر'], ans: 2, hint: 'Procure a curva fina que desce abaixo da linha.', explain: 'ر (Rāʾ) tem som de “r” vibrante.' },
-          { type: 'teach', tag: 'Sua 1ª palavra real', title: 'Juntando 3 letras conhecidas', ar: 'دَار', tr: 'dār', pt: 'Lar / casa', breakdown: [{ ar: 'دَ', tr: 'da', note: '1ª (direita)' }, { ar: 'ا', tr: 'ā', note: '2ª (meio)' }, { ar: 'ر', tr: 'r', note: '3ª (esquerda)' }], mnemonic: 'Nenhuma das três se encosta porque د, ا e ر não ligam à esquerda!', cta: 'Ouvir دَار' }
+          { type: 'teach', tag: 'Nova letra', title: 'Escorregador abaixo da linha', ar: 'ر', tr: 'r (Rāʾ)', pt: 'Som de “r” vibrante de “caro”', mnemonic: 'Diferente de د (que senta na linha), ر desce abaixo dela como um escorregador. Também não liga à esquerda.', cta: 'Praticar' },
+          { type: 'mc', prompt: 'Qual letra abaixo é Rāʾ (som de “r” vibrante)?', ar: '؟', opts: ['د', 'ا', 'ر'], ans: 2, hint: 'Procure a curva fina que desce abaixo da linha.', explain: 'ر (Rāʾ) tem som de “r” vibrante.' },
+          { type: 'teach', tag: 'Sua 1ª palavra real', title: 'Juntando 3 letras conhecidas', ar: 'دَار', tr: 'dār', pt: 'Lar / casa', breakdown: [{ ar: 'دَ', tr: 'da', note: '1ª (direita)' }, { ar: 'ا', tr: 'ā', note: '2ª (meio)' }, { ar: 'ر', tr: 'r', note: '3ª (esquerda)' }], mnemonic: 'Nenhuma das três se encosta porque د, ا e ر não ligam à esquerda!', cta: 'Ouvir e praticar' }
         ]
       },
       {
@@ -93,8 +108,8 @@ window.UNITS = [
       {
         id: 'u1-l8', emblem: 'و', title: 'Contraste: دَار × دُور',
         steps: [
-          { type: 'audio_mc', prompt: 'Ouça com atenção: é دَار (dār) ou دُور (dūr)?', ar: 'دُور', opts: ['دَار (dār)', 'دُور (dūr)'], ans: 1, hint: 'Preste atenção na vogal arredondada “u”.', explain: 'دُور (dūr) usa و para alongar o som “u”.' },
-          { type: 'audio_mc', prompt: 'E agora?', ar: 'دَار', opts: ['دَار (dār — lar)', 'دُور (dūr — lares)'], ans: 0, hint: 'Vogal aberta “a”.', explain: 'دَار (dār) = lar / casa.' },
+          { type: 'audio_mc', prompt: 'Ouça com atenção e escolha a palavra correta:', ar: 'دُور', opts: ['دَار', 'دُور'], ans: 1, hint: 'Preste atenção na vogal arredondada “u”.', explain: 'دُور (dūr) usa و para alongar o som “u” (lares / casas).' },
+          { type: 'audio_mc', prompt: 'E agora, qual palavra você ouviu?', ar: 'دَار', opts: ['دَار', 'دُور'], ans: 0, hint: 'Vogal aberta “a”.', explain: 'دَار (dār) = lar / casa.' },
           { type: 'mc', prompt: 'Qual grupo só tem letras que NÃO ligam à esquerda?', ar: '؟', opts: ['د · ا · ر · و', 'ب · ت · ا'], ans: 0, hint: 'As 4 primeiras letras desta unidade.', explain: 'ا د ر و são 4 das 6 letras teimosas.' }
         ]
       },
@@ -118,7 +133,7 @@ window.UNITS = [
         steps: [
           { type: 'teach', tag: 'Mesmo barco, novos pontos', title: '2 pontos no teto', ar: 'ت', tr: 't (Tāʾ)', pt: 'Som de “t” como em tatu', mnemonic: 'Mesmo barco de ب, com 2 pontos em cima — 2 pontos no TETO = T!', cta: 'Comparar ب e ت' },
           { type: 'mc', prompt: 'Qual letra é Tāʾ (som de “t”)?', ar: '؟', opts: ['ب', 'ت'], ans: 1, hint: '2 pontos no Teto = T.', explain: 'ت tem 2 pontos em cima; ب tem 1 embaixo.' },
-          { type: 'audio_mc', prompt: 'Ouça o som da letra:', ar: 'تَا', opts: ['ت (tā)', 'ب (bā)'], ans: 0, hint: 'Consoante seca “t”.', explain: 'تَا (tā).' }
+          { type: 'audio_mc', prompt: 'Ouça o som da letra e escolha qual é:', ar: 'تَا', opts: ['ت', 'ب'], ans: 0, hint: 'Consoante seca “t” (2 pontos em cima).', explain: 'تَا (tā) — letra Tāʾ.' }
         ]
       },
       {
@@ -126,7 +141,7 @@ window.UNITS = [
         steps: [
           { type: 'audio_mc', prompt: 'Ouça e identifique:', ar: 'بَاب', opts: ['Porta', 'Lar', 'Casas'], ans: 0, hint: 'bāb.', explain: 'بَاب (bāb) = porta.' },
           { type: 'audio_mc', prompt: 'E esta?', ar: 'دُور', opts: ['Casas / lares', 'Porta'], ans: 0, hint: 'dūr (com و).', explain: 'دُور (dūr) = lares.' },
-          { type: 'mc', prompt: 'Quantas letras você já aprendeu nesta unidade?', ar: '٦', opts: ['6 (د ا ر و ب ت)', '3'], ans: 0, hint: 'Conte: د, ا, ر, و, ب, ت.', explain: 'مُمْتَاز! Você dominou suas 6 primeiras letras.' }
+          { type: 'mc', prompt: 'Quantas letras você já aprendeu nesta unidade?', ar: '٦', opts: ['6 letras', '3 letras'], ans: 0, hint: 'Conte: د, ا, ر, و, ب, ت.', explain: 'مُمْتَاز! Você dominou suas 6 primeiras letras: د ا ر و ب ت.' }
         ]
       }
     ]
@@ -148,12 +163,12 @@ window.UNITS = [
       { id: 'u2-l1', emblem: 'ن', title: 'ن (1 ponto na nuvem)', steps: [
         { type: 'teach', tag: 'Barco com 1 ponto cima', title: 'N de nuvem', ar: 'ن', tr: 'n (Nūn)', pt: 'Som de “n”', mnemonic: 'Tigela funda com 1 ponto em cima: 1 ponto na NUVEM = N.', cta: 'Praticar ن' },
         { type: 'mc', prompt: 'Qual barco tem 1 ponto em cima (N)?', ar: '؟', opts: ['ب', 'ت', 'ن'], ans: 2, hint: '1 ponto na Nuvem.', explain: 'ن = 1 cima (n); ب = 1 baixo (b); ت = 2 cima (t).' },
-        { type: 'audio_mc', prompt: 'Ouça o som da letra:', ar: 'نَا', opts: ['ن (nā)', 'ب (bā)'], ans: 0, hint: 'Som nasal “n”.', explain: 'نَا (nā).' }
+        { type: 'audio_mc', prompt: 'Ouça o som da letra e escolha qual é:', ar: 'نَا', opts: ['ن', 'ب'], ans: 0, hint: 'Som nasal “n” (1 ponto na nuvem).', explain: 'نَا (nā) — letra Nūn.' }
       ]},
       { id: 'u2-l2', emblem: 'ي', title: 'ي (2 pontos embaixo)', steps: [
-        { type: 'teach', tag: 'Vogal longa “i”', title: 'Não confunda com ت!', ar: 'ي', tr: 'y / ī (Yāʾ)', pt: 'Som de “i” longo ou “y”', mnemonic: 'No início e meio, يـ leva 2 pontos embaixo. Compare: تـ (2 cima) × يـ (2 baixo).', cta: 'Praticar ي' },
-        { type: 'mc', prompt: 'Qual a diferença entre تـ e يـ no meio da palavra?', ar: 'ـتـ · ـيـ', opts: ['يـ tem 2 pontos embaixo', 'يـ não tem pontos'], ans: 0, hint: 'Chão vs teto.', explain: 'تـ = 2 cima; يـ = 2 baixo.' },
-        { type: 'audio_mc', prompt: 'Ouça o som da letra:', ar: 'يَا', opts: ['ي (yā)', 'ت (tā)'], ans: 0, hint: 'Som aberto “ya”.', explain: 'يَا (yā).' }
+        { type: 'teach', tag: 'Vogal longa “i”', title: 'Não confunda com ت!', ar: 'ي', tr: 'y / ī (Yāʾ)', pt: 'Som de “i” longo ou “y”', mnemonic: 'No início e meio, يـ leva 2 pontos embaixo. Compare: تـ (2 cima) × يـ (2 baixo).', cta: 'Praticar' },
+        { type: 'mc', prompt: 'Onde ficam os 2 pontos de Yāʾ no meio da palavra?', ar: 'ـيـ', opts: ['Embaixo da linha', 'Em cima da linha'], ans: 0, hint: 'Compare com Tāʾ (que leva no teto).', explain: 'ـيـ tem 2 pontos embaixo; ـتـ tem 2 em cima.' },
+        { type: 'audio_mc', prompt: 'Ouça o som da letra e escolha qual é:', ar: 'يَا', opts: ['ي', 'ت'], ans: 0, hint: 'Som aberto “ya”.', explain: 'يَا (yā) — letra Yāʾ.' }
       ]},
       { id: 'u2-l3', emblem: 'ب', title: 'Palavra real: بَيْتٌ (casa)', steps: [
         { type: 'teach', tag: 'Combinando barcos', title: 'Casa', ar: 'بَيْتٌ', tr: 'bayt', pt: 'Casa', breakdown: [{ ar: 'بَ', tr: 'ba', note: '1 baixo' }, { ar: 'يْ', tr: 'y', note: '2 baixos' }, { ar: 'تٌ', tr: 't', note: '2 altos' }], mnemonic: '1 baixo (b) + 2 baixos (y) + 2 altos (t) = bayt!', spoken: 'Na fala urbana: bēt.', cta: 'Ouvir بَيْتٌ' },
@@ -162,12 +177,12 @@ window.UNITS = [
       ]},
       { id: 'u2-l4', emblem: 'ن', title: 'Palavra real: بِنْتٌ (menina)', steps: [
         { type: 'teach', tag: 'Só letras conhecidas', title: 'Menina / filha', ar: 'بِنْتٌ', tr: 'bint', pt: 'Menina / filha', breakdown: [{ ar: 'بِ', tr: 'bi', note: '1 baixo' }, { ar: 'نْ', tr: 'n', note: '1 alto' }, { ar: 'تٌ', tr: 't', note: '2 altos' }], mnemonic: 'bi + n + t = bint!', cta: 'Praticar' },
-        { type: 'audio_mc', prompt: 'Ouça: é بَيْتٌ (casa) ou بِنْتٌ (menina)?', ar: 'بِنْتٌ', opts: ['بِنْتٌ (menina)', 'بَيْتٌ (casa)'], ans: 0, hint: 'Perceba o som de “n” no meio.', explain: 'بِنْتٌ (bint) = menina / filha.' },
+        { type: 'audio_mc', prompt: 'Ouça e escolha a palavra correta:', ar: 'بِنْتٌ', opts: ['بِنْتٌ', 'بَيْتٌ'], ans: 0, hint: 'Perceba o som de “n” no meio.', explain: 'بِنْتٌ (bint) = menina / filha.' },
         { type: 'tile', prompt: 'Monte بِنْتٌ:', ar: 'بِنْتٌ', tiles: ['بِ', 'نْ', 'تٌ', 'يْ'], answer: ['بِ', 'نْ', 'تٌ'], hint: '1 baixo → 1 alto → 2 altos.', explain: 'بِنْتٌ (bint).' }
       ]},
       { id: 'u2-l5', emblem: 'ث', title: 'ث (3 pontos em cima)', steps: [
         { type: 'teach', tag: 'O último barco', title: 'Som de “th” (think)', ar: 'ث', tr: 'th (Thāʾ)', pt: 'Língua entre os dentes', mnemonic: 'Mesmo barco com 3 pontos em cima — “três” pontos = ث.', spoken: 'Na rua vira “t” ou “s” (ثَلَاثَة → talāta).', cta: 'Ouvir' },
-        { type: 'audio_mc', prompt: 'Ouça o som:', ar: 'ثَا', opts: ['ث (thā)', 'ت (tā)'], ans: 0, hint: 'Som soprado entre os dentes.', explain: 'ثَا (thā).' }
+        { type: 'audio_mc', prompt: 'Ouça o som e escolha a letra correspondente:', ar: 'ثَا', opts: ['ث', 'ت'], ans: 0, hint: 'Som soprado entre os dentes (3 pontos).', explain: 'ثَا (thā) — letra Thāʾ.' }
       ]},
       { id: 'u2-l6', emblem: 'ز', title: 'As irmãs teimosas: ذ e ز', steps: [
         { type: 'teach', tag: 'Fechando as 6 teimosas', title: 'Irmãs com ponto de د e ر', ar: 'ذ · ز', tr: 'dh · z', pt: 'ذ (th suave) e ز (z)', mnemonic: 'Coloque 1 ponto em cima: د vira ذ e ر vira ز (“z” de zebra)!', cta: 'Praticar' },
@@ -181,8 +196,8 @@ window.UNITS = [
       ]},
       { id: 'u2-l8', emblem: 'ش', title: 'ش (3 pontos = chuveiro)', steps: [
         { type: 'teach', tag: '3 dentinhos + 3 pontos', title: 'Som de “ch / sh”', ar: 'ش', tr: 'sh (Shīn)', pt: 'Som de “ch” como em chave', mnemonic: 'Mesmos dentinhos de س com 3 gotinhas em cima — chuveiro (SH)!', cta: 'Praticar' },
-        { type: 'audio_mc', prompt: 'Ouça e escolha o som:', ar: 'شَا', opts: ['ش (shā)', 'س (sā)'], ans: 0, hint: 'Som chiado.', explain: 'شَا (shā).' },
-        { type: 'audio_mc', prompt: 'Qual palavra significa “sol”?', ar: 'شَمْسٌ', opts: ['شَمْسٌ (shams)', 'سَلَامٌ (salām)'], ans: 0, hint: 'Começa com ش (sh).', explain: 'شَمْسٌ (shams) = sol.' }
+        { type: 'audio_mc', prompt: 'Ouça e escolha o som correspondente:', ar: 'شَا', opts: ['ش', 'س'], ans: 0, hint: 'Som chiado (3 pontos em cima).', explain: 'شَا (shā) — letra Shīn.' },
+        { type: 'audio_mc', prompt: 'Ouça e escolha a escrita da palavra “sol”:', ar: 'شَمْسٌ', opts: ['شَمْسٌ', 'سَلَامٌ'], ans: 0, hint: 'Começa com som chiado “sh”.', explain: 'شَمْسٌ (shams) = sol.' }
       ]},
       { id: 'u2-l9', emblem: 'ش', title: 'Contraste: سَلَامٌ × شَمْسٌ', steps: [
         { type: 'audio_mc', prompt: 'Ouça com atenção:', ar: 'سَلَامٌ', opts: ['Paz (salām)', 'Sol (shams)'], ans: 0, hint: 'Começa com “s” suave.', explain: 'سَلَامٌ (salām) = paz.' },
@@ -221,10 +236,10 @@ window.UNITS = [
     lessons: [
       { id: 'u3-l1', emblem: 'ص', title: 'Enfática ص (صَبَاحٌ)', steps: [
         { type: 'teach', tag: 'Som enfático', title: '“S” grave e encorpado', ar: 'ص', tr: 'ṣ (Ṣād)', pt: '“S” pesado (língua recuada)', mnemonic: 'Laço ovalado + 1 dentinho. Escurece a vogal “a” ao lado.', cta: 'Ouvir صَبَاحٌ' },
-        { type: 'audio_mc', prompt: 'Ouça a palavra que significa “manhã”:', ar: 'صَبَاحٌ', opts: ['صَبَاحٌ (ṣabāḥ)', 'سَلَامٌ (salām)'], ans: 0, hint: 'Começa com “s” grosso.', explain: 'صَبَاحٌ = manhã.' }
+        { type: 'audio_mc', prompt: 'Ouça e escolha a palavra que significa “manhã”:', ar: 'صَبَاحٌ', opts: ['صَبَاحٌ', 'سَلَامٌ'], ans: 0, hint: 'Começa com o “s” enfático.', explain: 'صَبَاحٌ (ṣabāḥ) = manhã.' }
       ]},
       { id: 'u3-l2', emblem: 'ص', title: 'Contraste: س × ص', steps: [
-        { type: 'audio_mc', prompt: 'Ouça o som leve (sā) ou enfático (ṣā):', ar: 'صَا', opts: ['ص (enfático)', 'س (leve)'], ans: 0, hint: 'Som mais escuro e grave.', explain: 'صَا (ṣā) é o som enfático.' },
+        { type: 'audio_mc', prompt: 'Ouça e identifique a letra correta:', ar: 'صَا', opts: ['ص', 'س'], ans: 0, hint: 'Som mais escuro e grave (enfático).', explain: 'صَا (ṣā) é o som enfático de Ṣād.' },
         { type: 'mc', prompt: 'Qual letra é a versão enfática de س?', ar: 'س · ص', opts: ['ص', 'ش'], ans: 0, hint: 'Tem laço ovalado.', explain: 'ص é par enfático de س.' }
       ]},
       { id: 'u3-l3', emblem: 'ض', title: 'Enfática ض (ضَيْفٌ)', steps: [
@@ -252,8 +267,8 @@ window.UNITS = [
         { type: 'audio_mc', prompt: 'Ouça e traduza:', ar: 'غُرْفَةٌ', opts: ['Quarto', 'Hóspede'], ans: 0, hint: 'ghurfa.', explain: 'غُرْفَةٌ = quarto.' }
       ]},
       { id: 'u3-l9', emblem: 'ع', title: 'Contraste: ع × غ', steps: [
-        { type: 'audio_mc', prompt: 'Ouça o som com atenção:', ar: 'غَا', opts: ['غ (ghā)', 'ع (ʿā)'], ans: 0, hint: 'Som de r francês/gargarejo.', explain: 'غَا (ghā).' },
-        { type: 'mc', prompt: 'Qual das duas NÃO tem ponto?', ar: 'ع · غ', opts: ['ع (ʿAyn)', 'غ (Ghayn)'], ans: 0, hint: 'Compare os desenhos.', explain: 'ع sem ponto; غ com 1 ponto.' }
+        { type: 'audio_mc', prompt: 'Ouça e escolha a letra correta:', ar: 'غَا', opts: ['غ', 'ع'], ans: 0, hint: 'Som de r francês/gargarejo (com 1 ponto).', explain: 'غَا (ghā) — letra Ghayn.' },
+        { type: 'mc', prompt: 'Qual das duas letras NÃO tem ponto?', ar: 'ع · غ', opts: ['ع', 'غ'], ans: 0, hint: 'Compare os desenhos.', explain: 'ع (ʿAyn) sem ponto; غ (Ghayn) com 1 ponto.' }
       ]},
       { id: 'u3-l10', emblem: 'ف', title: 'ف (Fāʾ) e فِنْجَانٌ', steps: [
         { type: 'teach', tag: '1 ponto em cima', title: 'Som de “f”', ar: 'فِنْجَانٌ', tr: 'finjān', pt: 'Xícara', mnemonic: 'Cabeça redonda com 1 ponto em cima sobre base de barco = F!', cta: 'Ouvir' },
@@ -289,7 +304,7 @@ window.UNITS = [
       ]},
       { id: 'u4-l2', emblem: 'لا', title: 'Ligadura لا (não)', steps: [
         { type: 'teach', tag: 'Fusão obrigatória', title: 'ل + ا sempre vira لا', ar: 'لا', tr: 'lā', pt: 'Não', mnemonic: 'Sempre que Lām encontra Alif, eles se abraçam nesse desenho! Sozinha significa “não”.', cta: 'Praticar' },
-        { type: 'mc', prompt: 'Que duas letras formam لا?', ar: 'لا', opts: ['ل + ا', 'م + و'], ans: 0, hint: 'Lām + Alif.', explain: 'ل + ا = لا (lā).' }
+        { type: 'mc', prompt: 'Que duas letras se fundem nesta ligadura?', ar: 'لا', opts: ['Lām + Alif', 'Mīm + Wāw'], ans: 0, hint: 'Lembre do som “lā”.', explain: 'ل + ا = لا (lā).' }
       ]},
       { id: 'u4-l3', emblem: 'م', title: 'م (Mīm) e مَاءٌ', steps: [
         { type: 'teach', tag: 'Bolinha com cauda', title: 'Som de “m”', ar: 'مَاءٌ', tr: 'māʾ', pt: 'Água', spoken: 'Na fala: mayya ou may.', cta: 'Ouvir' },
@@ -300,8 +315,8 @@ window.UNITS = [
         { type: 'audio_mc', prompt: 'Ouça e traduza:', ar: 'هُنَا', opts: ['Aqui', 'Água'], ans: 0, hint: 'hunā.', explain: 'هُنَا = aqui.' }
       ]},
       { id: 'u4-l5', emblem: 'ه', title: 'Contraste: ه × ح', steps: [
-        { type: 'audio_mc', prompt: 'Ouça: é sopro leve (هَا) ou garganta (حَا)?', ar: 'حَا', opts: ['ح (garganta quente)', 'ه (leve)'], ans: 0, hint: 'Sopro mais forte e tenso.', explain: 'حَا (ḥā) sai da faringe.' },
-        { type: 'mc', prompt: 'Qual letra é mais suave (como “hello”)?', ar: 'ه · ح', opts: ['ه (Hāʾ)', 'ح (Ḥāʾ)'], ans: 0, hint: 'A última do trio.', explain: 'ه é bem leve.' }
+        { type: 'audio_mc', prompt: 'Ouça com atenção e escolha a letra correta:', ar: 'حَا', opts: ['ح', 'ه'], ans: 0, hint: 'Sopro mais forte e tenso vindo da garganta.', explain: 'حَا (ḥā) sai da faringe (Ḥāʾ).' },
+        { type: 'mc', prompt: 'Qual letra é mais suave (como “h” em “hello”)?', ar: '؟', opts: ['ه', 'ح'], ans: 0, hint: 'Não é o sopro forte da garganta.', explain: 'ه (Hāʾ) é o sopro leve; ح (Ḥāʾ) sai da garganta.' }
       ]},
       { id: 'u4-l6', emblem: 'ة', title: 'ة (Tāʾ Marbūṭa)', steps: [
         { type: 'teach', tag: 'Exclusiva do fim', title: 'Marca do feminino', ar: 'مَدِينَةٌ', tr: 'madīna', pt: 'Cidade', mnemonic: 'Desenho de ه final + 2 pontos em cima. Só aparece no fim da palavra.', cta: 'Ouvir' },
@@ -313,7 +328,7 @@ window.UNITS = [
       ]},
       { id: 'u4-l8', emblem: 'ك', title: 'Nomes I: كَرِيم (Karīm)', steps: [
         { type: 'teach', tag: 'Leitura de nomes', title: 'Nome masculino', ar: 'كَرِيم', tr: 'Karīm', pt: 'Karim (“generoso”)', breakdown: [{ ar: 'كَ', tr: 'ka', note: 'k' }, { ar: 'رِ', tr: 'ri', note: 'r' }, { ar: 'ي', tr: 'ī', note: 'alonga i' }, { ar: 'م', tr: 'm', note: 'm final' }], mnemonic: 'Você acabou de ler um nome árabe inteiro!', cta: 'Ouvir' },
-        { type: 'audio_mc', prompt: 'Ouça e escolha o nome:', ar: 'كَرِيم', opts: ['كَرِيم (Karīm)', 'نُورٌ (Nūr)'], ans: 0, hint: 'Começa com k.', explain: 'كَرِيم (Karīm).' }
+        { type: 'audio_mc', prompt: 'Ouça e escolha o nome dito:', ar: 'كَرِيم', opts: ['كَرِيم', 'نُورٌ'], ans: 0, hint: 'Começa com k.', explain: 'كَرِيم (Karīm).' }
       ]},
       { id: 'u4-l9', emblem: 'ن', title: 'Nomes II: نُور (Nūr)', steps: [
         { type: 'teach', tag: 'Nome unissex', title: 'Luz!', ar: 'نُورٌ', tr: 'Nūr', pt: 'Nūr (“luz”)', mnemonic: 'ن + و + ر = Nūr! Usado tanto como nome quanto para dizer “luz”.', cta: 'Montar' },
@@ -321,10 +336,10 @@ window.UNITS = [
       ]},
       { id: 'u4-l10', emblem: 'س', title: 'Nomes III: سَارَة e عُمَر', steps: [
         { type: 'teach', tag: 'Nomes clássicos', title: 'Sara e Omar', ar: 'سَارَة', tr: 'Sāra', pt: 'Sara (com ة final)', mnemonic: 'س + ا + ر + ة = Sāra! E ع + م + ر = ʿUmar (Omar).', cta: 'Ouvir' },
-        { type: 'audio_mc', prompt: 'Ouça o nome:', ar: 'سَارَة', opts: ['سَارَة (Sāra)', 'كَرِيم (Karīm)'], ans: 0, hint: 'Termina com ة suave.', explain: 'سَارَة (Sāra).' }
+        { type: 'audio_mc', prompt: 'Ouça e escolha o nome dito:', ar: 'سَارَة', opts: ['سَارَة', 'كَرِيم'], ans: 0, hint: 'Termina com ة suave.', explain: 'سَارَة (Sāra).' }
       ]},
       { id: 'u4-l11', emblem: 'م', title: 'Ditado de Nomes', steps: [
-        { type: 'audio_mc', prompt: 'Ouça e aponte o nome correto:', ar: 'عُمَر', opts: ['عُمَر (ʿUmar)', 'سَارَة (Sāra)'], ans: 0, hint: 'Começa com ʿAyn (ع).', explain: 'عُمَر (ʿUmar).' },
+        { type: 'audio_mc', prompt: 'Ouça e aponte o nome correto:', ar: 'عُمَر', opts: ['عُمَر', 'سَارَة'], ans: 0, hint: 'Começa com ʿAyn (ع).', explain: 'عُمَر (ʿUmar).' },
         { type: 'mc', prompt: 'Qual nome termina com ة (feminino)?', ar: '؟', opts: ['سَارَة', 'كَرِيم'], ans: 0, hint: 'Veja os 2 pontos no fim.', explain: 'سَارَة termina com ة.' }
       ]},
       { id: 'u4-l12', emblemIcon: 'star', emblem: '★', title: 'Revisão das 28 Letras!', steps: [
@@ -391,7 +406,7 @@ window.UNITS = [
         { type: 'mc', prompt: 'O que a Shadda faz em دَرَّسَ?', ar: 'دَرَّسَ', opts: ['Dobra o som “r”', 'Tira a vogal'], ans: 0, hint: 'darasa → darrasa.', explain: 'Dobra a consoante.' }
       ]},
       { id: 'u5-l12', emblemIcon: 'star', emblem: '★', title: 'Revisão Final da Unidade 5', steps: [
-        { type: 'mc', prompt: 'Qual sinal indica “zero vogal” (como em مَكْتَبٌ)?', ar: '؟', opts: ['Sukūn (ـْ)', 'Shadda (ـّ)'], ans: 0, hint: 'Bolinha vazia acima da consoante.', explain: 'Sukūn fecha a sílaba.' },
+        { type: 'mc', prompt: 'Qual sinal indica “zero vogal” (como em مَكْتَبٌ)?', ar: '؟', opts: ['Sukūn', 'Shadda'], ans: 0, hint: 'Bolinha vazia acima da consoante (ـْ).', explain: 'Sukūn (ـْ) fecha a sílaba.' },
         { type: 'audio_mc', prompt: 'Ouça:', ar: 'مُعَلِّمٌ', opts: ['Professor', 'Escritório'], ans: 0, hint: 'muʿallim.', explain: 'Unidade 5 concluída!' }
       ]}
     ]
