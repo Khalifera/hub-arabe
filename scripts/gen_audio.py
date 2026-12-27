@@ -39,7 +39,7 @@ const root = process.argv[1];
 global.window = global;
 global.document = { getElementById: () => null, querySelectorAll: () => [], addEventListener: () => {} };
 global.localStorage = { getItem: () => null, setItem(){}, removeItem(){} };
-['js/data-alphabet.js','js/core.js','js/culture.js','js/units-sec1.js','js/units-sec2.js','js/units-sec3.js','js/practice-hub.js'].forEach(f => {
+['js/data-alphabet.js','js/core.js','js/culture.js','js/units-sec1.js','js/units-sec2.js','js/units-sec3.js','js/practice-hub.js','js/lesson-engine.js'].forEach(f => {
   vm.runInThisContext(fs.readFileSync(path.join(root, f), 'utf8'));
 });
 const out = new Set();
@@ -62,6 +62,8 @@ UNITS.forEach(u => u.lessons.forEach(l => {
   });
 }));
 AR_STORIES.forEach(st => st.lines.forEach(ln => { if (ln.ar) add(ln.ar); }));
+if (typeof WORD_BANK_DATA !== 'undefined') WORD_BANK_DATA.forEach(w => { if (w.ar) add(w.ar); });
+if (typeof SPOT_WORDS !== 'undefined') SPOT_WORDS.forEach(w => { if (w.word) add(w.word); });
 ['مَاءٌ','أَبٌ','إِلَى','سُؤَالٌ','عَائِلَةٌ','لا','مَدِينَةٌ','عَلَى','بَ','بِ','بُ','مَكْتَبٌ','مُعَلِّمٌ','شُكْرًا','بَيْتٍ','كِتَابٌ','آ','صِفْرٌ','وَاحِدٌ','اِثْنَانِ','ثَلَاثَةٌ','أَرْبَعَةٌ','خَمْسَةٌ','سِتَّةٌ','سَبْعَةٌ','ثَمَانِيَةٌ','تِسْعَةٌ'].forEach(add);
 console.log(JSON.stringify({ list: [...out], letterOverrides }));
 """

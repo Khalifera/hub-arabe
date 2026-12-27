@@ -271,7 +271,7 @@ window.UNITS = [
         { type: 'mc', prompt: 'Qual das duas letras NÃO tem ponto?', ar: 'ع · غ', opts: ['ع', 'غ'], ans: 0, hint: 'Compare os desenhos.', explain: 'ع (ʿAyn) sem ponto; غ (Ghayn) com 1 ponto.' }
       ]},
       { id: 'u3-l10', emblem: 'ف', title: 'ف (Fāʾ) e فِنْجَانٌ', steps: [
-        { type: 'teach', tag: '1 ponto em cima', title: 'Som de “f”', ar: 'فِنْجَانٌ', tr: 'finjān', pt: 'Xícara', mnemonic: 'Cabeça redonda com 1 ponto em cima sobre base de barco = F!', cta: 'Ouvir' },
+        { type: 'teach', tag: '1 ponto em cima', title: 'Som de “f”', ar: 'فِنْجَانٌ', formsFor: 'ف', tr: 'finjān', pt: 'Xícara', mnemonic: 'Cabeça redonda com 1 ponto em cima sobre base de barco = F!', cta: 'Ouvir' },
         { type: 'audio_mc', prompt: 'Ouça e identifique:', ar: 'فِنْجَانٌ', opts: ['Xícara', 'Livro'], ans: 0, hint: 'finjān.', explain: 'فِنْجَانٌ = xícara.' }
       ]},
       { id: 'u3-l11', emblem: 'ق', title: 'ق × ك (قَهْوَةٌ × كِتَابٌ)', steps: [
@@ -299,7 +299,7 @@ window.UNITS = [
     </div>`,
     lessons: [
       { id: 'u4-l1', emblem: 'ل', title: 'ل (Lām) e لَيْلٌ', steps: [
-        { type: 'teach', tag: 'Não confunda com ا!', title: 'Lām liga à esquerda', ar: 'لَيْلٌ', tr: 'layl', pt: 'Noite', mnemonic: 'ل é alta como ا, mas sempre dá a mão à esquerda!', cta: 'Praticar' },
+        { type: 'teach', tag: 'Não confunda com ا!', title: 'Lām liga à esquerda', ar: 'لَيْلٌ', formsFor: 'ل', tr: 'layl', pt: 'Noite', mnemonic: 'ل é alta como ا, mas sempre dá a mão à esquerda!', cta: 'Praticar' },
         { type: 'audio_mc', prompt: 'Ouça e traduza:', ar: 'لَيْلٌ', opts: ['Noite', 'Dia'], ans: 0, hint: 'layl.', explain: 'لَيْلٌ = noite.' }
       ]},
       { id: 'u4-l2', emblem: 'لا', title: 'Ligadura لا (não)', steps: [
@@ -307,11 +307,11 @@ window.UNITS = [
         { type: 'mc', prompt: 'Que duas letras se fundem nesta ligadura?', ar: 'لا', hideAudio: true, opts: ['Lām + Alif', 'Mīm + Wāw'], ans: 0, hint: 'Lembre do som “lā”.', explain: 'ل + ا = لا (lā).' }
       ]},
       { id: 'u4-l3', emblem: 'م', title: 'م (Mīm) e مَاءٌ', steps: [
-        { type: 'teach', tag: 'Bolinha com cauda', title: 'Som de “m”', ar: 'مَاءٌ', tr: 'māʾ', pt: 'Água', spoken: 'Na fala: mayya ou may.', cta: 'Ouvir' },
+        { type: 'teach', tag: 'Bolinha com cauda', title: 'Som de “m”', ar: 'مَاءٌ', formsFor: 'م', tr: 'māʾ', pt: 'Água', spoken: 'Na fala: mayya ou may.', cta: 'Ouvir' },
         { type: 'audio_mc', prompt: 'Ouça e identifique:', ar: 'مَاءٌ', opts: ['Água', 'Noite'], ans: 0, hint: 'māʾ.', explain: 'مَاءٌ = água.' }
       ]},
       { id: 'u4-l4', emblem: 'ه', title: 'ه (Hāʾ) e هُنَا', steps: [
-        { type: 'teach', tag: 'Sopro leve', title: 'Como “h” em house', ar: 'هُنَا', tr: 'hunā', pt: 'Aqui', mnemonic: 'Diferente de ح (garganta), ه é bem leve e relaxado.', cta: 'Ouvir' },
+        { type: 'teach', tag: 'Sopro leve', title: 'Como “h” em house', ar: 'هُنَا', formsFor: 'ه', tr: 'hunā', pt: 'Aqui', mnemonic: 'Diferente de ح (garganta), ه é bem leve e relaxado.', cta: 'Ouvir' },
         { type: 'audio_mc', prompt: 'Ouça e traduza:', ar: 'هُنَا', opts: ['Aqui', 'Água'], ans: 0, hint: 'hunā.', explain: 'هُنَا = aqui.' }
       ]},
       { id: 'u4-l5', emblem: 'ه', title: 'Contraste: ه × ح', steps: [

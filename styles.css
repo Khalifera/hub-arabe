@@ -270,6 +270,17 @@ html[data-theme="light"] .path-node.current{color:#1a1506}
 .match-btn.sel{border-color:var(--gold);background:var(--gold-bg);border-bottom-color:var(--gold-lip)}
 .match-btn.miss{border-color:var(--dg);background:var(--dg-bg)}
 .story-err-msg{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--dg-tx)}
+.teach-forms{width:100%;background:var(--p3);border:1px solid var(--bd);border-radius:var(--r-md);padding:11px 14px;display:flex;flex-direction:column;gap:8px}
+.teach-forms-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--tx2)}
+.teach-forms-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.teach-forms-grid div{background:var(--bg);border:1px solid var(--bd);border-radius:var(--r-sm);padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.teach-forms-grid .fl{font-size:10.5px;color:var(--mt);direction:ltr}
+.wb-pt-src{font-size:19px;font-weight:800;color:var(--gold-tx);letter-spacing:-.015em;padding:6px 0}
+.fb-contrast{font-size:13px;font-weight:700;color:var(--tx);background:rgba(0,0,0,.18);border-left:3px solid var(--dg);border-radius:6px;padding:6px 10px;margin:2px 0}
+html[data-theme="light"] .fb-contrast{background:rgba(184,56,72,.08)}
+.story-tr-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:1px solid var(--bd2);background:var(--p3);color:var(--gold-tx);font-size:11.5px;font-weight:700;cursor:pointer;transition:background-color 120ms var(--ease-out),border-color 120ms var(--ease-out),transform 90ms var(--ease-out)}
+.story-tr-btn:hover{background:var(--p2);border-color:var(--gold)}
+.story-tr-btn:active{transform:scale(0.96)}
 .story-line{background:var(--bg);border:1px solid var(--bd);border-radius:var(--r-md);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
 .story-line.me{border-left:3px solid var(--ac);background:var(--ac-bg)}
 .sl-who{font-size:11.5px;font-weight:800;color:var(--gold-tx)}

@@ -551,6 +551,9 @@ function startMatchMadness() {
       if (ptList.every((p, r) => p.plain !== arList[r].plain)) break;
       ptList = shuffle(pairs);
     }
+    if (ptList.some((p, r) => p.plain === arList[r].plain)) {
+      ptList = arList.slice(1).concat(arList[0]);
+    }
   }
   MATCH_STATE = {
     pairs,
@@ -682,11 +685,24 @@ function openStoriesList() {
 function startStory(id) {
   const s = AR_STORIES.find(x => x.id === id);
   if (!s) return;
-  STORY_CUR = { story: s, step: 0, waitingQ: false, answeredQ: false, lastOk: false, wrongIdxs: [], _rewarded: false };
+  STORY_CUR = { story: s, step: 0, waitingQ: false, answeredQ: false, lastOk: false, wrongIdxs: [], showAllPt: false, revealedLines: {}, _rewarded: false };
   renderStoryStep();
 }
 
-function renderStoryStep() {
+function toggleStoryLinePt(lineIdx) {
+  if (!STORY_CUR) return;
+  if (!STORY_CUR.revealedLines) STORY_CUR.revealedLines = {};
+  STORY_CUR.revealedLines[lineIdx] = !STORY_CUR.revealedLines[lineIdx];
+  renderStoryStep(true);
+}
+
+function toggleStoryAllPt() {
+  if (!STORY_CUR) return;
+  STORY_CUR.showAllPt = !STORY_CUR.showAllPt;
+  renderStoryStep(true);
+}
+
+function renderStoryStep(skipSpeak = false) {
   const sub = $('practiceSubStage');
   if (!sub || !STORY_CUR) return;
   const { story, step } = STORY_CUR;
@@ -694,7 +710,7 @@ function renderStoryStep() {
   const cur = story.lines[step];
   const isDone = step >= story.lines.length;
 
-  const linesHtml = shown.map(item => {
+  const linesHtml = shown.map((item, idx) => {
     if (item.q) {
       if (item === cur && !STORY_CUR.answeredQ) {
         const wrongSet = new Set(STORY_CUR.wrongIdxs || []);
@@ -707,11 +723,13 @@ function renderStoryStep() {
       return `<div class="spoke-box"><span class="spoke-hd">Compreensão</span><span class="row" style="gap:6px">${iconSvg('check', 'ico ico-sm')}<span>${item.q.explain}</span></span></div>`;
     }
     const isYou = item.who === 'Você';
+    const isShownPt = !!(STORY_CUR.showAllPt || (STORY_CUR.revealedLines && STORY_CUR.revealedLines[idx]));
     return `<div class="story-line${isYou ? ' me' : ''}">
       <div class="card-hd"><span class="sl-who">${item.who}</span>${audioPair(item.ar)}</div>
       <div class="ar ar-md">${item.ar}</div>
-      <div class="tr">${item.tr}</div>
-      <div class="muted-txt" style="font-size:12.5px">${item.pt}</div>
+      ${isShownPt
+        ? `<div class="tr">${item.tr}</div><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><div class="muted-txt" style="font-size:12.5px">${item.pt}</div>${!STORY_CUR.showAllPt ? `<button type="button" class="story-tr-btn" onclick="toggleStoryLinePt(${idx})">Ocultar</button>` : ''}</div>`
+        : `<div><button type="button" class="story-tr-btn" onclick="toggleStoryLinePt(${idx})">Ver tradução</button></div>`}
     </div>`;
   }).join('');
 
@@ -735,12 +753,15 @@ function renderStoryStep() {
   sub.innerHTML = `<div class="sprint-box">
     <div class="card-hd">
       <div><h3>${story.title}</h3><span class="ar ar-md" style="color:var(--gold-tx)">${story.ar}</span></div>
-      <button type="button" class="bs" onclick="openStoriesList()">Voltar</button>
+      <div class="row" style="gap:6px">
+        <button type="button" class="bs" onclick="toggleStoryAllPt()">${STORY_CUR.showAllPt ? 'Ocultar traduções' : 'Mostrar traduções'}</button>
+        <button type="button" class="bs" onclick="openStoriesList()">Voltar</button>
+      </div>
     </div>
     <div class="col" style="gap:10px">${linesHtml}</div>
     ${!blockNext ? `<div class="row" style="justify-content:flex-end"><button type="button" class="bp" onclick="advanceStory()">Continuar</button></div>` : ''}
   </div>`;
-  if (cur && cur.ar && (!STORY_CUR.wrongIdxs || !STORY_CUR.wrongIdxs.length)) speakAr(cur.ar);
+  if (!skipSpeak && cur && cur.ar && (!STORY_CUR.wrongIdxs || !STORY_CUR.wrongIdxs.length)) speakAr(cur.ar);
 }
 
 function advanceStory() {

@@ -358,6 +358,9 @@ function launchPlayer({ title, shortTitle = '', steps, reward = 20, lessonId = n
           if (ptOrd.every((p, r) => p.idx !== copy._arOrder[r].idx)) break;
           ptOrd = shuffle(ptBase);
         }
+        if (ptOrd.some((p, r) => p.idx === copy._arOrder[r].idx)) {
+          ptOrd = copy._arOrder.slice(1).concat(copy._arOrder[0]);
+        }
       }
       copy._ptOrder = ptOrd;
     }
@@ -378,7 +381,7 @@ function launchPlayer({ title, shortTitle = '', steps, reward = 20, lessonId = n
   PLAYER = {
     title, shortTitle: shortTitle || title, steps: list, reward, lessonId, isSprint, isMistakeReview, isDrill,
     idx: 0, ok: 0, totalQ, firstTryOk: 0, firstTryTotal: 0, combo: 0, maxCombo: 0,
-    answered: false, lastOk: false, tiles: [], hintShown: false,
+    answered: false, lastOk: false, chosenOpt: null, tiles: [], hintShown: false,
     pairSelAr: null, pairSelPt: null, pairMatched: [], pairMiss: false,
     history: [], showReview: false, _finished: false
   };
@@ -438,6 +441,63 @@ function playerShowHint() {
   if (!PLAYER || PLAYER.answered) return;
   PLAYER.hintShown = true;
   renderPlayer();
+}
+
+function renderTeachFormsStrip(step) {
+  if (typeof LETTER_MAP === 'undefined') return '';
+  let chars = [];
+  if (step.formsFor) {
+    chars = [...String(step.formsFor)].filter(c => LETTER_MAP.has(c));
+  } else if (step.ar) {
+    const clean = typeof stripHarakat === 'function'
+      ? stripHarakat(step.ar).replace(/[·\s/]/g, '')
+      : String(step.ar).replace(/[\u064B-\u065F\u0670\u0640\u200D·\s/]/g, '');
+    if (clean.length >= 1 && clean.length <= 2) {
+      chars = [...clean].filter(c => LETTER_MAP.has(c));
+    }
+  }
+  const uniq = [...new Set(chars)].slice(0, 2);
+  if (!uniq.length) return '';
+  return uniq.map(ch => {
+    const l = LETTER_MAP.get(ch);
+    if (!l) return '';
+    return `<div class="teach-forms">
+      <div class="teach-forms-hd">
+        <span>4 formas de ${l.name}</span>
+        <span class="badge-stub">${l.nonConn ? 'Não liga à esquerda' : 'Liga dos dois lados'}</span>
+      </div>
+      <div class="teach-forms-grid" dir="rtl">
+        <div><span class="ar ar-lg">${l.ar}</span><span class="fl">Isolada</span></div>
+        <div><span class="ar ar-lg">${l.init}</span><span class="fl">Inicial</span></div>
+        <div><span class="ar ar-lg">${l.med}</span><span class="fl">Medial</span></div>
+        <div><span class="ar ar-lg">${l.fin}</span><span class="fl">Final</span></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function buildContrastiveFeedback(step, chosenOpt) {
+  if (!chosenOpt || !Array.isArray(step.opts)) return '';
+  const correctOpt = step.opts[step.ans];
+  if (!correctOpt || chosenOpt === correctOpt) return '';
+  const cleanStr = s => (typeof stripHarakat === 'function'
+    ? stripHarakat(s)
+    : String(s || '').replace(/[\u064B-\u065F\u0670\u0640\u200D]/g, '')).trim();
+  const cClean = cleanStr(chosenOpt);
+  const aClean = cleanStr(correctOpt);
+  if (typeof LETTER_MAP !== 'undefined' && LETTER_MAP.has(cClean) && LETTER_MAP.has(aClean)) {
+    const cL = LETTER_MAP.get(cClean);
+    const aL = LETTER_MAP.get(aClean);
+    return `Você marcou <bdi class="ar-inline">${cL.ar}</bdi> (${cL.name} — som “${cL.soundTr || cL.sound}”). A correta é <bdi class="ar-inline">${aL.ar}</bdi> (${aL.name} — som “${aL.soundTr || aL.sound}”).`;
+  }
+  if (typeof AR_VOCAB !== 'undefined') {
+    const cWord = AR_VOCAB.find(v => cleanStr(v.ar) === cClean);
+    if (cWord) return `Você marcou <bdi class="ar-inline">${cWord.ar}</bdi> (${cWord.tr} = “${cWord.pt}”).`;
+    const cPt = String(chosenOpt).trim().toLowerCase();
+    const ptWord = AR_VOCAB.find(v => String(v.pt || '').trim().toLowerCase() === cPt);
+    if (ptWord) return `“${ptWord.pt}” corresponde a <bdi class="ar-inline">${ptWord.ar}</bdi> (${ptWord.tr}).`;
+  }
+  return '';
 }
 
 function renderBreakdownRtl(items) {
@@ -537,6 +597,7 @@ function renderPlayer() {
           ${hasArAudio && !silent ? `<div style="margin-top:6px">${audioPair(step.ar)}</div>` : ''}
         </div>
       </div>
+      ${renderTeachFormsStrip(step)}
       ${step.breakdown ? renderBreakdownRtl(step.breakdown) : ''}
       ${mnemonic ? `<div class="concept-box"><b>Como lembrar:</b> ${mnemonic}</div>` : ''}
       ${step.spoken ? `<div class="spoke-box"><span class="spoke-hd">Na conversação</span><span>${step.spoken}</span></div>` : ''}
@@ -548,7 +609,7 @@ function renderPlayer() {
     const hideQAudio = !isListen && (!!step.hideAudio || /qual som|como se lê|como se pronuncia|qual é o nome/i.test(step.prompt || ''));
     body = `<div class="player-card">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
-        <div class="row" style="gap:6px"><span class="pill">${isListen && !silent ? `${iconSvg('headphones', 'ico ico-xs')}<span>Escute e escolha</span>` : 'Escolha a resposta'}</span>${retryPill}</div>
+        <div class="row" style="gap:6px"><span class="pill">${isListen && !silent ? `${iconSvg('headphones', 'ico ico-xs')}<span>Escute e escolha</span>` : 'Escolha a resposta'}</span>${step.tag ? `<span class="pill pill-teach">${step.tag}</span>` : ''}${retryPill}</div>
         <span class="q-src">${PLAYER.shortTitle || PLAYER.title}</span>
       </div>
       ${silentBanner}
@@ -637,18 +698,23 @@ function renderPlayer() {
   } else if (step.type === 'tile' || step.type === 'word_bank') {
     const isWB = step.type === 'word_bank';
     const dir = step.dir || (isWB ? 'ltr' : 'rtl');
+    const isWbRtl = isWB && dir === 'rtl';
     const slot = PLAYER.tiles.length
       ? PLAYER.tiles.map((t, i) => `<button type="button" class="word-tile used" onclick="playerUnpickTile(${i})"><span class="${/[\u0600-\u06FF]/.test(t) ? 'ar ar-md' : ''}">${t}</span></button>`).join('')
-      : `<span class="muted-txt" style="font-size:13px">${dir === 'rtl' ? 'Toque nas peças abaixo (← da direita para a esquerda)' : 'Toque nas palavras abaixo para montar a tradução'}</span>`;
+      : `<span class="muted-txt" style="font-size:13px">${isWbRtl ? 'Toque nas palavras árabes abaixo (← da direita para a esquerda)' : (dir === 'rtl' ? 'Toque nas peças abaixo (← da direita para a esquerda)' : 'Toque nas palavras abaixo para montar a tradução')}</span>`;
     const bank = step.tiles.map((t, i) => {
       const used = PLAYER.tiles.includes(t);
       return `<button type="button" class="word-tile${used ? ' ghost' : ''}" ${used || PLAYER.answered ? 'disabled' : ''} onclick="playerPickTile(${i})"><span class="${/[\u0600-\u06FF]/.test(t) ? 'ar ar-md' : ''}">${t}</span></button>`;
     }).join('');
+    const pillLbl = isWbRtl ? 'Monte em árabe (← RTL)' : (isWB ? 'Banco de palavras' : 'Monte a palavra (RTL)');
+    const wbHero = isWbRtl
+      ? `<div class="stage-hero"><div class="wb-pt-src">${step.ptSrc || ''}</div></div>`
+      : (isWB && step.ar ? `<div class="stage-hero"><div class="ar ar-xl">${step.ar}</div>${hasArAudio && !silent ? audioPair(step.ar) : ''}</div>` : (hasArAudio && !silent ? `<div style="text-align:center">${audioPair(step.ar)}</div>` : ''));
     body = `<div class="player-card">
-      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><div class="row" style="gap:6px"><span class="pill">${isWB ? 'Banco de palavras' : 'Monte a palavra (RTL)'}</span>${retryPill}</div><span class="q-src">${PLAYER.shortTitle || PLAYER.title}</span></div>
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><div class="row" style="gap:6px"><span class="pill">${pillLbl}</span>${retryPill}</div><span class="q-src">${PLAYER.shortTitle || PLAYER.title}</span></div>
       <h2 class="player-q">${step.prompt}</h2>
       <div class="word-stage">
-        ${isWB && step.ar ? `<div class="stage-hero"><div class="ar ar-xl">${step.ar}</div>${hasArAudio && !silent ? audioPair(step.ar) : ''}</div>` : (hasArAudio && !silent ? `<div style="text-align:center">${audioPair(step.ar)}</div>` : '')}
+        ${wbHero}
         <div class="tile-slot" dir="${dir}">${slot}</div>
         <div class="tile-bank" dir="${dir}">${bank}</div>
       </div>
@@ -678,13 +744,16 @@ function renderPlayer() {
 
   let fb = '';
   if (PLAYER.answered) {
+    const contrastHtml = !PLAYER.lastOk ? buildContrastiveFeedback(step, PLAYER.chosenOpt) : '';
+    const isWbRtlDone = step.type === 'word_bank' && step.dir === 'rtl';
     fb = `<div class="player-fb ${PLAYER.lastOk ? 'ok' : 'er'}">
       <div class="player-fb-inner">
         <div class="col" style="gap:4px">
           <div class="fb-title" dir="ltr">${PLAYER.lastOk ? (PLAYER.combo >= 5 ? `<bdi class="ar-inline">مُمْتَاز!</bdi> ${PLAYER.combo} seguidas!` : '<bdi class="ar-inline">مُمْتَاز!</bdi> Muito bem!') : 'Quase lá — vamos ver o motivo:'}</div>
+          ${contrastHtml ? `<div class="fb-contrast">${contrastHtml}</div>` : ''}
           <div class="fb-desc">${step.explain || ''}</div>
           ${!PLAYER.lastOk && !step._retried ? '<div class="fb-requeue">Colocamos este passo no fim da lição para você tentar de novo sem perder progresso.</div>' : ''}
-          ${!PLAYER.lastOk && hasArAudio && !silent ? `<div style="margin-top:4px">${audioBtn(step.ar, 'Ouvir de novo')}</div>` : ''}
+          ${isWbRtlDone && hasArAudio && !silent ? `<div style="margin-top:4px">${audioBtn(step.ar, 'Ouvir frase')}</div>` : (!PLAYER.lastOk && hasArAudio && !silent ? `<div style="margin-top:4px">${audioBtn(step.ar, 'Ouvir de novo')}</div>` : '')}
         </div>
         <button type="button" class="bp" onclick="playerNext()">Continuar</button>
       </div>
@@ -770,6 +839,7 @@ function playerPickPair(side, idx) {
 function playerCheckMC(i) {
   if (!PLAYER || PLAYER.answered) return;
   const step = PLAYER.steps[PLAYER.idx];
+  PLAYER.chosenOpt = (step.opts && step.opts[i] !== undefined) ? step.opts[i] : null;
   recordPlayerResult(step, i === step.ans);
   renderPlayer();
   const btns = document.querySelectorAll('#plOpts .choice-btn');
@@ -810,6 +880,7 @@ function playerNext() {
   if (!PLAYER) return;
   PLAYER.idx++;
   PLAYER.answered = false;
+  PLAYER.chosenOpt = null;
   PLAYER.tiles = [];
   PLAYER.hintShown = false;
   PLAYER.pairSelAr = null;
