@@ -291,8 +291,14 @@ function startQuickSprint() {
       if (item.meta && item.meta.type && item.meta.prompt) srsSteps.push({ ...item.meta });
     }
   }
+  const doneMap = loadDoneLessons();
+  let maxUnitId = 1;
+  for (const u of UNITS) {
+    if (u.lessons.some(l => doneMap[l.id])) maxUnitId = Math.max(maxUnitId, u.id);
+    if (u.lessons.every(l => doneMap[l.id])) maxUnitId = Math.max(maxUnitId, u.id + 1);
+  }
   const allSteps = [];
-  UNITS.forEach(u => u.lessons.forEach(l => {
+  UNITS.filter(u => u.id <= maxUnitId).forEach(u => u.lessons.forEach(l => {
     (l.steps || []).forEach(s => { if (s.type !== 'teach' && s.type !== 'intro') allSteps.push(s); });
   }));
   const pool = [...srsSteps, ...shuffle(allSteps)].slice(0, 8);
@@ -539,7 +545,7 @@ function renderPlayer() {
   } else if (step.type === 'mc' || step.type === 'audio_mc') {
     const isListen = step.type === 'audio_mc';
     const showVisualFallback = isListen && silent;
-    const hideQAudio = !isListen && (!!step.hideAudio || /qual som/i.test(step.prompt || ''));
+    const hideQAudio = !isListen && (!!step.hideAudio || /qual som|como se lê|como se pronuncia|qual é o nome/i.test(step.prompt || ''));
     body = `<div class="player-card">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
         <div class="row" style="gap:6px"><span class="pill">${isListen && !silent ? `${iconSvg('headphones', 'ico ico-xs')}<span>Escute e escolha</span>` : 'Escolha a resposta'}</span>${retryPill}</div>

@@ -62,6 +62,7 @@ UNITS.forEach(u => u.lessons.forEach(l => {
   });
 }));
 AR_STORIES.forEach(st => st.lines.forEach(ln => { if (ln.ar) add(ln.ar); }));
+['مَاءٌ','أَبٌ','إِلَى','سُؤَالٌ','عَائِلَةٌ','لا','مَدِينَةٌ','عَلَى','بَ','بِ','بُ','مَكْتَبٌ','مُعَلِّمٌ','شُكْرًا','بَيْتٍ','كِتَابٌ','آ','صِفْرٌ','وَاحِدٌ','اِثْنَانِ','ثَلَاثَةٌ','أَرْبَعَةٌ','خَمْسَةٌ','سِتَّةٌ','سَبْعَةٌ','ثَمَانِيَةٌ','تِسْعَةٌ'].forEach(add);
 console.log(JSON.stringify({ list: [...out], letterOverrides }));
 """
     res = subprocess.run(["node", "-e", node_script, ROOT], capture_output=True, text=True, check=True, encoding="utf-8")

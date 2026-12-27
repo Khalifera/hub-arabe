@@ -4,15 +4,15 @@ const TARGET_LESSON_STEPS = 10;
 
 // Frases reais para completar lacuna (desbloqueadas por unidade e lição mínima)
 const BLANK_BANK = [
-  { minUnit: 1, minLesson: 5, pre: '', post: 'ا ر', opts: ['دَ', 'بَ', 'سَ', 'حَ'], ans: 0, pt: 'lar / casa (dār)', explain: 'دَار (dār) = lar / casa.', hint: 'Qual letra abre a palavra “dār”?' },
+  { minUnit: 1, minLesson: 5, pre: '', post: 'ا ر', opts: ['دَ', 'رَ', 'ا'], ans: 0, pt: 'lar / casa (dār)', explain: 'دَار (dār) = lar / casa.', hint: 'Qual letra abre a palavra “dār”?' },
   { minUnit: 1, minLesson: 9, pre: 'بَ', post: 'ب', opts: ['ا', 'و', 'ر', 'د'], ans: 0, pt: 'porta (bāb)', explain: 'بَاب (bāb) = porta.', hint: 'Vogal longa “ā” entre os dois ب.' },
-  { minUnit: 1, minLesson: 7, pre: 'دُ', post: 'ر', opts: ['و', 'ا', 'ب', 'ت'], ans: 0, pt: 'lares / casas (dūr)', explain: 'دُور (dūr) = lares / casas.', hint: 'Vogal longa “ū”.' },
-  { minUnit: 2, minLesson: 1, pre: 'بَ', post: 'تٌ', opts: ['يْ', 'نْ', 'ا', 'و'], ans: 0, pt: 'casa (bayt)', explain: 'بَيْتٌ (bayt) = casa.', hint: '2 pontos embaixo no meio.' },
-  { minUnit: 2, minLesson: 1, pre: 'بِ', post: 'تٌ', opts: ['نْ', 'يْ', 'رْ', 'سْ'], ans: 0, pt: 'menina / filha (bint)', explain: 'بِنْتٌ (bint) = menina / filha.', hint: '1 ponto em cima no meio.' },
-  { minUnit: 2, minLesson: 1, pre: 'دَ', post: 'سٌ', opts: ['رْ', 'يْ', 'نْ', 'و'], ans: 0, pt: 'lição / aula (dars)', explain: 'دَرْسٌ (dars) = lição / aula.', hint: 'A letra “r” teimosa.' },
-  { minUnit: 2, minLesson: 1, pre: 'سَ', post: 'مٌ', opts: ['لَا', 'بَا', 'دَا', 'رَا'], ans: 0, pt: 'paz (salām)', explain: 'سَلَامٌ (salām) = paz.', hint: 'Ligadura Lām + Alif.' },
-  { minUnit: 3, minLesson: 1, pre: 'صَ', post: 'حٌ', opts: ['بَا', 'لَا', 'نَا', 'تَا'], ans: 0, pt: 'manhã (ṣabāḥ)', explain: 'صَبَاحٌ (ṣabāḥ) = manhã.', hint: 'Começa com Bāʾ + Alif.' },
-  { minUnit: 3, minLesson: 1, pre: 'كِ', post: 'بٌ', opts: ['تَا', 'بَا', 'سَا', 'نَا'], ans: 0, pt: 'livro (kitāb)', explain: 'كِتَابٌ (kitāb) = livro.', hint: 'Sílaba “tā”.' },
+  { minUnit: 1, minLesson: 7, pre: 'دُ', post: 'ر', opts: ['و', 'ا', 'د', 'ر'], ans: 0, pt: 'lares / casas (dūr)', explain: 'دُور (dūr) = lares / casas.', hint: 'Vogal longa “ū”.' },
+  { minUnit: 2, minLesson: 3, pre: 'بَ', post: 'تٌ', opts: ['يْ', 'نْ', 'ا', 'و'], ans: 0, pt: 'casa (bayt)', explain: 'بَيْتٌ (bayt) = casa.', hint: '2 pontos embaixo no meio.' },
+  { minUnit: 2, minLesson: 4, pre: 'بِ', post: 'تٌ', opts: ['نْ', 'يْ', 'رْ', 'بْ'], ans: 0, pt: 'menina / filha (bint)', explain: 'بِنْتٌ (bint) = menina / filha.', hint: '1 ponto em cima no meio.' },
+  { minUnit: 2, minLesson: 7, pre: 'دَ', post: 'سٌ', opts: ['رْ', 'يْ', 'نْ', 'و'], ans: 0, pt: 'lição / aula (dars)', explain: 'دَرْسٌ (dars) = lição / aula.', hint: 'A letra “r” teimosa.' },
+  { minUnit: 4, minLesson: 3, pre: 'سَ', post: 'مٌ', opts: ['لَا', 'بَا', 'دَا', 'رَا'], ans: 0, pt: 'paz (salām)', explain: 'سَلَامٌ (salām) = paz.', hint: 'Ligadura Lām + Alif.' },
+  { minUnit: 3, minLesson: 1, pre: 'صَ', post: 'حٌ', opts: ['بَا', 'نَا', 'تَا', 'دَا'], ans: 0, pt: 'manhã (ṣabāḥ)', explain: 'صَبَاحٌ (ṣabāḥ) = manhã.', hint: 'Começa com Bāʾ + Alif.' },
+  { minUnit: 3, minLesson: 11, pre: 'كِ', post: 'بٌ', opts: ['تَا', 'بَا', 'سَا', 'نَا'], ans: 0, pt: 'livro (kitāb)', explain: 'كِتَابٌ (kitāb) = livro.', hint: 'Sílaba “tā”.' },
   { minUnit: 4, minLesson: 1, pre: 'كَ', post: 'يم', opts: ['رِ', 'بِ', 'دِ', 'مِ'], ans: 0, pt: 'Karim (nome próprio)', explain: 'كَرِيم (Karīm) — nome próprio.', hint: 'Som de “r” vibrante com kasra.' },
   { minUnit: 6, minLesson: 7, pre: 'الْبَيْتُ', post: '', opts: ['كَبِيرٌ', 'كَبِيرَةٌ', 'مِنْ'], ans: 0, pt: 'A casa é grande.', explain: 'الْبَيْتُ كَبِيرٌ = a casa é grande (masc.).', hint: 'بَيْتٌ é masculino!' },
   { minUnit: 6, minLesson: 10, pre: 'الْكِتَابُ', post: '', opts: ['جَدِيدٌ', 'جَدِيدَةٌ', 'فِي'], ans: 0, pt: 'O livro é novo.', explain: 'الْكِتَابُ جَدِيدٌ = o livro é novo.', hint: 'كِتَابٌ não termina com ة.' },
@@ -194,19 +194,31 @@ function buildLessonSteps(unit, lesson, lIdx) {
     for (let i = 0; i <= maxI; i++) {
       const l = u.lessons[i];
       if (!l) continue;
-      const txt = [l.title || '', l.intro?.ar || '', ...(l.steps || []).map(s => s.ar || '')].join(' ');
-      for (const ch of txt) {
+      // Registra estritamente letras ensinadas (emblema + cartões teach de letras; a partir da U5 todas as 28 já estão liberadas)
+      const letterSources = [l.emblem || ''];
+      for (const s of (l.steps || [])) {
+        if (s.type === 'teach' && s.ar) {
+          const cleanTeach = _stripHarak(s.ar).replace(/[·\s/]/g, '');
+          if (u.id >= 5 || cleanTeach.length <= 2) letterSources.push(s.ar);
+        }
+      }
+      if (u.id >= 5) {
+        for (const lt of AR_LETTERS) allLettersMap.set(lt.ar, lt);
+      }
+      for (const ch of letterSources.join(' ')) {
         if (LETTER_MAP.has(ch)) {
           allLettersMap.set(ch, LETTER_MAP.get(ch));
           if (u.id === unit.id) unitLettersMap.set(ch, LETTER_MAP.get(ch));
         }
       }
+      const txt = [l.title || '', l.intro?.ar || '', ...(l.steps || []).map(s => s.ar || '')].join(' ');
       if (typeof AR_VOCAB !== 'undefined') {
         const plainTxt = _stripHarak(txt);
         for (const v of AR_VOCAB) {
           if (v.ar.includes('/') || v.ar.includes('(')) continue;
           const vp = _stripHarak(v.plain || v.ar);
-          if (vp.length >= 2 && plainTxt.includes(vp) && _hasAudio(v.ar)) {
+          const allCharsTaught = unit.id >= 5 || [...vp].every(c => !LETTER_MAP.has(c) || allLettersMap.has(c));
+          if (vp.length >= 2 && plainTxt.includes(vp) && allCharsTaught && _hasAudio(v.ar)) {
             allWordsMap.set(vp, v);
             if (u.id === unit.id) unitWordsMap.set(vp, v);
           }
@@ -215,7 +227,9 @@ function buildLessonSteps(unit, lesson, lIdx) {
       if (!(u.id === unit.id && i === lIdx)) {
         for (const s of (l.steps || [])) {
           if (s.type === 'mc' || s.type === 'audio_mc' || s.type === 'input' || s.type === 'tile') {
-            priorSteps.push({ ...s });
+            const optsAr = (s.opts || []).join(' ');
+            const okLetters = unit.id >= 5 || [..._stripHarak(optsAr)].every(c => !LETTER_MAP.has(c) || allLettersMap.has(c));
+            if (okLetters) priorSteps.push({ ...s });
           }
         }
       }
@@ -228,13 +242,14 @@ function buildLessonSteps(unit, lesson, lIdx) {
   const allWords = [...allWordsMap.values()];
   const distractorLetters = allLetters.length >= 2 ? allLetters : AR_LETTERS;
   const isUnlocked = item => item.minUnit < unit.id || (item.minUnit === unit.id && (item.minLesson || 1) <= lIdx + 1);
+  const usesOnlyTaughtLetters = str => unit.id >= 5 || [..._stripHarak(str)].every(c => !LETTER_MAP.has(c) || allLettersMap.has(c));
 
   // Buckets por tipo cognitivo para garantir curva em 3 atos (sem repetir o mesmo tipo seguido!)
   const act2Pool = { audio: [], spot: [], blank: [], mc: [] };
   const act3Pool = { prod: [] };
 
-  // 1) spot_letter (caça à letra em palavra real)
-  const availSpots = _seededShuffle(SPOT_WORDS.filter(isUnlocked), rand);
+  // 1) spot_letter (caça à letra em palavra real — somente palavras cujas letras já foram ensinadas)
+  const availSpots = _seededShuffle(SPOT_WORDS.filter(sw => isUnlocked(sw) && usesOnlyTaughtLetters(sw.word)), rand);
   for (const sw of availSpots.slice(0, 4)) {
     const plainLetters = [..._stripHarak(sw.word)].filter(c => LETTER_MAP.has(c));
     if (!plainLetters.length) continue;
@@ -260,8 +275,8 @@ function buildLessonSteps(unit, lesson, lIdx) {
     });
   }
 
-  // 2) blank (completar lacuna em frase real)
-  const availBlanks = _seededShuffle(BLANK_BANK.filter(isUnlocked), rand);
+  // 2) blank (completar lacuna em frase real — garante que nenhuma letra não ensinada apareça)
+  const availBlanks = _seededShuffle(BLANK_BANK.filter(b => isUnlocked(b) && usesOnlyTaughtLetters(`${b.pre}${b.post}${b.opts.join('')}`)), rand);
   for (const b of availBlanks.slice(0, 4)) {
     act2Pool.blank.push({
       type: 'blank',

@@ -352,6 +352,60 @@ function renderLabDraw() {
   ], { title: 'Ficha da Letra', badge: l.sun ? 'Solar' : 'Lunar' });
 }
 
+function _findGlyphStartGuide(glyph) {
+  // Calcula o ponto inicial real (topo para hastes verticais, topo-direito para traços RTL) a partir dos pixels do glifo
+  try {
+    const off = document.createElement('canvas');
+    off.width = 300; off.height = 140;
+    const octx = off.getContext('2d');
+    octx.fillStyle = '#fff';
+    octx.font = '600 70px "Noto Naskh Arabic", "Traditional Arabic", serif';
+    octx.textAlign = 'center';
+    octx.textBaseline = 'middle';
+    octx.fillText(glyph, 150, 71);
+    const data = octx.getImageData(0, 0, 300, 140).data;
+    let minX = 300, maxX = 0, minY = 140, maxY = 0, found = false;
+    for (let y = 0; y < 140; y++) {
+      for (let x = 0; x < 300; x++) {
+        if (data[(y * 300 + x) * 4 + 3] > 35) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+          found = true;
+        }
+      }
+    }
+    if (!found) return { sx: 740, sy: 175, ex: 650, ey: 175 };
+    const w = Math.max(1, maxX - minX), h = Math.max(1, maxY - minY);
+    const isVertical = h > w * 1.45;
+    if (isVertical) {
+      // Haste vertical (ex.: ا, ل): começa no topo da haste e desce
+      let topXSum = 0, topCnt = 0;
+      for (let y = minY; y <= Math.min(maxY, minY + 8); y++) {
+        for (let x = minX; x <= maxX; x++) {
+          if (data[(y * 300 + x) * 4 + 3] > 35) { topXSum += x; topCnt++; }
+        }
+      }
+      const cx = (topCnt ? topXSum / topCnt : (minX + maxX) / 2) * 4;
+      const sy = Math.max(58, minY * 4 - 16);
+      return { sx: cx + 34, sy, ex: cx + 34, ey: sy + 76 };
+    }
+    // Traço horizontal/curvo RTL: encontra a altura média da extremidade direita do glifo
+    let rightYSum = 0, rightCnt = 0;
+    for (let x = Math.max(minX, maxX - 10); x <= maxX; x++) {
+      for (let y = minY; y <= maxY; y++) {
+        if (data[(y * 300 + x) * 4 + 3] > 35) { rightYSum += y; rightCnt++; }
+      }
+    }
+    const sx = Math.min(1100, maxX * 4 + 14);
+    const sy = Math.max(70, (rightCnt ? rightYSum / rightCnt : (minY + maxY) / 2) * 4 - 38);
+    return { sx, sy, ex: sx - 86, ey: sy };
+  } catch (e) {
+    return { sx: 740, sy: 175, ex: 650, ey: 175 };
+  }
+}
+
 function drawGuideCanvas() {
   const cv = $('drawCanvas');
   if (!cv) return;
@@ -359,33 +413,41 @@ function drawGuideCanvas() {
   const light = document.documentElement.getAttribute('data-theme') === 'light';
   ctx.clearRect(0, 0, cv.width, cv.height);
 
-  // Linhas-guia (baseline e altura)
-  ctx.strokeStyle = light ? 'rgba(15,23,42,.12)' : 'rgba(255,255,255,.10)';
+  // Linhas-guia (altura e descendente) na paleta Verde Andaluz & Latão
+  ctx.strokeStyle = light ? 'rgba(19,36,30,.12)' : 'rgba(201,162,75,.14)';
   ctx.lineWidth = 2;
   ctx.setLineDash([10, 8]);
   ctx.beginPath(); ctx.moveTo(40, 140); ctx.lineTo(1160, 140); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(40, 420); ctx.lineTo(1160, 420); ctx.stroke();
   ctx.setLineDash([]);
-  // Baseline principal
-  ctx.strokeStyle = light ? 'rgba(37,99,235,.32)' : 'rgba(59,130,246,.35)';
+  // Baseline principal em latão suave
+  ctx.strokeStyle = light ? 'rgba(154,115,34,.40)' : 'rgba(201,162,75,.38)';
   ctx.lineWidth = 2.5;
   ctx.beginPath(); ctx.moveTo(40, 340); ctx.lineTo(1160, 340); ctx.stroke();
 
   if (LAB_STATE.drawGuide) {
     const l = AR_LETTERS[LAB_STATE.drawLetterIdx];
     const glyph = LAB_STATE.drawForm === 'iso' ? l.ar : l[LAB_STATE.drawForm];
-    ctx.fillStyle = light ? 'rgba(15,23,42,.12)' : 'rgba(243,244,246,.14)';
+    ctx.fillStyle = light ? 'rgba(19,36,30,.13)' : 'rgba(242,238,227,.14)';
     ctx.font = '600 280px "Noto Naskh Arabic", "Traditional Arabic", serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(glyph, cv.width / 2, 285);
-    // Ponto inicial dourado + seta direcional RTL
-    ctx.strokeStyle = light ? '#b47d04' : '#f5b93b';
-    ctx.fillStyle = light ? '#b47d04' : '#f5b93b';
+    // Ponto inicial adaptativo em latão + seta direcional
+    const g = _findGlyphStartGuide(glyph);
+    const guideColor = light ? '#9a7322' : '#e0c57e';
+    ctx.strokeStyle = guideColor;
+    ctx.fillStyle = guideColor;
     ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(760, 175); ctx.lineTo(665, 175); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(665, 175); ctx.lineTo(685, 162); ctx.lineTo(685, 188); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.arc(760, 175, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(g.sx, g.sy); ctx.lineTo(g.ex, g.ey); ctx.stroke();
+    const ang = Math.atan2(g.ey - g.sy, g.ex - g.sx);
+    ctx.beginPath();
+    ctx.moveTo(g.ex, g.ey);
+    ctx.lineTo(g.ex - 18 * Math.cos(ang - 0.55), g.ey - 18 * Math.sin(ang - 0.55));
+    ctx.lineTo(g.ex - 18 * Math.cos(ang + 0.55), g.ey - 18 * Math.sin(ang + 0.55));
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath(); ctx.arc(g.sx, g.sy, 10, 0, Math.PI * 2); ctx.fill();
   }
   LAB_STATE.drawPts = [];
   const fb = $('drawFeedback');
@@ -407,7 +469,7 @@ function initDrawCanvas() {
     const p = getPt(e);
     LAB_STATE.drawPts.push(p);
     const light = document.documentElement.getAttribute('data-theme') === 'light';
-    ctx.strokeStyle = light ? '#1d4ed8' : '#60a5fa';
+    ctx.strokeStyle = light ? '#165e46' : '#2bb585';
     ctx.lineWidth = 10;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';

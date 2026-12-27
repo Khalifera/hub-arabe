@@ -1,10 +1,4 @@
-// Ferramentas — Alfabeto 28, Vocabulário, Harakat, Analisador & Checklist
-function openTool(s) {
-  setTab('tools');
-  setScope(s);
-  togNav(false);
-}
-
+// Ferramentas — Vocabulário, Harakat, Analisador RTL & Checklist
 function setScope(s) {
   ['vocab', 'cult', 'harak', 'anlz'].forEach(k => {
     const p = $('t' + k[0].toUpperCase() + k.slice(1));
@@ -17,42 +11,6 @@ function setScope(s) {
   if (s === 'cult' && typeof renderCultureTab === 'function') renderCultureTab();
   if (s === 'harak') renderHarakGrid();
   if (s === 'anlz') renderAnalyzerPresets();
-}
-
-function renderAlphaTable() {
-  const q = ($('alphaSearch')?.value || '').trim().toLowerCase();
-  const flt = $('alphaFlt')?.value || 'all';
-  const rows = AR_LETTERS.filter(l => {
-    if (flt === 'nonconn' && !l.nonConn) return false;
-    if (flt === 'sun' && !l.sun) return false;
-    if (flt === 'moon' && l.sun) return false;
-    if (flt === 'enfatica' && l.group !== 'enfatica') return false;
-    if (flt === 'gutural' && l.group !== 'gutural') return false;
-    if (!q) return true;
-    return [l.name, l.ar, l.sound, l.group, l.tip, l.spoken, l.nonConn ? 'teimosa' : '', l.sun ? 'solar' : 'lunar'].join(' ').toLowerCase().includes(q);
-  });
-  const cnt = $('alphaCount');
-  if (cnt) cnt.textContent = `${rows.length} de ${AR_LETTERS.length} letras`;
-  $('alphaTbl').innerHTML = rows.map(l => `
-    <tr>
-      <td>${l.id}</td>
-      <td>
-        <b>${l.name}</b>
-        <div class="row" style="gap:4px;margin-top:2px">
-          ${l.nonConn ? '<span class="badge-stub">Teimosa</span>' : ''}
-          <span class="badge-stub ${l.sun ? 'badge-sun' : 'badge-moon'}">${l.sun ? 'Solar' : 'Lunar'}</span>
-        </div>
-      </td>
-      <td class="td-ar">${l.ar}</td>
-      <td class="td-ar">${l.init}</td>
-      <td class="td-ar">${l.med}</td>
-      <td class="td-ar">${l.fin}</td>
-      <td>
-        <div><span class="tr">${l.sound}</span> <span class="q-src">${l.ipa}</span></div>
-        <div class="muted-txt" style="font-size:12px">${l.spoken}</div>
-      </td>
-      <td>${audioBtn(l.ex.ar, '')}</td>
-    </tr>`).join('') || '<tr><td colspan="8"><div class="empty-state">Nenhuma letra encontrada para esse filtro.</div></td></tr>';
 }
 
 function renderVocabTable() {

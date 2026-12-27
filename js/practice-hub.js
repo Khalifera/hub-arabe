@@ -1,6 +1,66 @@
 // Hub de Letras & Central de Prática fora da Trilha (estilo Duolingo Practice Hub + Stories)
 const AR_MISTAKES_KEY = 'hub_ar_mistakes_v3';
 const AR_LETTERS_MAST_KEY = 'hub_ar_letters_v3';
+const AR_STORIES_DONE_KEY = 'hub_ar_stories_done_v1';
+
+function loadStoriesDone() {
+  try { return JSON.parse(localStorage.getItem(AR_STORIES_DONE_KEY) || '{}'); }
+  catch (e) { return {}; }
+}
+function markStoryDone(id) {
+  if (!id) return;
+  const d = loadStoriesDone();
+  d[id] = true;
+  try { localStorage.setItem(AR_STORIES_DONE_KEY, JSON.stringify(d)); } catch (e) {}
+}
+
+// Descobre letras e vocabulário já desbloqueados pelo progresso do aluno na trilha (com piso amigável para iniciantes)
+function getUnlockedPracticePool() {
+  const doneMap = typeof loadDoneLessons === 'function' ? loadDoneLessons() : {};
+  let maxUnitId = 1;
+  if (typeof UNITS !== 'undefined' && Array.isArray(UNITS)) {
+    for (const u of UNITS) {
+      if (u.lessons.some(l => doneMap[l.id])) maxUnitId = Math.max(maxUnitId, u.id);
+      if (u.lessons.every(l => doneMap[l.id])) maxUnitId = Math.max(maxUnitId, u.id + 1);
+    }
+  }
+  const lettersSet = new Set();
+  const wordsPlainSet = new Set();
+  if (typeof UNITS !== 'undefined' && Array.isArray(UNITS)) {
+    for (const u of UNITS) {
+      if (u.id > maxUnitId) break;
+      for (const l of u.lessons) {
+        if (l.emblem && LETTER_MAP.has(l.emblem)) lettersSet.add(l.emblem);
+        for (const s of (l.steps || [])) {
+          if (s.type === 'teach' && s.ar) {
+            for (const ch of s.ar) if (LETTER_MAP.has(ch)) lettersSet.add(ch);
+          }
+          if (s.ar && typeof stripHarakat === 'function') {
+            const p = stripHarakat(s.ar);
+            if (p.length >= 2) wordsPlainSet.add(p);
+          }
+        }
+      }
+    }
+  }
+  if (maxUnitId >= 5) AR_LETTERS.forEach(l => lettersSet.add(l.ar));
+  const letters = AR_LETTERS.filter(l => lettersSet.has(l.ar));
+  const cleanVocab = AR_VOCAB.filter(v => !v.ar.includes('/') && !v.ar.includes('('));
+  let vocab = cleanVocab.filter(v => {
+    const vp = typeof stripHarakat === 'function' ? stripHarakat(v.plain || v.ar) : v.plain;
+    if (wordsPlainSet.has(vp)) return true;
+    return maxUnitId >= 5 ? Number(v.level || 1) <= (maxUnitId >= 12 ? 3 : 2) : [...vp].every(c => !LETTER_MAP.has(c) || lettersSet.has(c));
+  });
+  if (vocab.length < 6) {
+    const lvl1 = cleanVocab.filter(v => Number(v.level || 1) === 1);
+    vocab = [...new Map([...vocab, ...lvl1].map(v => [v.plain, v])).values()].slice(0, Math.max(8, vocab.length));
+  }
+  return {
+    maxUnitId,
+    letters: letters.length >= 4 ? letters : AR_LETTERS.slice(0, 6),
+    vocab: vocab.length >= 6 ? vocab : cleanVocab.slice(0, 8)
+  };
+}
 
 function loadMistakes() {
   try { return JSON.parse(localStorage.getItem(AR_MISTAKES_KEY) || '[]'); }
@@ -216,7 +276,7 @@ function renderLettersHub() {
         { ch: 'ء', tr: 'ʾ (solta)', ex: 'مَاءٌ' },
         { ch: 'أ', tr: 'ʾa / ʾu', ex: 'أَبٌ' },
         { ch: 'إ', tr: 'ʾi', ex: 'إِلَى' },
-        { ch: 'ؤ', tr: 'ʾ sobre و', ex: 'مَاذَا' },
+        { ch: 'ؤ', tr: 'ʾ sobre و', ex: 'سُؤَالٌ' },
         { ch: 'ئ', tr: 'ʾ sobre ي', ex: 'عَائِلَةٌ' }
       ].map(x => `<button type="button" class="char-sec-tile" onclick="speakAr('${escAttr(x.ex)}')" aria-label="Hamza ${x.ch}"><span class="ar ar-lg">${x.ch}</span><span class="st-name">${x.tr}</span></button>`).join('')}</div>
     </div>
@@ -233,9 +293,9 @@ function renderLettersHub() {
     <div class="doc-block">
       <div class="card-hd"><h3>Vogais Curtas (Harakat)</h3><span class="pill">Categoria 4/6</span></div>
       <div class="char-sec-grid" dir="rtl">${[
-        { ch: 'بَ', tr: 'Fatḥa (a)', ex: 'بَا' },
-        { ch: 'بِ', tr: 'Kasra (i)', ex: 'بِي' },
-        { ch: 'بُ', tr: 'Ḍamma (u)', ex: 'بُو' }
+        { ch: 'بَ', tr: 'Fatḥa (a curto)', ex: 'بَ' },
+        { ch: 'بِ', tr: 'Kasra (i curto)', ex: 'بِ' },
+        { ch: 'بُ', tr: 'Ḍamma (u curto)', ex: 'بُ' }
       ].map(x => `<button type="button" class="char-sec-tile" onclick="speakAr('${escAttr(x.ex)}')"><span class="ar ar-lg">${x.ch}</span><span class="st-name">${x.tr}</span></button>`).join('')}</div>
     </div>
 
@@ -245,7 +305,7 @@ function renderLettersHub() {
         { ch: 'بْ', tr: 'Sukūn (pausa)', ex: 'مَكْتَبٌ' },
         { ch: 'بّ', tr: 'Shadda (dobra)', ex: 'مُعَلِّمٌ' },
         { ch: 'بًا', tr: '-an', ex: 'شُكْرًا' },
-        { ch: 'بٍ', tr: '-in', ex: 'بَيْتٌ' },
+        { ch: 'بٍ', tr: '-in', ex: 'بَيْتٍ' },
         { ch: 'بٌ', tr: '-un', ex: 'كِتَابٌ' },
         { ch: 'آ', tr: 'Madda (ā)', ex: 'آ' }
       ].map(x => `<button type="button" class="char-sec-tile" onclick="speakAr('${escAttr(x.ex)}')"><span class="ar ar-lg">${x.ch}</span><span class="st-name">${x.tr}</span></button>`).join('')}</div>
@@ -271,9 +331,10 @@ function selectScriptLetter(i) {
 }
 
 function startLettersDrill() {
-  const pool = shuffle(AR_LETTERS).slice(0, 6);
+  const unlocked = getUnlockedPracticePool().letters;
+  const pool = shuffle(unlocked).slice(0, 6);
   const steps = pool.map(target => {
-    const dist = shuffle(AR_LETTERS.filter(x => x.id !== target.id)).slice(0, 3);
+    const dist = shuffle(unlocked.filter(x => x.id !== target.id)).slice(0, 3);
     const opts = shuffle([target, ...dist]);
     const form = pick(['init', 'med', 'fin']);
     const useAudio = Math.random() < 0.45;
@@ -293,6 +354,7 @@ function startLettersDrill() {
       type: 'mc',
       prompt: `Que letra aparece nesta forma ${fLbl}?`,
       ar: target[form],
+      hideAudio: true,
       opts: opts.map(o => `${o.name} (${o.sound})`),
       ans: opts.findIndex(o => o.id === target.id),
       explain: `${target.name} (${target.ar}) — ${target.tip}`,
@@ -376,9 +438,10 @@ function startMistakesReview() {
 }
 
 function startListeningDrill() {
-  const pool = shuffle(AR_VOCAB.filter(v => !v.ar.includes('/') && !v.ar.includes('('))).slice(0, 6);
+  const unlockedVocab = getUnlockedPracticePool().vocab;
+  const pool = shuffle(unlockedVocab).slice(0, 6);
   const steps = pool.map(item => {
-    const dist = shuffle(AR_VOCAB.filter(v => v.plain !== item.plain && !v.ar.includes('/'))).slice(0, 3);
+    const dist = shuffle(unlockedVocab.filter(v => v.plain !== item.plain)).slice(0, 3);
     const opts = shuffle([item, ...dist]);
     return {
       type: 'audio_mc',
@@ -416,20 +479,26 @@ function startMinimalPairsDrill() {
 
 function startDictationDrill() {
   const bank = [
-    { ar: 'كِتَابٌ', accept: ['kitab', 'kitaab', 'kitabun'], hint: 'Significa “livro”.', explain: 'كِتَابٌ (kitāb) = livro.' },
-    { ar: 'بَيْتٌ', accept: ['bayt', 'bet', 'baytun'], hint: 'Significa “casa”.', explain: 'بَيْتٌ (bayt / bēt) = casa.' },
-    { ar: 'قَهْوَةٌ', accept: ['qahwa', 'ahwa', 'gahwa'], hint: 'Bebida famosa vinda do Iêmen.', explain: 'قَهْوَةٌ (qahwa / ʾahwa) = café.' },
-    { ar: 'شُكْرًا', accept: ['shukran', 'xukran'], hint: 'Expressão de gratidão.', explain: 'شُكْرًا (shukran) = obrigado(a).' },
-    { ar: 'سَلَامٌ', accept: ['salam', 'salaam', 'salamun'], hint: 'Significa “paz”.', explain: 'سَلَامٌ (salām) = paz.' },
-    { ar: 'مَدْرَسَةٌ', accept: ['madrasa', 'madrasah'], hint: 'Lugar das lições (escola).', explain: 'مَدْرَسَةٌ (madrasa) = escola.' },
-    { ar: 'مَكْتَبٌ', accept: ['maktab', 'maktabun'], hint: 'Escritório / mesa.', explain: 'مَكْتَبٌ (maktab) = escritório.' },
-    { ar: 'شَمْسٌ', accept: ['shams', 'xams', 'shamsun'], hint: 'Significa “sol”.', explain: 'شَمْسٌ (shams) = sol.' },
-    { ar: 'خُبْزٌ', accept: ['khubz', 'khubzun'], hint: 'Significa “pão”.', explain: 'خُبْزٌ (khubz) = pão.' },
-    { ar: 'دَرْسٌ', accept: ['dars', 'darsun'], hint: 'Significa “lição”.', explain: 'دَرْسٌ (dars) = lição.' },
-    { ar: 'فُنْدُقٌ', accept: ['funduq', 'fundu'], hint: 'Onde você faz check-in.', explain: 'فُنْدُقٌ (funduq) = hotel.' },
-    { ar: 'سُوقٌ', accept: ['suq', 'souq', 'sook'], hint: 'Mercado tradicional.', explain: 'سُوقٌ (sūq) = mercado.' }
+    { minUnit: 1, ar: 'دَار', accept: ['dar', 'daar'], hint: 'Significa “lar / casa”.', explain: 'دَار (dār) = lar / casa.' },
+    { minUnit: 1, ar: 'دُور', accept: ['dur', 'duur'], hint: 'Significa “lares / casas”.', explain: 'دُور (dūr) = lares / casas.' },
+    { minUnit: 1, ar: 'بَاب', accept: ['bab', 'baab'], hint: 'Significa “porta”.', explain: 'بَاب (bāb) = porta.' },
+    { minUnit: 2, ar: 'بَيْتٌ', accept: ['bayt', 'bet', 'baytun'], hint: 'Significa “casa”.', explain: 'بَيْتٌ (bayt / bēt) = casa.' },
+    { minUnit: 2, ar: 'بِنْتٌ', accept: ['bint', 'bintun'], hint: 'Significa “menina / filha”.', explain: 'بِنْتٌ (bint) = menina / filha.' },
+    { minUnit: 2, ar: 'دَرْسٌ', accept: ['dars', 'darsun'], hint: 'Significa “lição”.', explain: 'دَرْسٌ (dars) = lição.' },
+    { minUnit: 2, ar: 'خُبْزٌ', accept: ['khubz', 'khubzun'], hint: 'Significa “pão”.', explain: 'خُبْزٌ (khubz) = pão.' },
+    { minUnit: 3, ar: 'كِتَابٌ', accept: ['kitab', 'kitaab', 'kitabun'], hint: 'Significa “livro”.', explain: 'كِتَابٌ (kitāb) = livro.' },
+    { minUnit: 3, ar: 'قَهْوَةٌ', accept: ['qahwa', 'ahwa', 'gahwa'], hint: 'Bebida famosa vinda do Iêmen.', explain: 'قَهْوَةٌ (qahwa / ʾahwa) = café.' },
+    { minUnit: 4, ar: 'سَلَامٌ', accept: ['salam', 'salaam', 'salamun'], hint: 'Significa “paz”.', explain: 'سَلَامٌ (salām) = paz.' },
+    { minUnit: 5, ar: 'شُكْرًا', accept: ['shukran', 'xukran'], hint: 'Expressão de gratidão.', explain: 'شُكْرًا (shukran) = obrigado(a).' },
+    { minUnit: 5, ar: 'مَكْتَبٌ', accept: ['maktab', 'maktabun'], hint: 'Escritório / mesa.', explain: 'مَكْتَبٌ (maktab) = escritório.' },
+    { minUnit: 6, ar: 'شَمْسٌ', accept: ['shams', 'xams', 'shamsun'], hint: 'Significa “sol”.', explain: 'شَمْسٌ (shams) = sol.' },
+    { minUnit: 6, ar: 'مَدْرَسَةٌ', accept: ['madrasa', 'madrasah'], hint: 'Lugar das lições (escola).', explain: 'مَدْرَسَةٌ (madrasa) = escola.' },
+    { minUnit: 11, ar: 'سُوقٌ', accept: ['suq', 'souq', 'sook'], hint: 'Mercado tradicional.', explain: 'سُوقٌ (sūq) = mercado.' },
+    { minUnit: 17, ar: 'فُنْدُقٌ', accept: ['funduq', 'fundu'], hint: 'Onde você faz check-in.', explain: 'فُنْدُقٌ (funduq) = hotel.' }
   ];
-  const steps = shuffle(bank).slice(0, 6).map(item => ({
+  const maxU = getUnlockedPracticePool().maxUnitId;
+  const avail = bank.filter(b => b.minUnit <= Math.max(2, maxU));
+  const steps = shuffle(avail.length >= 6 ? avail : bank.slice(0, 6)).slice(0, 6).map(item => ({
     type: 'input',
     prompt: 'Ouça e digite a transliteração simples da palavra:',
     ar: item.ar,
@@ -472,13 +541,25 @@ function stopMatchTimer() {
 
 function startMatchMadness() {
   stopMatchTimer();
-  const pairs = shuffle(AR_VOCAB.filter(v => !v.ar.includes('/') && !v.ar.includes('(') && v.ar.length <= 24)).slice(0, 5);
+  const unlockedVocab = getUnlockedPracticePool().vocab.filter(v => v.ar.length <= 24);
+  const basePool = unlockedVocab.length >= 5 ? unlockedVocab : AR_VOCAB.filter(v => !v.ar.includes('/') && !v.ar.includes('(') && v.ar.length <= 24);
+  const pairs = shuffle(basePool).slice(0, 5);
+  const arList = shuffle(pairs);
+  let ptList = shuffle(pairs);
+  if (pairs.length >= 2) {
+    for (let tries = 0; tries < 12; tries++) {
+      if (ptList.every((p, r) => p.plain !== arList[r].plain)) break;
+      ptList = shuffle(pairs);
+    }
+  }
   MATCH_STATE = {
     pairs,
-    arList: shuffle(pairs),
-    ptList: shuffle(pairs),
+    arList,
+    ptList,
     selAr: null,
     selPt: null,
+    missAr: null,
+    missPt: null,
     matched: new Set(),
     secs: 60,
     combo: 0
@@ -511,12 +592,12 @@ function renderMatchBoard() {
     </div>
     <div class="match-grid">
       <div class="col" style="gap:8px">${st.arList.map(p => {
-        const isM = st.matched.has(p.plain), isS = st.selAr === p.plain;
-        return `<button type="button" class="choice-btn match-btn${isM ? ' ok' : ''}${isS ? ' sel' : ''}" ${isM ? 'disabled' : ''} onclick="pickMatch('ar','${escAttr(p.plain)}','${escAttr(p.ar)}')"><span class="ar ar-md">${p.ar}</span></button>`;
+        const isM = st.matched.has(p.plain), isS = st.selAr === p.plain, isMiss = st.missAr === p.plain;
+        return `<button type="button" class="choice-btn match-btn${isM ? ' ok' : ''}${isS ? ' sel' : ''}${isMiss ? ' miss' : ''}" ${isM ? 'disabled' : ''} onclick="pickMatch('ar','${escAttr(p.plain)}','${escAttr(p.ar)}')"><span class="ar ar-md">${p.ar}</span></button>`;
       }).join('')}</div>
       <div class="col" style="gap:8px">${st.ptList.map(p => {
-        const isM = st.matched.has(p.plain), isS = st.selPt === p.plain;
-        return `<button type="button" class="choice-btn match-btn${isM ? ' ok' : ''}${isS ? ' sel' : ''}" ${isM ? 'disabled' : ''} onclick="pickMatch('pt','${escAttr(p.plain)}','')"><b>${p.pt}</b></button>`;
+        const isM = st.matched.has(p.plain), isS = st.selPt === p.plain, isMiss = st.missPt === p.plain;
+        return `<button type="button" class="choice-btn match-btn${isM ? ' ok' : ''}${isS ? ' sel' : ''}${isMiss ? ' miss' : ''}" ${isM ? 'disabled' : ''} onclick="pickMatch('pt','${escAttr(p.plain)}','')"><b>${p.pt}</b></button>`;
       }).join('')}</div>
     </div>
   </div>`;
@@ -525,6 +606,8 @@ function renderMatchBoard() {
 
 function pickMatch(side, id, arText) {
   if (!MATCH_STATE) return;
+  MATCH_STATE.missAr = null;
+  MATCH_STATE.missPt = null;
   if (side === 'ar') {
     MATCH_STATE.selAr = id;
     if (arText) speakAr(arText);
@@ -546,6 +629,8 @@ function pickMatch(side, id, arText) {
     } else {
       MATCH_STATE.combo = 0;
       playChime(false);
+      MATCH_STATE.missAr = MATCH_STATE.selAr;
+      MATCH_STATE.missPt = MATCH_STATE.selPt;
       MATCH_STATE.selAr = null;
       MATCH_STATE.selPt = null;
     }
@@ -556,7 +641,10 @@ function pickMatch(side, id, arText) {
 function renderMatchEnd(won) {
   const sub = $('practiceSubStage');
   if (!sub) return;
-  if (won) awardXp(20);
+  if (won) {
+    awardXp(20);
+    if (typeof bumpQuestProgress === 'function') bumpQuestProgress({ drills: 1 });
+  }
   sub.innerHTML = `<div class="sprint-box sprint-done">
     <div class="ar ar-xl" style="color:var(--gold)">${won ? 'مُمْتَاز!' : 'حَاوِلْ مَرَّةً أُخْرَى'}</div>
     <h3>${won ? 'Todos os pares em tempo recorde! +20 XP' : 'Tempo esgotado — tente novamente!'}</h3>
@@ -574,15 +662,19 @@ function openStoriesList() {
   stopMatchTimer();
   const sub = $('practiceSubStage');
   if (!sub) return;
+  const doneStories = loadStoriesDone();
   sub.innerHTML = `<div class="col" style="gap:12px">
     <div class="card-hd"><h3>Mini-Histórias Interativas</h3><button type="button" class="bs" onclick="$('practiceSubStage').innerHTML=''">Fechar</button></div>
-    <div class="cult-grid">${AR_STORIES.map(s => `
+    <div class="cult-grid">${AR_STORIES.map(s => {
+      const isDone = !!doneStories[s.id];
+      return `
       <div class="cognate-card">
-        <div class="card-hd"><span class="ar ar-md" style="color:var(--gold-tx)">${s.ar}</span><span class="pill">${s.level}</span></div>
+        <div class="card-hd"><span class="ar ar-md" style="color:var(--gold-tx)">${s.ar}</span><div class="row" style="gap:5px">${isDone ? `<span class="badge-stub">${iconSvg('check', 'ico ico-xs')}<span>Concluída</span></span>` : ''}<span class="pill">${s.level}</span></div></div>
         <h4>${s.title}</h4>
         <p class="muted-txt" style="font-size:13px">${s.desc}</p>
-        <button type="button" class="bp" onclick="startStory('${s.id}')">Ler e ouvir</button>
-      </div>`).join('')}</div>
+        <button type="button" class="${isDone ? 'ba' : 'bp'}" onclick="startStory('${s.id}')">${isDone ? 'Reler história' : 'Ler e ouvir'}</button>
+      </div>`;
+    }).join('')}</div>
   </div>`;
   sub.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
@@ -590,7 +682,7 @@ function openStoriesList() {
 function startStory(id) {
   const s = AR_STORIES.find(x => x.id === id);
   if (!s) return;
-  STORY_CUR = { story: s, step: 0, waitingQ: false, answeredQ: false, lastOk: false };
+  STORY_CUR = { story: s, step: 0, waitingQ: false, answeredQ: false, lastOk: false, wrongIdxs: [], _rewarded: false };
   renderStoryStep();
 }
 
@@ -605,9 +697,11 @@ function renderStoryStep() {
   const linesHtml = shown.map(item => {
     if (item.q) {
       if (item === cur && !STORY_CUR.answeredQ) {
+        const wrongSet = new Set(STORY_CUR.wrongIdxs || []);
         return `<div class="story-q">
           <b>${item.q.prompt}</b>
-          <div class="col" style="gap:6px;margin-top:8px">${item.q.opts.map((o, i) => `<button type="button" class="choice-btn" style="min-height:46px;padding:10px" onclick="answerStoryQ(${i})">${o}</button>`).join('')}</div>
+          <div class="col" style="gap:6px;margin-top:8px">${item.q.opts.map((o, i) => `<button type="button" class="choice-btn${wrongSet.has(i) ? ' er' : ''}" ${wrongSet.has(i) ? 'disabled' : ''} style="min-height:46px;padding:10px" onclick="answerStoryQ(${i})">${o}</button>`).join('')}</div>
+          ${wrongSet.size ? '<div class="story-err-msg">Quase! Releia a fala anterior e escolha outra alternativa.</div>' : ''}
         </div>`;
       }
       return `<div class="spoke-box"><span class="spoke-hd">Compreensão</span><span class="row" style="gap:6px">${iconSvg('check', 'ico ico-sm')}<span>${item.q.explain}</span></span></div>`;
@@ -622,8 +716,13 @@ function renderStoryStep() {
   }).join('');
 
   if (isDone) {
-    awardXp(20);
-    playChime(true);
+    if (!STORY_CUR._rewarded) {
+      STORY_CUR._rewarded = true;
+      markStoryDone(story.id);
+      awardXp(20);
+      if (typeof bumpQuestProgress === 'function') bumpQuestProgress({ drills: 1 });
+      playChime(true);
+    }
     sub.innerHTML = `<div class="sprint-box sprint-done">
       <div class="ar ar-xl" style="color:var(--gold)">أَحْسَنْتَ!</div>
       <h3>História “${story.title}” concluída • +20 XP</h3>
@@ -641,13 +740,14 @@ function renderStoryStep() {
     <div class="col" style="gap:10px">${linesHtml}</div>
     ${!blockNext ? `<div class="row" style="justify-content:flex-end"><button type="button" class="bp" onclick="advanceStory()">Continuar</button></div>` : ''}
   </div>`;
-  if (cur && cur.ar) speakAr(cur.ar);
+  if (cur && cur.ar && (!STORY_CUR.wrongIdxs || !STORY_CUR.wrongIdxs.length)) speakAr(cur.ar);
 }
 
 function advanceStory() {
   if (!STORY_CUR) return;
   STORY_CUR.step++;
   STORY_CUR.answeredQ = false;
+  STORY_CUR.wrongIdxs = [];
   renderStoryStep();
 }
 
@@ -658,10 +758,14 @@ function answerStoryQ(idx) {
   if (idx === cur.q.ans) {
     playChime(true);
     STORY_CUR.answeredQ = true;
+    STORY_CUR.wrongIdxs = [];
     STORY_CUR.step++;
     renderStoryStep();
   } else {
     playChime(false);
+    if (!STORY_CUR.wrongIdxs) STORY_CUR.wrongIdxs = [];
+    if (!STORY_CUR.wrongIdxs.includes(idx)) STORY_CUR.wrongIdxs.push(idx);
+    renderStoryStep();
   }
 }
 
