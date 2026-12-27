@@ -111,15 +111,24 @@ function bumpQuestProgress({ lessons = 0, combo = 0, drills = 0 } = {}) {
 }
 
 function renderDailyQuestsAside() {
+  const q = loadQuests();
+  const srs = getSrsStats();
+  const doneCnt = [q.claimed.lessons, q.claimed.combo, q.claimed.drills].filter(Boolean).length;
+  const mqTxt = $('mobQuestsTxt'), mqBar = $('mobQuestsBar'), mBtn = $('mobHudBtn');
+  if (mqTxt) mqTxt.textContent = `${doneCnt}/3`;
+  if (mqBar) {
+    mqBar.style.transform = `scaleX(${doneCnt / 3})`;
+    mqBar.classList.toggle('gold', doneCnt === 3);
+  }
+  if (mBtn) mBtn.textContent = srs.due > 0 ? `Revisar (${srs.due})` : 'Sessão rápida';
+
   const box = $('asideQuests');
   if (!box) return;
-  const q = loadQuests();
   const list = [
     { label: 'Concluir 1 lição da trilha', cur: Math.min(1, q.lessons), target: 1, done: q.claimed.lessons },
     { label: 'Acertar 5 seguidas (combo)', cur: Math.min(5, q.bestCombo), target: 5, done: q.claimed.combo },
     { label: 'Fazer 1 treino em Praticar', cur: Math.min(1, q.drills), target: 1, done: q.claimed.drills }
   ];
-  const srs = getSrsStats();
   box.innerHTML = list.map(it => `
     <div class="quest-row${it.done ? ' done' : ''}">
       <div class="card-hd" style="gap:6px">

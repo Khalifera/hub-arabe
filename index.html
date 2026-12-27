@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="theme-color" id="metaTheme" content="#0d1815"/>
-<title>Hub de Árabe — v6.5</title>
+<title>Hub de Árabe — v7.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -68,6 +68,18 @@
 
   <!-- Conteúdo Principal -->
   <main id="mainStage" class="duo-main">
+    <section class="mob-hud-strip" aria-label="Meta e missões de hoje">
+      <div class="mob-hud-cell">
+        <div class="card-hd" style="gap:6px"><span class="hs-lbl">Meta diária</span><span id="mobGoalTxt" class="meta-count">0 / 50 XP</span></div>
+        <div class="pbar pbar-sm"><div id="mobGoalBar" class="pfill gold"></div></div>
+      </div>
+      <div class="mob-hud-cell">
+        <div class="card-hd" style="gap:6px"><span class="hs-lbl">Missões</span><span id="mobQuestsTxt" class="meta-count">0/3</span></div>
+        <div class="pbar pbar-sm"><div id="mobQuestsBar" class="pfill"></div></div>
+      </div>
+      <button type="button" id="mobHudBtn" class="ba mob-hud-btn" onclick="startQuickSprint()">Sessão rápida</button>
+    </section>
+
     <!-- 1. APRENDER (Trilha 6 Unidades / 42 Lições) -->
     <section id="vPath" class="stage-view">
       <div id="pathContent" class="col" style="gap:20px"></div>
@@ -143,7 +155,7 @@
       <div id="progressContent" class="col" style="gap:18px"></div>
     </section>
 
-    <footer>Hub de Árabe v6.5 · 3 Seções / 18 Unidades / 216 lições · Verde Andaluz &amp; Latão · áudio neural árabe (ar-SA-HamedNeural).</footer>
+    <footer>Hub de Árabe v7.0 · 3 Seções / 18 Unidades / 216 lições · Verde Andaluz &amp; Latão · áudio neural árabe (ar-SA-HamedNeural).</footer>
   </main>
 
   <!-- Painel Lateral Direito (Desktop) -->

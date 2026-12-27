@@ -74,19 +74,46 @@ function runAnalyzer() {
 }
 
 const AR_CHKS = [
-  ['a1', 'Identificar a direção RTL e as 6 letras teimosas (ا د ذ ر ز و).'],
-  ['a2', 'Diferenciar a família dos barcos (ب ت ث ن ي) pelos pontos.'],
-  ['a3', 'Reconhecer e pronunciar ج ح خ e د ذ ر ز.'],
-  ['a4', 'Sentir a diferença entre leves (س ت د ذ) e enfáticas (ص ط ض ظ).'],
-  ['a5', 'Treinar sons guturais (ع غ ف ق ك) e a variação de ق na fala.'],
-  ['a6', 'Reconhecer ligadura لا, Tāʾ marbūṭa (ة), ى e Hamza (ء).'],
-  ['h1', 'Ler palavras simples com Fatḥa, Kasra e Ḍamma.'],
-  ['h2', 'Distinguir vogais curtas × vogais longas (ا و ي).'],
-  ['h3', 'Aplicar Sukūn, Shadda e diferenciar letras solares × lunares em الـ.'],
-  ['c1', 'Cumprimentar, agradecer e se apresentar (MSA + fala).'],
-  ['c2', 'Formar posse com sufixos (ـِي، ـكَ، ـهُ، ـهَا) e frases nominais.'],
-  ['g1', 'Extrair a raiz triconsonantal e usar negação (لَا / مَا / مِش).']
+  ['a1', 'Identificar a direção RTL e as 6 letras teimosas (ا د ذ ر ز و).', 'Unidade 1'],
+  ['a2', 'Diferenciar a família dos barcos (ب ت ث ن ي) pelos pontos.', 'Unidade 2'],
+  ['a3', 'Reconhecer e pronunciar ج ح خ e د ذ ر ز.', 'Unidade 2'],
+  ['a4', 'Sentir a diferença entre leves (س ت د ذ) e enfáticas (ص ط ض ظ).', 'Unidade 3'],
+  ['a5', 'Treinar sons guturais (ع غ ف ق ك) e a variação de ق na fala.', 'Unidade 3'],
+  ['a6', 'Reconhecer ligadura لا, Tāʾ marbūṭa (ة), ى e Hamza (ء).', 'Unidade 4'],
+  ['h1', 'Ler palavras simples com Fatḥa, Kasra e Ḍamma.', 'Unidade 5'],
+  ['h2', 'Distinguir vogais curtas × vogais longas (ا و ي).', 'Unidade 5'],
+  ['h3', 'Aplicar Sukūn, Shadda e diferenciar letras solares × lunares em الـ.', 'Unidade 6'],
+  ['c1', 'Cumprimentar, agradecer e se apresentar (MSA + fala).', 'Unidade 10'],
+  ['c2', 'Formar posse com sufixos (ـِي، ـكَ، ـهُ، ـهَا) e frases nominais.', 'Unidade 9'],
+  ['g1', 'Extrair a raiz triconsonantal e usar negação (لَا / مَا / مِش).', 'Unidade 14–18']
 ];
+
+function getAutoChkMap() {
+  const doneMap = typeof loadDoneLessons === 'function' ? loadDoneLessons() : {};
+  const letterMast = typeof loadLetterMastery === 'function' ? loadLetterMastery() : {};
+  const storiesDone = typeof loadStoriesDone === 'function' ? loadStoriesDone() : {};
+  const countUnitDone = uid => {
+    if (typeof UNITS === 'undefined' || !Array.isArray(UNITS)) return 0;
+    const u = UNITS.find(x => x.id === uid);
+    return u ? u.lessons.filter(l => doneMap[l.id]).length : 0;
+  };
+  const mastLetters = Object.values(letterMast).filter(v => v >= 3).length;
+  const storiesCnt = Object.values(storiesDone).filter(Boolean).length;
+  return {
+    a1: countUnitDone(1) >= 6,
+    a2: countUnitDone(2) >= 5,
+    a3: countUnitDone(2) >= 12,
+    a4: countUnitDone(3) >= 6,
+    a5: countUnitDone(3) >= 12,
+    a6: countUnitDone(4) >= 12 || mastLetters >= 14,
+    h1: countUnitDone(5) >= 5,
+    h2: countUnitDone(5) >= 12,
+    h3: countUnitDone(6) >= 4,
+    c1: countUnitDone(10) >= 6 || storiesCnt >= 1,
+    c2: countUnitDone(9) >= 6,
+    g1: countUnitDone(14) >= 6 || countUnitDone(18) >= 6
+  };
+}
 
 function getChkStore() {
   try { return JSON.parse(localStorage.getItem('hub_ar_chk_v1') || '{}'); }
@@ -118,20 +145,32 @@ function closeResetDlg() {
 }
 function confirmRstChk() {
   try { localStorage.removeItem('hub_ar_chk_v1'); } catch (e) {}
-  document.querySelectorAll('#chkBox input').forEach(b => { b.checked = false; });
-  updChk();
+  mountChecklist();
   closeResetDlg();
 }
 
 function mountChecklist() {
   const sv = getChkStore();
+  const autoMap = getAutoChkMap();
   const box = $('chkBox');
   if (!box) return;
-  box.innerHTML = AR_CHKS.map(([k, t]) => `<li><label class="inline-chk" style="color:var(--tx);font-size:14px;gap:10px"><input type="checkbox" data-k="${k}" ${sv[k] ? 'checked' : ''}/><span>${t}</span></label></li>`).join('');
+  box.innerHTML = AR_CHKS.map(([k, t, tag]) => {
+    const isAuto = !!autoMap[k];
+    const isDone = isAuto || !!sv[k];
+    return `<li class="chk-item${isDone ? ' done' : ''}">
+      <label class="inline-chk" style="color:var(--tx);font-size:13.5px;gap:10px;flex:1">
+        <input type="checkbox" data-k="${k}" ${isDone ? 'checked' : ''} ${isAuto ? 'disabled' : ''}/>
+        <span>${t}</span>
+      </label>
+      <span class="${isAuto ? 'badge-stub' : 'pill'}">${isAuto ? 'Conquistado' : tag}</span>
+    </li>`;
+  }).join('');
   box.querySelectorAll('input').forEach(cb => cb.addEventListener('change', () => {
     const c = getChkStore();
     c[cb.dataset.k] = cb.checked;
     try { localStorage.setItem('hub_ar_chk_v1', JSON.stringify(c)); } catch (e) {}
+    const li = cb.closest ? cb.closest('.chk-item') : null;
+    if (li) li.classList.toggle('done', cb.checked);
     updChk();
   }));
   updChk();

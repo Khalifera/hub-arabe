@@ -65,7 +65,7 @@ function renderProgressPage() {
   box.innerHTML = `
     <div class="hub-head">
       <div><h2>Seu Progresso</h2><p class="muted-txt">Acompanhe ofensiva, meta diária, unidades concluídas e marcos do idioma.</p></div>
-      <button type="button" class="bs" onclick="openResetDlg()">Resetar checklist</button>
+      <button type="button" class="bs" onclick="openResetDlg()">Limpar marcações manuais</button>
     </div>
     <div class="hero-stats">
       <div class="hero-stat"><span class="hs-lbl">Patente</span><span class="hs-val"><span class="ar ar-inline">${rank.ar}</span> ${rank.pt}</span><span class="q-src">Total: ${st.xp} XP</span></div>
@@ -77,7 +77,7 @@ function renderProgressPage() {
       <div class="col" style="gap:10px">${unitRows}</div>
     </div>
     <div class="doc-block">
-      <div class="card-hd"><h3>Marcos de Estudo (Checklist)</h3><span id="pTxt" class="ok">0%</span></div>
+      <div class="card-hd"><h3>Marcos &amp; Conquistas (Automático + Autoavaliação)</h3><span id="pTxt" class="ok">0%</span></div>
       <div class="pbar"><div id="pFill" class="pfill"></div></div>
       <ul id="chkBox"></ul>
     </div>`;

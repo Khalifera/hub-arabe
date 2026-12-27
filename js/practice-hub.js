@@ -364,6 +364,23 @@ function startLettersDrill() {
   launchPlayer({ title: 'Treino de Letras', reward: 15, steps, isDrill: true });
 }
 
+function showPracticeSubStage() {
+  const gw = $('practiceGridWrap');
+  if (gw) gw.classList.add('is-hidden');
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function closePracticeSubView() {
+  stopMatchTimer();
+  STORY_CUR = null;
+  const sub = $('practiceSubStage');
+  if (sub) sub.innerHTML = '';
+  const gw = $('practiceGridWrap');
+  if (gw) gw.classList.remove('is-hidden');
+  renderPracticeHub();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
 // ==================== CENTRAL DE PRÁTICA (FORA DA TRILHA) ====================
 function renderPracticeHub() {
   const box = $('practiceHubContent');
@@ -371,6 +388,7 @@ function renderPracticeHub() {
   const mistakes = loadMistakes().length;
 
   box.innerHTML = `
+    <div id="practiceGridWrap" class="col" style="gap:18px">
     <div class="hub-head">
       <div>
         <h2>Central de Prática</h2>
@@ -424,6 +442,7 @@ function renderPracticeHub() {
         <p>Explore famílias de 3 letras e treine leitura sem vogais curtas.</p>
       </button>
     </div>
+    </div>
     <div id="practiceSubStage" class="col"></div>`;
 }
 
@@ -431,7 +450,8 @@ function startMistakesReview() {
   const list = loadMistakes();
   if (!list.length) {
     const sub = $('practiceSubStage');
-    if (sub) sub.innerHTML = `<div class="empty-box"><span class="phub-ico">${iconSvg('spark')}</span><b>Zero erros pendentes!</b><p class="muted-txt">Quando você errar uma questão nas lições ou treinos, ela aparece automaticamente aqui.</p><button type="button" class="ba" onclick="startListeningDrill()">Fazer Treino Auditivo</button></div>`;
+    showPracticeSubStage();
+    if (sub) sub.innerHTML = `<div class="empty-box"><span class="phub-ico">${iconSvg('spark')}</span><b>Zero erros pendentes!</b><p class="muted-txt">Quando você errar uma questão nas lições ou treinos, ela aparece automaticamente aqui.</p><div class="row" style="justify-content:center"><button type="button" class="ba" onclick="startListeningDrill()">Fazer Treino Auditivo</button><button type="button" class="bs" onclick="closePracticeSubView()">← Voltar para Praticar</button></div></div>`;
     return;
   }
   launchPlayer({ title: 'Revisão de Erros', reward: 15, steps: shuffle(list).slice(0, 6), isMistakeReview: true, isDrill: true });
@@ -583,6 +603,7 @@ function startMatchMadness() {
 function renderMatchBoard() {
   const sub = $('practiceSubStage');
   if (!sub || !MATCH_STATE) return;
+  showPracticeSubStage();
   const st = MATCH_STATE;
   sub.innerHTML = `<div class="sprint-box">
     <div class="card-hd">
@@ -590,7 +611,7 @@ function renderMatchBoard() {
       <div class="row">
         <span class="hud-pill xp" id="mmTime">${st.secs}s</span>
         <span class="pill">${st.matched.size}/${st.pairs.length}</span>
-        <button type="button" class="bs" onclick="stopMatchTimer();$('practiceSubStage').innerHTML=''">Fechar</button>
+        <button type="button" class="bs" onclick="closePracticeSubView()">← Voltar para Praticar</button>
       </div>
     </div>
     <div class="match-grid">
@@ -604,7 +625,6 @@ function renderMatchBoard() {
       }).join('')}</div>
     </div>
   </div>`;
-  sub.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function pickMatch(side, id, arText) {
@@ -644,6 +664,7 @@ function pickMatch(side, id, arText) {
 function renderMatchEnd(won) {
   const sub = $('practiceSubStage');
   if (!sub) return;
+  showPracticeSubStage();
   if (won) {
     awardXp(20);
     if (typeof bumpQuestProgress === 'function') bumpQuestProgress({ drills: 1 });
@@ -653,7 +674,7 @@ function renderMatchEnd(won) {
     <h3>${won ? 'Todos os pares em tempo recorde! +20 XP' : 'Tempo esgotado — tente novamente!'}</h3>
     <div class="row">
       <button type="button" class="bp" onclick="startMatchMadness()">Jogar de novo</button>
-      <button type="button" class="bs" onclick="$('practiceSubStage').innerHTML=''">Fechar</button>
+      <button type="button" class="bs" onclick="closePracticeSubView()">← Voltar para Praticar</button>
     </div>
   </div>`;
 }
@@ -665,9 +686,10 @@ function openStoriesList() {
   stopMatchTimer();
   const sub = $('practiceSubStage');
   if (!sub) return;
+  showPracticeSubStage();
   const doneStories = loadStoriesDone();
   sub.innerHTML = `<div class="col" style="gap:12px">
-    <div class="card-hd"><h3>Mini-Histórias Interativas</h3><button type="button" class="bs" onclick="$('practiceSubStage').innerHTML=''">Fechar</button></div>
+    <div class="card-hd"><h3>Mini-Histórias Interativas</h3><button type="button" class="bs" onclick="closePracticeSubView()">← Voltar para Praticar</button></div>
     <div class="cult-grid">${AR_STORIES.map(s => {
       const isDone = !!doneStories[s.id];
       return `
@@ -679,7 +701,6 @@ function openStoriesList() {
       </div>`;
     }).join('')}</div>
   </div>`;
-  sub.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function startStory(id) {
@@ -705,6 +726,7 @@ function toggleStoryAllPt() {
 function renderStoryStep(skipSpeak = false) {
   const sub = $('practiceSubStage');
   if (!sub || !STORY_CUR) return;
+  showPracticeSubStage();
   const { story, step } = STORY_CUR;
   const shown = story.lines.slice(0, step + 1);
   const cur = story.lines[step];
@@ -795,6 +817,7 @@ function openPracticeTool(mode, letterIdx) {
   setTab('practice');
   const sub = $('practiceSubStage');
   if (!sub) return;
+  showPracticeSubStage();
   if (typeof letterIdx === 'number') LAB_STATE.drawLetterIdx = letterIdx;
   sub.innerHTML = `<div class="sprint-box">
     <div class="card-hd">
@@ -804,7 +827,7 @@ function openPracticeTool(mode, letterIdx) {
         <button type="button" class="bs${mode === 'roots' ? ' on' : ''}" onclick="openPracticeTool('roots')">Raízes</button>
         <button type="button" class="bs${mode === 'reading' ? ' on' : ''}" onclick="openPracticeTool('reading')">Sem Harakat</button>
       </div>
-      <button type="button" class="bs" onclick="$('practiceSubStage').innerHTML=''">Fechar</button>
+      <button type="button" class="bs" onclick="closePracticeSubView()">← Voltar para Praticar</button>
     </div>
     <div class="wb inline-wb">
       <aside class="wb-side inline-side"><div id="labCtrls" class="ctrls"></div></aside>
@@ -816,5 +839,4 @@ function openPracticeTool(mode, letterIdx) {
     </div>
   </div>`;
   setLabMode(mode);
-  sub.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }

@@ -121,6 +121,9 @@ function updHud(pulse = false) {
   const dgTxt = $('dailyGoalTxt'), dgBar = $('dailyGoalBar');
   if (dgTxt) dgTxt.textContent = `${st.dailyXp} / ${DAILY_GOAL} XP`;
   if (dgBar) dgBar.style.transform = `scaleX(${dailyPct / 100})`;
+  const mgTxt = $('mobGoalTxt'), mgBar = $('mobGoalBar');
+  if (mgTxt) mgTxt.textContent = `${st.dailyXp} / ${DAILY_GOAL} XP`;
+  if (mgBar) mgBar.style.transform = `scaleX(${dailyPct / 100})`;
   const rkAr = $('asideRankAr'), rkPt = $('asideRankPt'), rkBar = $('asideRankBar');
   if (rkAr) rkAr.textContent = rank.ar;
   if (rkPt) rkPt.textContent = rank.pt;
@@ -187,6 +190,7 @@ function renderPath() {
 
   const unitsHtml = visibleUnits.map(u => {
     const uDone = u.lessons.filter(l => doneMap[l.id]).length;
+    const isFutureUnit = u.id > curUnitId && uDone === 0;
     const nodes = u.lessons.map((l, i) => {
       const isDone = !!doneMap[l.id];
       const isCur = l.id === curId;
@@ -200,18 +204,23 @@ function renderPath() {
       const nodeHtml = isCur
         ? `<div class="node-cur-ring"><svg class="node-rub-star" viewBox="0 0 104 104" fill="none" aria-hidden="true"><rect x="17" y="17" width="70" height="70" rx="5" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.72"/><rect x="17" y="17" width="70" height="70" rx="5" transform="rotate(45 52 52)" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.54"/></svg>${btnHtml}</div>`
         : btnHtml;
-      return `<div class="path-node-wrap${isCur ? ' is-cur' : ''}" style="--ox:${ox}px">
+      const nodeWrapHtml = `<div class="path-node-wrap${isCur ? ' is-cur' : ''}" style="--ox:${ox}px">
         ${isCur ? '<div class="node-float">Começar</div>' : ''}
         ${nodeHtml}
         <span class="node-lbl" dir="ltr">${l.title.replace(/([\u0600-\u06FF\u064B-\u065F]+)/g, '<bdi class="ar-inline">$1</bdi>')}</span>
       </div>`;
+      const nextOx = NODE_OFFSETS[(i + 1) % NODE_OFFSETS.length];
+      const segHtml = i < u.lessons.length - 1
+        ? `<svg class="path-seg${isDone ? ' done' : ''}" viewBox="-90 0 180 30" aria-hidden="true"><path d="M ${ox} 0 C ${ox} 15, ${nextOx} 15, ${nextOx} 30"/></svg>`
+        : '';
+      return nodeWrapHtml + segHtml;
     }).join('');
 
-    return `<article class="unit-card ${u.cls}">
+    return `<article class="unit-card ${u.cls}${isFutureUnit ? ' is-future' : ''}">
       <div class="zellij-strip" aria-hidden="true"></div>
       <header class="unit-hd">
         <div>
-          <div class="unit-tag">${u.tag} · ${uDone}/${u.lessons.length} lições</div>
+          <div class="unit-tag">${u.tag} · ${uDone}/${u.lessons.length} lições${isFutureUnit ? ' · Próxima etapa' : ''}</div>
           <h3>${u.title}</h3>
           <p>${u.sub}</p>
         </div>
@@ -383,7 +392,7 @@ function launchPlayer({ title, shortTitle = '', steps, reward = 20, lessonId = n
     idx: 0, ok: 0, totalQ, firstTryOk: 0, firstTryTotal: 0, combo: 0, maxCombo: 0,
     answered: false, lastOk: false, chosenOpt: null, tiles: [], hintShown: false,
     pairSelAr: null, pairSelPt: null, pairMatched: [], pairMiss: false,
-    history: [], showReview: false, _finished: false
+    history: [], showReview: false, _finished: false, _renderIdx: -1, _fbShown: false
   };
   const ov = $('playerOverlay');
   if (ov) { ov.classList.remove('is-hidden'); ov.style.display = 'flex'; }
@@ -580,11 +589,14 @@ function renderPlayer() {
       : `<div class="row" style="justify-content:center"><button type="button" class="hint-toggle" onclick="playerShowHint()">${iconSvg('info', 'ico ico-xs')}<span>Preciso de uma dica</span></button></div>`)
     : '';
   let body = '';
+  const isNewStep = PLAYER._renderIdx !== PLAYER.idx;
+  PLAYER._renderIdx = PLAYER.idx;
+  const cardCls = isNewStep ? 'player-card step-enter' : 'player-card';
 
   if (step.type === 'intro' || step.type === 'teach') {
     const label = step.tag || (step.type === 'teach' ? 'Aprenda agora' : 'Novo conceito');
     const mnemonic = step.mnemonic || step.tip || '';
-    body = `<div class="player-card">
+    body = `<div class="${cardCls}">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
         <span class="pill pill-teach">${label}</span>
         <span class="q-src">${step.title || PLAYER.title}</span>
@@ -607,7 +619,7 @@ function renderPlayer() {
     const isListen = step.type === 'audio_mc';
     const showVisualFallback = isListen && silent;
     const hideQAudio = !isListen && (!!step.hideAudio || /qual som|como se lê|como se pronuncia|qual é o nome/i.test(step.prompt || ''));
-    body = `<div class="player-card">
+    body = `<div class="${cardCls}">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
         <div class="row" style="gap:6px"><span class="pill">${isListen && !silent ? `${iconSvg('headphones', 'ico ico-xs')}<span>Escute e escolha</span>` : 'Escolha a resposta'}</span>${step.tag ? `<span class="pill pill-teach">${step.tag}</span>` : ''}${retryPill}</div>
         <span class="q-src">${PLAYER.shortTitle || PLAYER.title}</span>
@@ -631,7 +643,7 @@ function renderPlayer() {
       </div>
     </div>`;
   } else if (step.type === 'spot_letter') {
-    body = `<div class="player-card">
+    body = `<div class="${cardCls}">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
         <div class="row" style="gap:6px"><span class="pill pill-teach">Caça à letra</span>${retryPill}</div>
         <span class="q-src">${PLAYER.shortTitle || PLAYER.title}</span>
@@ -651,7 +663,7 @@ function renderPlayer() {
       ${hintHtml}
     </div>`;
   } else if (step.type === 'blank') {
-    body = `<div class="player-card">
+    body = `<div class="${cardCls}">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
         <div class="row" style="gap:6px"><span class="pill pill-teach">Complete a lacuna</span>${retryPill}</div>
         <span class="q-src">${PLAYER.shortTitle || PLAYER.title}</span>
@@ -676,7 +688,7 @@ function renderPlayer() {
     const arList = step._arOrder || step.pairs.map((p, idx) => ({ ...p, idx }));
     const ptList = step._ptOrder || step.pairs.map((p, idx) => ({ ...p, idx }));
     const matchedSet = new Set(PLAYER.pairMatched);
-    body = `<div class="player-card">
+    body = `<div class="${cardCls}">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
         <div class="row" style="gap:6px"><span class="pill pill-teach">Combine os pares</span>${retryPill}</div>
         <span class="q-src">${PLAYER.pairMatched.length}/${step.pairs.length} pares</span>
@@ -710,7 +722,7 @@ function renderPlayer() {
     const wbHero = isWbRtl
       ? `<div class="stage-hero"><div class="wb-pt-src">${step.ptSrc || ''}</div></div>`
       : (isWB && step.ar ? `<div class="stage-hero"><div class="ar ar-xl">${step.ar}</div>${hasArAudio && !silent ? audioPair(step.ar) : ''}</div>` : (hasArAudio && !silent ? `<div style="text-align:center">${audioPair(step.ar)}</div>` : ''));
-    body = `<div class="player-card">
+    body = `<div class="${cardCls}">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><div class="row" style="gap:6px"><span class="pill">${pillLbl}</span>${retryPill}</div><span class="q-src">${PLAYER.shortTitle || PLAYER.title}</span></div>
       <h2 class="player-q">${step.prompt}</h2>
       <div class="word-stage">
@@ -725,7 +737,7 @@ function renderPlayer() {
       </div>
     </div>`;
   } else if (step.type === 'input') {
-    body = `<div class="player-card">
+    body = `<div class="${cardCls}">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><div class="row" style="gap:6px"><span class="pill">Digite a resposta</span>${retryPill}</div><span class="q-src">${PLAYER.shortTitle || PLAYER.title}</span></div>
       <h2 class="player-q">${step.prompt}</h2>
       <div class="word-stage">
@@ -744,9 +756,11 @@ function renderPlayer() {
 
   let fb = '';
   if (PLAYER.answered) {
+    const justAns = !PLAYER._fbShown;
+    PLAYER._fbShown = true;
     const contrastHtml = !PLAYER.lastOk ? buildContrastiveFeedback(step, PLAYER.chosenOpt) : '';
     const isWbRtlDone = step.type === 'word_bank' && step.dir === 'rtl';
-    fb = `<div class="player-fb ${PLAYER.lastOk ? 'ok' : 'er'}">
+    fb = `<div class="player-fb ${PLAYER.lastOk ? 'ok' : 'er'}${justAns ? ' fb-enter' : ''}">
       <div class="player-fb-inner">
         <div class="col" style="gap:4px">
           <div class="fb-title" dir="ltr">${PLAYER.lastOk ? (PLAYER.combo >= 5 ? `<bdi class="ar-inline">مُمْتَاز!</bdi> ${PLAYER.combo} seguidas!` : '<bdi class="ar-inline">مُمْتَاز!</bdi> Muito bem!') : 'Quase lá — vamos ver o motivo:'}</div>
@@ -880,6 +894,7 @@ function playerNext() {
   if (!PLAYER) return;
   PLAYER.idx++;
   PLAYER.answered = false;
+  PLAYER._fbShown = false;
   PLAYER.chosenOpt = null;
   PLAYER.tiles = [];
   PLAYER.hintShown = false;
